@@ -1083,6 +1083,55 @@ const CanvasOverlayLayer = L.Layer.extend({
         ctx.restore();
       }
     }
+
+    // 5. 卫星校准临时拾取点 A / B
+    const calibList = [];
+    if (state.calibTargetA) calibList.push({ label: 'A', target: state.calibTargetA, color: '#f97316' });
+    if (state.calibTargetB) calibList.push({ label: 'B', target: state.calibTargetB, color: '#a855f7' });
+    if (calibList.length > 0) {
+      const pts = calibList.map(m => ({
+        label: m.label,
+        color: m.color,
+        p: this._map.latLngToContainerPoint([m.target.lat, m.target.lon])
+      }));
+
+      // A-B 连接虚线
+      if (pts.length === 2) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([6, 5]);
+        ctx.moveTo(pts[0].p.x, pts[0].p.y);
+        ctx.lineTo(pts[1].p.x, pts[1].p.y);
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.9)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.textAlign = 'center';
+      for (const item of pts) {
+        const x = item.p.x, y = item.p.y;
+        ctx.beginPath();
+        ctx.arc(x, y, 13, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(x, y, 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = item.color;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(11, 18, 32, 0.88)';
+        ctx.strokeText(item.label, x, y - 18);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(item.label, x, y - 18);
+      }
+      ctx.textAlign = 'start';
+    }
   }
 });
 
@@ -1318,6 +1367,7 @@ function handleMapClick(e) {
     }
     updateCalibUI();
     cancelPickCalib();
+    if (state.overlayLayer) state.overlayLayer.redraw();
     return;
   }
 

@@ -595,16 +595,12 @@ const I18N = {
 const LANG_HTML = { zh: 'zh-CN', en: 'en', de: 'de', fr: 'fr', ja: 'ja' };
 let currentLang = 'zh';
 
-/** 取当前语言文案；缺失时回退中文，再回退 key 本身。vars 用 {name} 占位。 */
+/** 取当前语言文案；缺失时回退中文，再回退 key 本身。vars 用 {name} 占位，单趟替换，替换值内的 {x} 不再二次解析。 */
 function t(key, vars) {
   const dict = I18N[currentLang] || I18N.zh;
-  let s = dict[key] != null ? dict[key] : (I18N.zh[key] != null ? I18N.zh[key] : key);
-  if (vars) {
-    for (const k in vars) {
-      s = s.replace(new RegExp('\\{' + k + '\\}', 'g'), () => String(vars[k]));
-    }
-  }
-  return s;
+  const s = dict[key] != null ? dict[key] : (I18N.zh[key] != null ? I18N.zh[key] : key);
+  if (!vars) return s;
+  return s.replace(/\{(\w+)\}/g, (m, k) => (Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : m));
 }
 
 /** 翻译 HTML 中的静态文案：data-i18n（textContent）、data-i18n-placeholder（placeholder）。 */

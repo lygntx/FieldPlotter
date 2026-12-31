@@ -19,11 +19,11 @@
   <div class="brand">
     <span>📐 FieldPlotter</span>
     <span class="badge">v2.3 Canvas 60fps</span>
-    <span id="crs-status-badge" class="badge ok" data-i18n="crs_local_badge">Local CAD Grid</span>
-    <span id="stats-badge" class="badge" data-i18n="stats_badge">0 点 · 0 线</span>
+    <span id="crs-status-badge" class="badge ok">Local CAD Grid</span>
+    <span id="stats-badge" class="badge">0 点 · 0 线</span>
   </div>
   <div class="header-right">
-    <button id="btn-draw-toggle" class="sm" onclick="toggleDrawMode()" data-i18n="draw_toggle_off">✏️ 连线模式：关</button>
+    <button id="btn-draw-toggle" class="sm" onclick="toggleDrawMode()">✏️ 连线模式：关</button>
     <select id="lang-select" style="width:92px;" onchange="setLanguage(this.value)">
       <option value="zh">🇨🇳 中文</option>
       <option value="en">🇺🇸 EN</option>
@@ -152,16 +152,16 @@
           <select id="calib-pt-a"></select>
           <button class="sm" onclick="startPickCalib('A')" data-i18n="btn_pick_a">地图拾取 A</button>
         </div>
-        <div class="muted-note" id="calib-a-info" data-i18n="calib_a_none">A 目标位置：未拾取</div>
+        <div class="muted-note" id="calib-a-info">A 目标位置：未拾取</div>
         <div class="row mt-6">
           <select id="calib-pt-b"></select>
           <button class="sm" onclick="startPickCalib('B')" data-i18n="btn_pick_b">地图拾取 B</button>
         </div>
-        <div class="muted-note" id="calib-b-info" data-i18n="calib_b_none">B 目标位置：未拾取</div>
+        <div class="muted-note" id="calib-b-info">B 目标位置：未拾取</div>
         <div class="row mt-6">
           <button class="success" onclick="solveAndApplyHelmert()" data-i18n="btn_solve_helmert">解算四参数并贴合卫星图</button>
         </div>
-        <div class="muted-note mt-6" id="helmert-status" data-i18n="helmert_none">当前状态：未校准</div>
+        <div class="muted-note mt-6" id="helmert-status">当前状态：未校准</div>
       </div>
     </div>
 
@@ -173,7 +173,7 @@
           <button class="sm primary" onclick="createNewLine()" data-i18n="btn_new_line">+ 新建线</button>
         </div>
         <div class="row">
-          <button id="btn-draw-mode-2" onclick="toggleDrawMode()" data-i18n="btn_draw_on">✏️ 开启连续连线</button>
+          <button id="btn-draw-mode-2" onclick="toggleDrawMode()">✏️ 开启连续连线</button>
           <button class="sm" onclick="undoLastSegment()" data-i18n="btn_undo">↩ 撤销上一段</button>
         </div>
         <div id="lines-list" class="mt-8" style="max-height:190px; overflow-y:auto;"></div>

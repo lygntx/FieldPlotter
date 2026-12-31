@@ -2358,12 +2358,21 @@ function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;
 function escapeAttr(s) { return escapeHtml(s); }
 function escapeXml(s) { return escapeHtml(s); }
 
-window.addEventListener('DOMContentLoaded', () => {
-  let savedLang = 'zh';
+/** 启动语言：URL `?lang=` 优先（供站外链接/落地页直达指定语言），其次上次选择，默认中文。 */
+function initialLanguage() {
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (q && I18N[q]) return q;
+  } catch (e) {}
   try {
     const stored = localStorage.getItem('fp_lang');
-    if (stored && I18N[stored]) savedLang = stored;
+    if (stored && I18N[stored]) return stored;
   } catch (e) {}
+  return 'zh';
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const savedLang = initialLanguage();
   document.getElementById('lang-select').value = savedLang;
   setLanguage(savedLang);
 

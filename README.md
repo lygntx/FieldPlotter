@@ -2,6 +2,8 @@
 
 Turn raw RTK/GPS survey points into GIS topology lines and CAD drawings — 100% locally in your browser.
 
+`index.html` 是英文宣传首页（`main.html` 为完整应用）；源文件即线上文件，GitHub Pages 直接发布。
+
 把外业 RTK/GPS 原始测点变成 GIS 拓扑连线与 CAD 图纸——纯静态、无后端、无构建，直接在浏览器本地完成。当前版本 **v2.3**。
 
 ## 特性

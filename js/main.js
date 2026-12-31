@@ -1,21 +1,641 @@
 /* =========================================================================
- * 1. 多语言字典 (预留 zh / en / de / fr / ja)
+ * 1. 多语言 (zh / en / de / fr / ja)
+ *    - HTML 静态文案: data-i18n / data-i18n-placeholder
+ *    - JS 动态文案: 用 t(键, { 变量: 值 }) 取文案
+ *    - 切换语言后由 refreshLocalizedUI() 重绘所有动态生成的文案
  * ========================================================================= */
 const I18N = {
-  zh: { quick_samples: "测试数据快速加载", import_data: "导入外业数据 / 存档回导" },
-  en: { quick_samples: "Quick Sample Datasets", import_data: "Import Survey / Project Files" },
-  de: { quick_samples: "Beispieldaten laden", import_data: "Messdaten / Projekt importieren" },
-  fr: { quick_samples: "Jeux de données test", import_data: "Importer levés / projets" },
-  ja: { quick_samples: "サンプルデータ読込", import_data: "測量データ・案件読込" }
+  zh: {
+    app_title: "FieldPlotter v2.3 — 高性能 RTK 测绘绘图 & GIS 拓扑工具",
+    stats_badge: "{points} 点 · {lines} 线",
+    draw_toggle_off: "✏️ 连线模式：关",
+    draw_toggle_on: "✏️ 连线模式：开",
+    tab_import: "1. 导入与坐标",
+    tab_work: "2. 点线作业",
+    tab_export: "3. 导出拓扑/CAD",
+    quick_samples: "测试数据快速加载",
+    import_data: "导入外业数据 / 存档回导",
+    sample_south10: "10点南方DAT",
+    sample_south12: "12点南方DAT",
+    sample_austin30: "30点UTM(Austin)",
+    sample_bench3000: "⚡ 3000点压测",
+    dropzone: "点击选择或拖拽文件 (.dat, .csv, .txt, .xlsx, .geojson)",
+    raw_input_label: "或直接粘贴坐标文本：",
+    raw_input_ph: "支持：南方DAT (点名,编码,Y东,X北,高程)、PNEZD、PENZD、WGS84经纬度...",
+    append_mode: "连续作业 (追加到现有工程)",
+    btn_parse_load: "解析并加载到地图",
+    btn_clear: "清空",
+    crs_params_title: "坐标系与投影参数",
+    label_format: "数据格式",
+    fmt_auto: "自动识别 (Auto)",
+    fmt_south_dat: "南方 DAT (点,码,E,N,Z)",
+    fmt_pnezd: "PNEZD (点,N,E,Z,码)",
+    fmt_penzd: "PENZD (点,E,N,Z,码)",
+    fmt_latlon: "WGS84 (点,Lat,Lon,Z,码)",
+    label_unit: "单位",
+    unit_m: "米 (Meter)",
+    unit_usft: "美制英尺 (US ft)",
+    unit_ft: "国际英尺 (Intl ft)",
+    label_utm_zone: "UTM 分带 (1-60)",
+    label_hemi: "南北半球",
+    hemi_n: "北半球 (N)",
+    hemi_s: "南半球 (S)",
+    swap_en: "E / N 坐标互换 (修正XY颠倒)",
+    offset_e: "加东偏移 +ΔE (m)",
+    offset_n: "加北偏移 +ΔN (m)",
+    btn_reproject: "重新计算坐标并刷新",
+    calib_title: "🛰️ 两点卫星校准 (Helmert 2D)",
+    btn_reset: "重置",
+    calib_note: "针对 5 位数局部坐标/带旋转的地方坐标：切到 ESRI 卫星图后，选 2 个距离最远的点在卫星图上点选实际位置即可。",
+    btn_pick_a: "地图拾取 A",
+    btn_pick_b: "地图拾取 B",
+    calib_a_none: "A 目标位置：未拾取",
+    calib_b_none: "B 目标位置：未拾取",
+    calib_info_a: "A 目标位置：{lat}, {lon}",
+    calib_info_b: "B 目标位置：{lat}, {lon}",
+    btn_solve_helmert: "解算四参数并贴合卫星图",
+    helmert_none: "当前状态：未校准",
+    helmert_solved: "已校准 · 旋转 {rot}° · 比例 {scale}",
+    crs_local_badge: "Local CAD Grid (局部平面)",
+    crs_geo_badge: "WGS84 (地理投影)",
+    crs_geo_calib_badge: "WGS84 (已两点卫星校准)",
+    lines_title: "拓扑连线管理 (From → To)",
+    btn_new_line: "+ 新建线",
+    btn_draw_on: "✏️ 开启连续连线",
+    btn_draw_off: "⏹ 结束当前连线",
+    btn_undo: "↩ 撤销上一段",
+    points_title: "点位列表 (分页极速模式)",
+    search_ph: "搜索点名 / 编码...",
+    th_name: "点名",
+    th_desc: "编码",
+    th_e: "E (东/Y)",
+    th_n: "N (北/X)",
+    th_op: "操作",
+    btn_prev: "◀ 上页",
+    btn_next: "下页 ▶",
+    btn_delete_short: "删",
+    lines_empty: "暂无线路。点击“开启连续连线”后在地图上点选点位即可连接。",
+    line_meta: "段数: {segs} · 2D长: {d2} m · 3D长: {d3} m",
+    page_info: "共 {n} 点 · 第 {page}/{pages} 页",
+    export_options_title: "导出精度与格式选项",
+    keep_raw: "DXF / CSV / Excel / 局部WKT 保留原始采集坐标",
+    export_gis_title: "GIS 拓扑表格与存档",
+    btn_export_excel: "📊 Excel 双表 (.xlsx)",
+    btn_export_fromto: "🔗 起止点拓扑 CSV",
+    btn_export_geojson: "🌐 GeoJSON (存档)",
+    export_cad_title: "CAD / Google Earth / CSV",
+    btn_export_dxf: "📐 AutoCAD R12 (.dxf)",
+    btn_export_points_csv: "📄 点位表 CSV",
+    btn_export_kml: "🌍 Google Earth (.kml)",
+    toolbar_basemap: "底图:",
+    map_local: "📐 Local CAD 网格",
+    map_esri: "🛰️ ESRI 卫星图",
+    map_osm: "🗺️ OSM 街道图",
+    btn_fit: "🔍 全图",
+    toolbar_label: "点名:",
+    label_auto: "智能防重叠",
+    label_all: "视口全显",
+    label_minimal: "仅选中/端点",
+    label_off: "隐藏",
+    toolbar_snap: "磁吸:",
+    snap_off: "关闭",
+    sel_selected: "已选点:",
+    sel_name_ph: "点名",
+    sel_desc_ph: "编码",
+    btn_save: "保存",
+    btn_line_from: "从该点连线",
+    btn_delete: "删除",
+    btn_cancel: "取消",
+    calib_banner: "🎯 请在卫星图上点击对应控制点位置...",
+    hud_unprojected: "未投影 (Local Grid)",
+    hud_snapped: "已吸附 · {px}px",
+    hud_z: "Z (高程)",
+    hud_preview_line: "📏 连线预览: {from} → {to}<br/>平距 {d2} m · 斜距 {d3} m",
+    hud_preview_start: "✏️ 点击即可作为起点开始连线",
+    alert_need_satellite: "请先将底图切换为 ESRI 卫星图或 OSM 街道图后再拾取地理坐标！",
+    alert_need_two_points: "至少需要 2 个测点才能进行两点校准！",
+    alert_pick_two_controls: "请选择两个不同的控制点 A 和 B！",
+    alert_pick_targets: "请先在卫星图上分别拾取 A 和 B 的目标位置！",
+    alert_coincident: "两个局部控制点重合，无法解算！",
+    alert_sheetjs_read: "SheetJS 库未加载，请检查网络或本地 libs",
+    alert_sheetjs_xlsx: "SheetJS 未加载，无法导出 .xlsx",
+    alert_no_lines: "暂无连线数据可导出！",
+    alert_no_geo_kml: "当前点位处于未校准的 Local Grid，请先校准或设置投影带后再导出 KML！"
+  },
+  en: {
+    app_title: "FieldPlotter v2.3 — High-performance RTK Survey Plotter & GIS Topology Tool",
+    stats_badge: "{points} pts · {lines} lines",
+    draw_toggle_off: "✏️ Line mode: OFF",
+    draw_toggle_on: "✏️ Line mode: ON",
+    tab_import: "1. Import & CRS",
+    tab_work: "2. Points & Lines",
+    tab_export: "3. Export Topology/CAD",
+    quick_samples: "Quick Sample Datasets",
+    import_data: "Import Survey / Project Files",
+    sample_south10: "10-pt South DAT",
+    sample_south12: "12-pt South DAT",
+    sample_austin30: "30-pt UTM (Austin)",
+    sample_bench3000: "⚡ 3000-pt Stress Test",
+    dropzone: "Click or drop a file (.dat, .csv, .txt, .xlsx, .geojson)",
+    raw_input_label: "Or paste coordinate text:",
+    raw_input_ph: "Supports: South DAT (name,code,E,N,Z), PNEZD, PENZD, WGS84 lat/lon...",
+    append_mode: "Continuous mode (append to project)",
+    btn_parse_load: "Parse & Load to Map",
+    btn_clear: "Clear",
+    crs_params_title: "CRS & Projection Parameters",
+    label_format: "Data format",
+    fmt_auto: "Auto-detect",
+    fmt_south_dat: "South DAT (name,code,E,N,Z)",
+    fmt_pnezd: "PNEZD (name,N,E,Z,code)",
+    fmt_penzd: "PENZD (name,E,N,Z,code)",
+    fmt_latlon: "WGS84 (name,lat,lon,Z,code)",
+    label_unit: "Unit",
+    unit_m: "Meters (m)",
+    unit_usft: "US survey feet (US ft)",
+    unit_ft: "International feet (Intl ft)",
+    label_utm_zone: "UTM zone (1-60)",
+    label_hemi: "Hemisphere",
+    hemi_n: "Northern (N)",
+    hemi_s: "Southern (S)",
+    swap_en: "Swap E / N (fix swapped X/Y)",
+    offset_e: "East offset +ΔE (m)",
+    offset_n: "North offset +ΔN (m)",
+    btn_reproject: "Recompute & Refresh",
+    calib_title: "🛰️ 2-Point Satellite Calibration (Helmert 2D)",
+    btn_reset: "Reset",
+    calib_note: "For 5-digit local or rotated coordinates: switch to the ESRI satellite basemap, pick the 2 farthest points, then click their actual positions on the map.",
+    btn_pick_a: "Pick A on Map",
+    btn_pick_b: "Pick B on Map",
+    calib_a_none: "A target: not picked",
+    calib_b_none: "B target: not picked",
+    calib_info_a: "A target: {lat}, {lon}",
+    calib_info_b: "B target: {lat}, {lon}",
+    btn_solve_helmert: "Solve 4 Parameters & Snap to Satellite",
+    helmert_none: "Status: not calibrated",
+    helmert_solved: "Calibrated · rotation {rot}° · scale {scale}",
+    crs_local_badge: "Local CAD Grid (local plane)",
+    crs_geo_badge: "WGS84 (geographic)",
+    crs_geo_calib_badge: "WGS84 (2-point calibrated)",
+    lines_title: "Topology Lines (From → To)",
+    btn_new_line: "+ New Line",
+    btn_draw_on: "✏️ Start Continuous Line",
+    btn_draw_off: "⏹ End Current Line",
+    btn_undo: "↩ Undo Last Segment",
+    points_title: "Points (paged fast mode)",
+    search_ph: "Search name / code...",
+    th_name: "Name",
+    th_desc: "Code",
+    th_e: "E (East/Y)",
+    th_n: "N (North/X)",
+    th_op: "Actions",
+    btn_prev: "◀ Prev",
+    btn_next: "Next ▶",
+    btn_delete_short: "Del",
+    lines_empty: "No lines yet. Click \"Start Continuous Line\" and pick points on the map to connect them.",
+    line_meta: "Segments: {segs} · 2D: {d2} m · 3D: {d3} m",
+    page_info: "{n} points · page {page}/{pages}",
+    export_options_title: "Export Precision & Format Options",
+    keep_raw: "Keep raw survey coordinates in DXF / CSV / Excel / local WKT",
+    export_gis_title: "GIS Topology Tables & Archive",
+    btn_export_excel: "📊 Excel Workbook (.xlsx)",
+    btn_export_fromto: "🔗 From-To Topology CSV",
+    btn_export_geojson: "🌐 GeoJSON (archive)",
+    export_cad_title: "CAD / Google Earth / CSV",
+    btn_export_dxf: "📐 AutoCAD R12 (.dxf)",
+    btn_export_points_csv: "📄 Points CSV",
+    btn_export_kml: "🌍 Google Earth (.kml)",
+    toolbar_basemap: "Basemap:",
+    map_local: "📐 Local CAD Grid",
+    map_esri: "🛰️ ESRI Satellite",
+    map_osm: "🗺️ OSM Streets",
+    btn_fit: "🔍 Fit All",
+    toolbar_label: "Labels:",
+    label_auto: "Smart anti-overlap",
+    label_all: "All in viewport",
+    label_minimal: "Selected/endpoints only",
+    label_off: "Hidden",
+    toolbar_snap: "Snap:",
+    snap_off: "Off",
+    sel_selected: "Selected:",
+    sel_name_ph: "Name",
+    sel_desc_ph: "Code",
+    btn_save: "Save",
+    btn_line_from: "Draw Line From Here",
+    btn_delete: "Delete",
+    btn_cancel: "Cancel",
+    calib_banner: "🎯 Click the corresponding control point position on the satellite map...",
+    hud_unprojected: "Not projected (Local Grid)",
+    hud_snapped: "Snapped · {px}px",
+    hud_z: "Z (elevation)",
+    hud_preview_line: "📏 Preview: {from} → {to}<br/>2D {d2} m · 3D {d3} m",
+    hud_preview_start: "✏️ Click to use as the line start point",
+    alert_need_satellite: "Switch the basemap to ESRI Satellite or OSM Streets before picking geographic coordinates!",
+    alert_need_two_points: "At least 2 points are required for 2-point calibration!",
+    alert_pick_two_controls: "Select two different control points A and B!",
+    alert_pick_targets: "Pick the target positions for A and B on the satellite map first!",
+    alert_coincident: "The two local control points coincide; cannot solve!",
+    alert_sheetjs_read: "SheetJS not loaded; check the network or local libs",
+    alert_sheetjs_xlsx: "SheetJS not loaded; cannot export .xlsx",
+    alert_no_lines: "No line data to export!",
+    alert_no_geo_kml: "Points are in an uncalibrated Local Grid; calibrate or set the UTM zone before exporting KML!"
+  },
+  de: {
+    app_title: "FieldPlotter v2.3 — Hochleistungs-RTK-Vermessungsplotter & GIS-Topologie-Tool",
+    stats_badge: "{points} Pkt. · {lines} Linien",
+    draw_toggle_off: "✏️ Linienmodus: Aus",
+    draw_toggle_on: "✏️ Linienmodus: Ein",
+    tab_import: "1. Import & Koordinaten",
+    tab_work: "2. Punkte & Linien",
+    tab_export: "3. Export Topologie/CAD",
+    quick_samples: "Beispieldaten laden",
+    import_data: "Messdaten / Projekt importieren",
+    sample_south10: "10-Pkt.-South-DAT",
+    sample_south12: "12-Pkt.-South-DAT",
+    sample_austin30: "30-Pkt.-UTM (Austin)",
+    sample_bench3000: "⚡ 3000-Pkt.-Stresstest",
+    dropzone: "Datei auswählen oder ablegen (.dat, .csv, .txt, .xlsx, .geojson)",
+    raw_input_label: "Oder Koordinatentext einfügen:",
+    raw_input_ph: "Unterstützt: South-DAT (Name,Code,E,N,Z), PNEZD, PENZD, WGS84 Lat/Lon...",
+    append_mode: "Fortlaufender Modus (an Projekt anhängen)",
+    btn_parse_load: "Parsen & auf Karte laden",
+    btn_clear: "Leeren",
+    crs_params_title: "Koordinatensystem & Projektion",
+    label_format: "Datenformat",
+    fmt_auto: "Automatisch (Auto)",
+    fmt_south_dat: "South-DAT (Name,Code,E,N,Z)",
+    fmt_pnezd: "PNEZD (Name,N,E,Z,Code)",
+    fmt_penzd: "PENZD (Name,E,N,Z,Code)",
+    fmt_latlon: "WGS84 (Name,Lat,Lon,Z,Code)",
+    label_unit: "Einheit",
+    unit_m: "Meter (m)",
+    unit_usft: "US-Vermessungsfuß (US ft)",
+    unit_ft: "Internationaler Fuß (Intl ft)",
+    label_utm_zone: "UTM-Zone (1-60)",
+    label_hemi: "Hemisphäre",
+    hemi_n: "Nord (N)",
+    hemi_s: "Süd (S)",
+    swap_en: "E / N tauschen (X/Y vertauscht)",
+    offset_e: "Ost-Versatz +ΔE (m)",
+    offset_n: "Nord-Versatz +ΔN (m)",
+    btn_reproject: "Neu berechnen & aktualisieren",
+    calib_title: "🛰️ 2-Punkt-Satellitenkalibrierung (Helmert 2D)",
+    btn_reset: "Zurücksetzen",
+    calib_note: "Für 5-stellige lokale oder gedrehte Koordinaten: zur ESRI-Satellitenkarte wechseln, die 2 am weitesten entfernten Punkte wählen und ihre tatsächliche Position auf der Karte anklicken.",
+    btn_pick_a: "A auf Karte wählen",
+    btn_pick_b: "B auf Karte wählen",
+    calib_a_none: "Ziel A: nicht gewählt",
+    calib_b_none: "Ziel B: nicht gewählt",
+    calib_info_a: "Ziel A: {lat}, {lon}",
+    calib_info_b: "Ziel B: {lat}, {lon}",
+    btn_solve_helmert: "4 Parameter lösen & an Satellit anpassen",
+    helmert_none: "Status: nicht kalibriert",
+    helmert_solved: "Kalibriert · Drehung {rot}° · Maßstab {scale}",
+    crs_local_badge: "Local CAD Grid (lokale Ebene)",
+    crs_geo_badge: "WGS84 (geografisch)",
+    crs_geo_calib_badge: "WGS84 (2-Punkt-kalibriert)",
+    lines_title: "Topologie-Linien (From → To)",
+    btn_new_line: "+ Neue Linie",
+    btn_draw_on: "✏️ Durchgehende Linie starten",
+    btn_draw_off: "⏹ Aktuelle Linie beenden",
+    btn_undo: "↩ Letztes Segment rückgängig",
+    points_title: "Punktliste (seitenweise, schnell)",
+    search_ph: "Name / Code suchen...",
+    th_name: "Name",
+    th_desc: "Code",
+    th_e: "E (Ost/Y)",
+    th_n: "N (Nord/X)",
+    th_op: "Aktion",
+    btn_prev: "◀ Zurück",
+    btn_next: "Weiter ▶",
+    btn_delete_short: "Löschen",
+    lines_empty: "Noch keine Linien. Auf \"Durchgehende Linie starten\" klicken und Punkte auf der Karte anklicken.",
+    line_meta: "Segmente: {segs} · 2D: {d2} m · 3D: {d3} m",
+    page_info: "{n} Punkte · Seite {page}/{pages}",
+    export_options_title: "Exportgenauigkeit & Formatoptionen",
+    keep_raw: "Roh-Koordinaten in DXF / CSV / Excel / lokalem WKT beibehalten",
+    export_gis_title: "GIS-Topologietabellen & Archiv",
+    btn_export_excel: "📊 Excel-Arbeitsmappe (.xlsx)",
+    btn_export_fromto: "🔗 From-To-Topologie-CSV",
+    btn_export_geojson: "🌐 GeoJSON (Archiv)",
+    export_cad_title: "CAD / Google Earth / CSV",
+    btn_export_dxf: "📐 AutoCAD R12 (.dxf)",
+    btn_export_points_csv: "📄 Punktetabelle CSV",
+    btn_export_kml: "🌍 Google Earth (.kml)",
+    toolbar_basemap: "Basiskarte:",
+    map_local: "📐 Local-CAD-Raster",
+    map_esri: "🛰️ ESRI-Satellit",
+    map_osm: "🗺️ OSM-Straßen",
+    btn_fit: "🔍 Alles anzeigen",
+    toolbar_label: "Namen:",
+    label_auto: "Intelligente Überlappungsvermeidung",
+    label_all: "Alle im Sichtbereich",
+    label_minimal: "Nur Auswahl/Endpunkte",
+    label_off: "Ausgeblendet",
+    toolbar_snap: "Fang:",
+    snap_off: "Aus",
+    sel_selected: "Ausgewählt:",
+    sel_name_ph: "Name",
+    sel_desc_ph: "Code",
+    btn_save: "Speichern",
+    btn_line_from: "Linie von hier ziehen",
+    btn_delete: "Löschen",
+    btn_cancel: "Abbrechen",
+    calib_banner: "🎯 Bitte die entsprechende Passpunktposition auf der Satellitenkarte anklicken...",
+    hud_unprojected: "Nicht projiziert (Local Grid)",
+    hud_snapped: "Gefangen · {px}px",
+    hud_z: "Z (Höhe)",
+    hud_preview_line: "📏 Vorschau: {from} → {to}<br/>2D {d2} m · 3D {d3} m",
+    hud_preview_start: "✏️ Klicken, um hier eine Linie zu starten",
+    alert_need_satellite: "Bitte zuerst die Basiskarte auf ESRI-Satellit oder OSM-Straßen umstellen, bevor geografische Koordinaten gewählt werden!",
+    alert_need_two_points: "Für die 2-Punkt-Kalibrierung sind mindestens 2 Punkte erforderlich!",
+    alert_pick_two_controls: "Bitte zwei verschiedene Passpunkte A und B wählen!",
+    alert_pick_targets: "Bitte zuerst die Zielpositionen für A und B auf der Satellitenkarte wählen!",
+    alert_coincident: "Die beiden lokalen Passpunkte fallen zusammen; keine Lösung möglich!",
+    alert_sheetjs_read: "SheetJS nicht geladen; Netzwerk oder lokale Bibliotheken prüfen",
+    alert_sheetjs_xlsx: "SheetJS nicht geladen; .xlsx-Export nicht möglich",
+    alert_no_lines: "Keine Liniendaten zum Export!",
+    alert_no_geo_kml: "Punkte liegen in einem unkalibrierten Local Grid; vor dem KML-Export kalibrieren oder UTM-Zone setzen!"
+  },
+  fr: {
+    app_title: "FieldPlotter v2.3 — Traceur RTK haute performance & outil de topologie SIG",
+    stats_badge: "{points} pts · {lines} lignes",
+    draw_toggle_off: "✏️ Mode ligne : OFF",
+    draw_toggle_on: "✏️ Mode ligne : ON",
+    tab_import: "1. Import & coordonnées",
+    tab_work: "2. Points & lignes",
+    tab_export: "3. Export topologie/CAO",
+    quick_samples: "Jeux de données test",
+    import_data: "Importer levés / projets",
+    sample_south10: "DAT South 10 pts",
+    sample_south12: "DAT South 12 pts",
+    sample_austin30: "UTM 30 pts (Austin)",
+    sample_bench3000: "⚡ Test de charge 3000 pts",
+    dropzone: "Cliquez ou déposez un fichier (.dat, .csv, .txt, .xlsx, .geojson)",
+    raw_input_label: "Ou collez le texte des coordonnées :",
+    raw_input_ph: "Formats : DAT South (nom,code,E,N,Z), PNEZD, PENZD, lat/lon WGS84...",
+    append_mode: "Mode continu (ajouter au projet)",
+    btn_parse_load: "Analyser et charger sur la carte",
+    btn_clear: "Vider",
+    crs_params_title: "Système de coordonnées & projection",
+    label_format: "Format des données",
+    fmt_auto: "Détection auto (Auto)",
+    fmt_south_dat: "DAT South (nom,code,E,N,Z)",
+    fmt_pnezd: "PNEZD (nom,N,E,Z,code)",
+    fmt_penzd: "PENZD (nom,E,N,Z,code)",
+    fmt_latlon: "WGS84 (nom,lat,lon,Z,code)",
+    label_unit: "Unité",
+    unit_m: "Mètres (m)",
+    unit_usft: "Pieds US (US ft)",
+    unit_ft: "Pieds internationaux (Intl ft)",
+    label_utm_zone: "Fuseau UTM (1-60)",
+    label_hemi: "Hémisphère",
+    hemi_n: "Nord (N)",
+    hemi_s: "Sud (S)",
+    swap_en: "Inverser E / N (corriger X/Y)",
+    offset_e: "Décalage Est +ΔE (m)",
+    offset_n: "Décalage Nord +ΔN (m)",
+    btn_reproject: "Recalculer et actualiser",
+    calib_title: "🛰️ Calage satellite 2 points (Helmert 2D)",
+    btn_reset: "Réinitialiser",
+    calib_note: "Pour des coordonnées locales à 5 chiffres ou tournées : passez au fond satellite ESRI, choisissez les 2 points les plus éloignés, puis cliquez leur position réelle sur la carte.",
+    btn_pick_a: "Choisir A sur la carte",
+    btn_pick_b: "Choisir B sur la carte",
+    calib_a_none: "Cible A : non choisie",
+    calib_b_none: "Cible B : non choisie",
+    calib_info_a: "Cible A : {lat}, {lon}",
+    calib_info_b: "Cible B : {lat}, {lon}",
+    btn_solve_helmert: "Calculer les 4 paramètres et caler sur le satellite",
+    helmert_none: "Statut : non calibré",
+    helmert_solved: "Calé · rotation {rot}° · échelle {scale}",
+    crs_local_badge: "Local CAD Grid (plan local)",
+    crs_geo_badge: "WGS84 (géographique)",
+    crs_geo_calib_badge: "WGS84 (calé 2 points)",
+    lines_title: "Lignes topologiques (From → To)",
+    btn_new_line: "+ Nouvelle ligne",
+    btn_draw_on: "✏️ Démarrer la ligne continue",
+    btn_draw_off: "⏹ Terminer la ligne en cours",
+    btn_undo: "↩ Annuler le dernier segment",
+    points_title: "Points (mode paginé rapide)",
+    search_ph: "Rechercher nom / code...",
+    th_name: "Nom",
+    th_desc: "Code",
+    th_e: "E (Est/Y)",
+    th_n: "N (Nord/X)",
+    th_op: "Action",
+    btn_prev: "◀ Préc.",
+    btn_next: "Suiv. ▶",
+    btn_delete_short: "Suppr.",
+    lines_empty: "Aucune ligne. Cliquez sur « Démarrer la ligne continue » et sélectionnez des points sur la carte.",
+    line_meta: "Segments : {segs} · 2D : {d2} m · 3D : {d3} m",
+    page_info: "{n} points · page {page}/{pages}",
+    export_options_title: "Options de précision et de format",
+    keep_raw: "Conserver les coordonnées brutes dans DXF / CSV / Excel / WKT local",
+    export_gis_title: "Tables topologiques SIG & archive",
+    btn_export_excel: "📊 Classeur Excel (.xlsx)",
+    btn_export_fromto: "🔗 CSV topologie From-To",
+    btn_export_geojson: "🌐 GeoJSON (archive)",
+    export_cad_title: "CAO / Google Earth / CSV",
+    btn_export_dxf: "📐 AutoCAD R12 (.dxf)",
+    btn_export_points_csv: "📄 CSV des points",
+    btn_export_kml: "🌍 Google Earth (.kml)",
+    toolbar_basemap: "Fond :",
+    map_local: "📐 Grille CAO locale",
+    map_esri: "🛰️ Satellite ESRI",
+    map_osm: "🗺️ Rues OSM",
+    btn_fit: "🔍 Tout voir",
+    toolbar_label: "Étiquettes :",
+    label_auto: "Anti-chevauchement intelligent",
+    label_all: "Tout afficher",
+    label_minimal: "Sélection/extrémités uniquement",
+    label_off: "Masquer",
+    toolbar_snap: "Aimant :",
+    snap_off: "Désactivé",
+    sel_selected: "Sélection :",
+    sel_name_ph: "Nom",
+    sel_desc_ph: "Code",
+    btn_save: "Enregistrer",
+    btn_line_from: "Tracer une ligne depuis ce point",
+    btn_delete: "Supprimer",
+    btn_cancel: "Annuler",
+    calib_banner: "🎯 Cliquez la position du point de contrôle correspondant sur la carte satellite...",
+    hud_unprojected: "Non projeté (Local Grid)",
+    hud_snapped: "Aimanté · {px}px",
+    hud_z: "Z (altitude)",
+    hud_preview_line: "📏 Aperçu : {from} → {to}<br/>2D {d2} m · 3D {d3} m",
+    hud_preview_start: "✏️ Cliquez pour commencer une ligne ici",
+    alert_need_satellite: "Passez d'abord le fond sur Satellite ESRI ou Rues OSM avant de choisir des coordonnées géographiques !",
+    alert_need_two_points: "Il faut au moins 2 points pour le calage 2 points !",
+    alert_pick_two_controls: "Sélectionnez deux points de contrôle différents A et B !",
+    alert_pick_targets: "Choisissez d'abord les positions cibles de A et B sur la carte satellite !",
+    alert_coincident: "Les deux points de contrôle locaux coïncident ; calcul impossible !",
+    alert_sheetjs_read: "SheetJS non chargé ; vérifiez le réseau ou les libs locales",
+    alert_sheetjs_xlsx: "SheetJS non chargé ; export .xlsx impossible",
+    alert_no_lines: "Aucune donnée de ligne à exporter !",
+    alert_no_geo_kml: "Les points sont dans une grille locale non calibrée ; calibrez ou définissez le fuseau UTM avant d'exporter en KML !"
+  },
+  ja: {
+    app_title: "FieldPlotter v2.3 — 高性能RTK測量作図＆GISトポロジーツール",
+    stats_badge: "{points}点 · {lines}線",
+    draw_toggle_off: "✏️ ライン接続モード：OFF",
+    draw_toggle_on: "✏️ ライン接続モード：ON",
+    tab_import: "1. 読込と座標",
+    tab_work: "2. 点とライン",
+    tab_export: "3. トポロジー/CAD出力",
+    quick_samples: "サンプルデータ読込",
+    import_data: "測量データ・案件読込",
+    sample_south10: "南方DAT 10点",
+    sample_south12: "南方DAT 12点",
+    sample_austin30: "UTM 30点 (Austin)",
+    sample_bench3000: "⚡ 3000点負荷テスト",
+    dropzone: "クリックまたはドラッグでファイル選択 (.dat, .csv, .txt, .xlsx, .geojson)",
+    raw_input_label: "または座標テキストを直接貼り付け：",
+    raw_input_ph: "対応：南方DAT (点名,コード,Y東,X北,標高)、PNEZD、PENZD、WGS84緯度経度...",
+    append_mode: "連続作業（既存プロジェクトに追加）",
+    btn_parse_load: "解析してマップに読み込み",
+    btn_clear: "クリア",
+    crs_params_title: "座標系と投影パラメータ",
+    label_format: "データ形式",
+    fmt_auto: "自動判別 (Auto)",
+    fmt_south_dat: "南方DAT (点名,コード,E,N,Z)",
+    fmt_pnezd: "PNEZD (点名,N,E,Z,コード)",
+    fmt_penzd: "PENZD (点名,E,N,Z,コード)",
+    fmt_latlon: "WGS84 (点名,緯度,経度,Z,コード)",
+    label_unit: "単位",
+    unit_m: "メートル (m)",
+    unit_usft: "米国測量フィート (US ft)",
+    unit_ft: "国際フィート (Intl ft)",
+    label_utm_zone: "UTMゾーン (1-60)",
+    label_hemi: "南北半球",
+    hemi_n: "北半球 (N)",
+    hemi_s: "南半球 (S)",
+    swap_en: "E / N 座標入替（XY逆転を修正）",
+    offset_e: "東オフセット +ΔE (m)",
+    offset_n: "北オフセット +ΔN (m)",
+    btn_reproject: "再計算して更新",
+    calib_title: "🛰️ 2点衛星キャリブレーション (Helmert 2D)",
+    btn_reset: "リセット",
+    calib_note: "5桁のローカル座標や回転した地方座標向け：ESRI衛星図に切り替え、最も離れた2点を選び、衛星図上で実際の位置をクリックします。",
+    btn_pick_a: "マップでAを選択",
+    btn_pick_b: "マップでBを選択",
+    calib_a_none: "A 目標位置：未取得",
+    calib_b_none: "B 目標位置：未取得",
+    calib_info_a: "A 目標位置：{lat}, {lon}",
+    calib_info_b: "B 目標位置：{lat}, {lon}",
+    btn_solve_helmert: "4パラメータを算出して衛星図に合わせる",
+    helmert_none: "状態：未キャリブレーション",
+    helmert_solved: "キャリブレーション済 · 回転 {rot}° · 縮尺 {scale}",
+    crs_local_badge: "Local CAD Grid（ローカル平面）",
+    crs_geo_badge: "WGS84（地理投影）",
+    crs_geo_calib_badge: "WGS84（2点キャリブレーション済）",
+    lines_title: "トポロジーライン管理 (From → To)",
+    btn_new_line: "+ 新規ライン",
+    btn_draw_on: "✏️ 連続ライン開始",
+    btn_draw_off: "⏹ 現在のラインを終了",
+    btn_undo: "↩ 最後の区間を取消",
+    points_title: "点位一覧（ページ分割高速モード）",
+    search_ph: "点名 / コード検索...",
+    th_name: "点名",
+    th_desc: "コード",
+    th_e: "E (東/Y)",
+    th_n: "N (北/X)",
+    th_op: "操作",
+    btn_prev: "◀ 前へ",
+    btn_next: "次へ ▶",
+    btn_delete_short: "削除",
+    lines_empty: "ラインなし。「連続ライン開始」をクリックし、マップ上の点を選んで接続します。",
+    line_meta: "区間数: {segs} · 2D長: {d2} m · 3D長: {d3} m",
+    page_info: "全 {n} 点 · {page}/{pages} ページ",
+    export_options_title: "出力精度と形式オプション",
+    keep_raw: "DXF / CSV / Excel / ローカルWKTで元の測量座標を保持",
+    export_gis_title: "GISトポロジー表とアーカイブ",
+    btn_export_excel: "📊 Excel 2シート (.xlsx)",
+    btn_export_fromto: "🔗 起終点トポロジーCSV",
+    btn_export_geojson: "🌐 GeoJSON（アーカイブ）",
+    export_cad_title: "CAD / Google Earth / CSV",
+    btn_export_dxf: "📐 AutoCAD R12 (.dxf)",
+    btn_export_points_csv: "📄 点位表CSV",
+    btn_export_kml: "🌍 Google Earth (.kml)",
+    toolbar_basemap: "背景地図:",
+    map_local: "📐 ローカルCADグリッド",
+    map_esri: "🛰️ ESRI衛星画像",
+    map_osm: "🗺️ OSM道路地図",
+    btn_fit: "🔍 全体表示",
+    toolbar_label: "点名:",
+    label_auto: "重なり自動回避",
+    label_all: "表示範囲をすべて表示",
+    label_minimal: "選択点/端点のみ",
+    label_off: "非表示",
+    toolbar_snap: "スナップ:",
+    snap_off: "オフ",
+    sel_selected: "選択点:",
+    sel_name_ph: "点名",
+    sel_desc_ph: "コード",
+    btn_save: "保存",
+    btn_line_from: "この点からライン作成",
+    btn_delete: "削除",
+    btn_cancel: "キャンセル",
+    calib_banner: "🎯 衛星図上で対応する基準点の位置をクリックしてください...",
+    hud_unprojected: "未投影（Local Grid）",
+    hud_snapped: "スナップ · {px}px",
+    hud_z: "Z (標高)",
+    hud_preview_line: "📏 プレビュー: {from} → {to}<br/>2D {d2} m · 3D {d3} m",
+    hud_preview_start: "✏️ クリックでこの点からライン開始",
+    alert_need_satellite: "先に背景地図をESRI衛星画像またはOSM道路地図に切り替えてから地理座標を取得してください！",
+    alert_need_two_points: "2点キャリブレーションには2点以上の測点が必要です！",
+    alert_pick_two_controls: "異なる2つの基準点AとBを選択してください！",
+    alert_pick_targets: "先に衛星図上でAとBの目標位置を取得してください！",
+    alert_coincident: "2つのローカル基準点が一致しているため算出できません！",
+    alert_sheetjs_read: "SheetJSが読み込まれていません。ネットワークまたはローカルライブラリを確認してください",
+    alert_sheetjs_xlsx: "SheetJSが読み込まれていないため.xlsxを出力できません",
+    alert_no_lines: "出力できるラインデータがありません！",
+    alert_no_geo_kml: "点が未キャリブレーションのLocal Gridにあります。KML出力前にキャリブレーションまたはUTMゾーンを設定してください！"
+  }
 };
 
-function setLanguage(lang) {
-  try { localStorage.setItem('fp_lang', lang); } catch (e) {}
-  const dict = I18N[lang] || I18N.zh;
+const LANG_HTML = { zh: 'zh-CN', en: 'en', de: 'de', fr: 'fr', ja: 'ja' };
+let currentLang = 'zh';
+
+/** 取当前语言文案；缺失时回退中文，再回退 key 本身。vars 用 {name} 占位。 */
+function t(key, vars) {
+  const dict = I18N[currentLang] || I18N.zh;
+  let s = dict[key] != null ? dict[key] : (I18N.zh[key] != null ? I18N.zh[key] : key);
+  if (vars) {
+    for (const k in vars) {
+      s = s.replace(new RegExp('\\{' + k + '\\}', 'g'), () => String(vars[k]));
+    }
+  }
+  return s;
+}
+
+/** 翻译 HTML 中的静态文案：data-i18n（textContent）、data-i18n-placeholder（placeholder）。 */
+function applyStaticTranslations() {
+  document.documentElement.lang = LANG_HTML[currentLang] || 'zh-CN';
+  document.title = t('app_title');
   document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (dict[key]) el.textContent = dict[key];
+    el.textContent = t(el.getAttribute('data-i18n'));
   });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+  });
+}
+
+/** 重绘所有由 JS 动态生成、含文案的界面区域。 */
+function refreshLocalizedUI() {
+  updateCrsBadge();
+  updateDrawModeUI();
+  updateCalibUI();
+  updateStatsUI();
+  renderPointsTable();
+  renderLinesList();
+  hideHoverCard();
+}
+
+function setLanguage(lang) {
+  if (!I18N[lang]) lang = 'zh';
+  currentLang = lang;
+  try { localStorage.setItem('fp_lang', lang); } catch (e) {}
+  applyStaticTranslations();
+  refreshLocalizedUI();
 }
 
 /* =========================================================================
@@ -376,14 +996,7 @@ function initMap(isLocal, targetBaseType) {
   state.baseMapType = targetBaseType || (isLocal ? 'local' : 'esri');
   document.getElementById('basemap-select').value = state.baseMapType;
 
-  const badge = document.getElementById('crs-status-badge');
-  if (isLocal) {
-    badge.textContent = 'Local CAD Grid (局部平面)';
-    badge.className = 'badge warn';
-  } else {
-    badge.textContent = state.helmert ? 'WGS84 (已两点卫星校准)' : 'WGS84 (地理投影)';
-    badge.className = 'badge ok';
-  }
+  updateCrsBadge();
 
   const mapOpts = isLocal
     ? { crs: L.CRS.Simple, minZoom: -12, maxZoom: 12, preferCanvas: true, zoomControl: true, attributionControl: false }
@@ -437,6 +1050,18 @@ function initMap(isLocal, targetBaseType) {
 
   renderAllPointsAndLines();
   fitAllPoints();
+}
+
+function updateCrsBadge() {
+  const badge = document.getElementById('crs-status-badge');
+  if (!badge) return;
+  if (state.mapMode === 'local') {
+    badge.textContent = t('crs_local_badge');
+    badge.className = 'badge warn';
+  } else {
+    badge.textContent = t(state.helmert ? 'crs_geo_calib_badge' : 'crs_geo_badge');
+    badge.className = 'badge ok';
+  }
 }
 
 function switchBaseMap(type) {
@@ -518,7 +1143,7 @@ function handleMapHover() {
 
 function showHoverCard(pt, distPx, mousePt) {
   const card = document.getElementById('hover-info-card');
-  const coordGeo = pt.hasGeo ? `${pt.lat.toFixed(7)}, ${pt.lon.toFixed(7)}` : '未投影 (Local Grid)';
+  const coordGeo = pt.hasGeo ? `${pt.lat.toFixed(7)}, ${pt.lon.toFixed(7)}` : t('hud_unprojected');
 
   let previewHtml = '';
   if (state.drawMode) {
@@ -528,22 +1153,22 @@ function showHoverCard(pt, distPx, mousePt) {
       if (prevPt && prevPt.id !== pt.id) {
         const d2 = calcDist2D(prevPt, pt);
         const d3 = calcDist3D(prevPt, pt);
-        previewHtml = `<div class="hud-preview">📏 连线预览: ${escapeHtml(prevPt.name)} → ${escapeHtml(pt.name)}<br/>平距 ${d2.toFixed(3)} m · 斜距 ${d3.toFixed(3)} m</div>`;
+        previewHtml = `<div class="hud-preview">${t('hud_preview_line', { from: escapeHtml(prevPt.name), to: escapeHtml(pt.name), d2: d2.toFixed(3), d3: d3.toFixed(3) })}</div>`;
       }
     } else {
-      previewHtml = `<div class="hud-preview">✏️ 点击即可作为起点开始连线</div>`;
+      previewHtml = `<div class="hud-preview">${t('hud_preview_start')}</div>`;
     }
   }
 
   card.innerHTML = `
     <div class="hud-header">
       <span class="hud-name">${escapeHtml(pt.name)}${pt.desc ? ` <small style="color:#94a3b8">[${escapeHtml(pt.desc)}]</small>` : ''}</span>
-      <span class="hud-snap-tag">已吸附 · ${distPx.toFixed(0)}px</span>
+      <span class="hud-snap-tag">${t('hud_snapped', { px: distPx.toFixed(0) })}</span>
     </div>
     <div class="hud-grid">
-      <span class="hud-k">E (东/Y)</span><span class="hud-v">${pt.rawE.toFixed(3)}</span>
-      <span class="hud-k">N (北/X)</span><span class="hud-v">${pt.rawN.toFixed(3)}</span>
-      <span class="hud-k">Z (高程)</span><span class="hud-v">${pt.z.toFixed(3)} m</span>
+      <span class="hud-k">${t('th_e')}</span><span class="hud-v">${pt.rawE.toFixed(3)}</span>
+      <span class="hud-k">${t('th_n')}</span><span class="hud-v">${pt.rawN.toFixed(3)}</span>
+      <span class="hud-k">${t('hud_z')}</span><span class="hud-v">${pt.z.toFixed(3)} m</span>
       <span class="hud-k">WGS84</span><span class="hud-v">${coordGeo}</span>
     </div>
     ${previewHtml}
@@ -575,17 +1200,16 @@ function handleMapClick(e) {
   // 1) 若正在拾取卫星校准点
   if (state.pickTarget) {
     if (state.mapMode !== 'geo') {
-      alert('请先将底图切换为 ESRI 卫星图或 OSM 街道图后再拾取地理坐标！');
+      alert(t('alert_need_satellite'));
       return;
     }
     const target = { lat: e.latlng.lat, lon: e.latlng.lng };
     if (state.pickTarget === 'A') {
       state.calibTargetA = target;
-      document.getElementById('calib-a-info').textContent = `A 目标位置：${target.lat.toFixed(6)}, ${target.lon.toFixed(6)}`;
     } else {
       state.calibTargetB = target;
-      document.getElementById('calib-b-info').textContent = `B 目标位置：${target.lat.toFixed(6)}, ${target.lon.toFixed(6)}`;
     }
+    updateCalibUI();
     cancelPickCalib();
     return;
   }
@@ -726,14 +1350,18 @@ function onDisplayOptionChange() {
 /* =========================================================================
  * 9. 连线作业逻辑 (增量刷新，不卡顿)
  * ========================================================================= */
-function toggleDrawMode(forceState) {
-  state.drawMode = (typeof forceState === 'boolean') ? forceState : !state.drawMode;
+function updateDrawModeUI() {
   const b1 = document.getElementById('btn-draw-toggle');
   const b2 = document.getElementById('btn-draw-mode-2');
-  b1.textContent = state.drawMode ? '✏️ 连线模式：开' : '✏️ 连线模式：关';
+  b1.textContent = state.drawMode ? t('draw_toggle_on') : t('draw_toggle_off');
   b1.className = state.drawMode ? 'sm active-mode' : 'sm';
-  b2.textContent = state.drawMode ? '⏹ 结束当前连线' : '✏️ 开启连续连线';
+  b2.textContent = state.drawMode ? t('btn_draw_off') : t('btn_draw_on');
   b2.className = state.drawMode ? 'active-mode' : '';
+}
+
+function toggleDrawMode(forceState) {
+  state.drawMode = (typeof forceState === 'boolean') ? forceState : !state.drawMode;
+  updateDrawModeUI();
 
   if (state.drawMode && !getActiveLine()) {
     createNewLine();
@@ -920,7 +1548,7 @@ function reprojectAllPoints() {
 }
 
 function startPickCalib(which) {
-  if (state.points.length < 2) { alert('至少需要 2 个测点才能进行两点校准！'); return; }
+  if (state.points.length < 2) { alert(t('alert_need_two_points')); return; }
   if (state.mapMode !== 'geo') {
     switchBaseMap('esri');
   }
@@ -938,8 +1566,8 @@ function solveAndApplyHelmert() {
   const idB = document.getElementById('calib-pt-b').value;
   const ptA = state.pointMap.get(idA);
   const ptB = state.pointMap.get(idB);
-  if (!ptA || !ptB || idA === idB) { alert('请选择两个不同的控制点 A 和 B！'); return; }
-  if (!state.calibTargetA || !state.calibTargetB) { alert('请先在卫星图上分别拾取 A 和 B 的目标位置！'); return; }
+  if (!ptA || !ptB || idA === idB) { alert(t('alert_pick_two_controls')); return; }
+  if (!state.calibTargetA || !state.calibTargetB) { alert(t('alert_pick_targets')); return; }
 
   const mA = latLonToMercator(state.calibTargetA.lat, state.calibTargetA.lon);
   const mB = latLonToMercator(state.calibTargetB.lat, state.calibTargetB.lon);
@@ -947,7 +1575,7 @@ function solveAndApplyHelmert() {
   const de = ptB.baseE - ptA.baseE;
   const dn = ptB.baseN - ptA.baseN;
   const d2 = de * de + dn * dn;
-  if (d2 < 1e-6) { alert('两个局部控制点重合，无法解算！'); return; }
+  if (d2 < 1e-6) { alert(t('alert_coincident')); return; }
 
   const dX = mB.x - mA.x;
   const dY = mB.y - mA.y;
@@ -959,7 +1587,7 @@ function solveAndApplyHelmert() {
   const rotDeg = Math.atan2(b, a) * 180 / Math.PI;
 
   state.helmert = { a, b, tx, ty, scale, rotDeg };
-  document.getElementById('helmert-status').textContent = `已校准 · 旋转 ${rotDeg.toFixed(2)}° · 比例 ${scale.toFixed(4)}`;
+  updateCalibUI();
 
   for (const pt of state.points) computePointCoords(pt);
   initMap(false, state.baseMapType === 'local' ? 'esri' : state.baseMapType);
@@ -970,10 +1598,21 @@ function resetHelmert() {
   state.helmert = null;
   state.calibTargetA = null;
   state.calibTargetB = null;
-  document.getElementById('calib-a-info').textContent = 'A 目标位置：未拾取';
-  document.getElementById('calib-b-info').textContent = 'B 目标位置：未拾取';
-  document.getElementById('helmert-status').textContent = '当前状态：未校准';
+  updateCalibUI();
   reprojectAllPoints();
+}
+
+function updateCalibUI() {
+  const a = state.calibTargetA, b = state.calibTargetB;
+  document.getElementById('calib-a-info').textContent = a
+    ? t('calib_info_a', { lat: a.lat.toFixed(6), lon: a.lon.toFixed(6) })
+    : t('calib_a_none');
+  document.getElementById('calib-b-info').textContent = b
+    ? t('calib_info_b', { lat: b.lat.toFixed(6), lon: b.lon.toFixed(6) })
+    : t('calib_b_none');
+  document.getElementById('helmert-status').textContent = state.helmert
+    ? t('helmert_solved', { rot: state.helmert.rotDeg.toFixed(2), scale: state.helmert.scale.toFixed(4) })
+    : t('helmert_none');
 }
 
 /* =========================================================================
@@ -1076,7 +1715,7 @@ function handleFileInput(e) {
   const append = document.getElementById('append-mode').checked;
 
   if (ext === 'xlsx' || ext === 'xls') {
-    if (typeof XLSX === 'undefined') { alert('SheetJS 库未加载，请检查网络或本地 libs'); return; }
+    if (typeof XLSX === 'undefined') { alert(t('alert_sheetjs_read')); return; }
     const reader = new FileReader();
     reader.onload = (ev) => {
       const wb = XLSX.read(ev.target.result, { type: 'array' });
@@ -1258,7 +1897,7 @@ function renderPointsTable() {
 
   const start = (state.page - 1) * state.pageSize;
   const slice = filtered.slice(start, start + state.pageSize);
-  document.getElementById('pt-page-info').textContent = `共 ${filtered.length} 点 · 第 ${state.page}/${totalPages} 页`;
+  document.getElementById('pt-page-info').textContent = t('page_info', { n: filtered.length, page: state.page, pages: totalPages });
 
   tbody.innerHTML = slice.map(pt => `
     <tr class="pt-row ${state.selectedPointId === pt.id ? 'selected' : ''}" onclick="focusPointOnMap('${pt.id}')">
@@ -1267,7 +1906,7 @@ function renderPointsTable() {
       <td>${pt.rawE.toFixed(2)}</td>
       <td>${pt.rawN.toFixed(2)}</td>
       <td>${pt.z.toFixed(2)}</td>
-      <td><button class="sm danger" onclick="event.stopPropagation(); deletePointById('${pt.id}')">删</button></td>
+      <td><button class="sm danger" onclick="event.stopPropagation(); deletePointById('${pt.id}')">${t('btn_delete_short')}</button></td>
     </tr>
   `).join('');
 }
@@ -1310,7 +1949,7 @@ function deletePointById(ptId) {
 function renderLinesList() {
   const el = document.getElementById('lines-list');
   if (state.lines.length === 0) {
-    el.innerHTML = `<div class="muted-note">暂无线路。点击“开启连续连线”后在地图上点选点位即可连接。</div>`;
+    el.innerHTML = `<div class="muted-note">${t('lines_empty')}</div>`;
     return;
   }
   el.innerHTML = state.lines.map(line => {
@@ -1321,9 +1960,9 @@ function renderLinesList() {
         <div class="row">
           <input class="inline-input" style="font-weight:700; color:#38bdf8;" value="${escapeAttr(line.name)}"
             onchange="renameLine('${line.id}', this.value)" onclick="event.stopPropagation()" />
-          <button class="sm danger" style="flex:0;" onclick="event.stopPropagation(); deleteLine('${line.id}')">删</button>
+          <button class="sm danger" style="flex:0;" onclick="event.stopPropagation(); deleteLine('${line.id}')">${t('btn_delete_short')}</button>
         </div>
-        <div class="muted-note">段数: ${segs} · 2D长: ${d2.toFixed(3)} m · 3D长: ${d3.toFixed(3)} m</div>
+        <div class="muted-note">${t('line_meta', { segs: segs, d2: d2.toFixed(3), d3: d3.toFixed(3) })}</div>
       </div>
     `;
   }).join('');
@@ -1344,7 +1983,7 @@ function refreshCalibDropdowns() {
 }
 
 function updateStatsUI() {
-  document.getElementById('stats-badge').textContent = `${state.points.length} 点 · ${state.lines.length} 线`;
+  document.getElementById('stats-badge').textContent = t('stats_badge', { points: state.points.length, lines: state.lines.length });
 }
 
 function switchTab(tabId, btn) {
@@ -1355,7 +1994,7 @@ function switchTab(tabId, btn) {
 }
 
 /* =========================================================================
- * 13. 导出模块 (Excel 双表 / From-To CSV / 标准无表头南方DAT / DXF / KML / GeoJSON)
+ * 13. 导出模块 (Excel 双表 / From-To CSV / 点位表 CSV / DXF / KML / GeoJSON)
  * ========================================================================= */
 function buildFromToRows() {
   const keepRaw = document.getElementById('keep-raw-export').checked;
@@ -1398,7 +2037,7 @@ function buildPointExportRows() {
 }
 
 function exportExcelWorkbook() {
-  if (typeof XLSX === 'undefined') { alert('SheetJS 未加载，无法导出 .xlsx'); return; }
+  if (typeof XLSX === 'undefined') { alert(t('alert_sheetjs_xlsx')); return; }
   const wb = XLSX.utils.book_new();
   const wsPts = XLSX.utils.json_to_sheet(buildPointExportRows());
   const wsLines = XLSX.utils.json_to_sheet(buildFromToRows());
@@ -1419,7 +2058,7 @@ function rowsToCSV(rows) {
 
 function exportFromToCSV() {
   const rows = buildFromToRows();
-  if (!rows.length) { alert('暂无连线数据可导出！'); return; }
+  if (!rows.length) { alert(t('alert_no_lines')); return; }
   downloadText(rowsToCSV(rows), 'from_to_lines_topology.csv', 'text/csv;charset=utf-8');
 }
 
@@ -1427,20 +2066,6 @@ function exportPointsCSV() {
   const rows = buildPointExportRows();
   if (!rows.length) return;
   downloadText(rowsToCSV(rows), 'survey_points.csv', 'text/csv;charset=utf-8');
-}
-
-function exportSouthDAT() {
-  if (!state.points.length) return;
-  const keepRaw = document.getElementById('keep-raw-export').checked;
-  const includeHeader = document.getElementById('dat-include-header').checked;
-  const lines = [];
-  if (includeHeader) lines.push('点名,编码,东坐标,北坐标,高程');
-  for (const p of state.points) {
-    const e = keepRaw ? p.rawE : p.metricE;
-    const n = keepRaw ? p.rawN : p.metricN;
-    lines.push(`${p.name},${p.desc || ''},${e.toFixed(3)},${n.toFixed(3)},${p.z.toFixed(3)}`);
-  }
-  downloadText(lines.join('\r\n'), 'south_rtk_export.dat', 'text/plain;charset=utf-8');
 }
 
 function exportGeoJSON() {
@@ -1470,7 +2095,7 @@ function exportGeoJSON() {
 
 function exportKML() {
   const geoPts = state.points.filter(p => p.hasGeo);
-  if (!geoPts.length) { alert('当前点位处于未校准的 Local Grid，请先校准或设置投影带后再导出 KML！'); return; }
+  if (!geoPts.length) { alert(t('alert_no_geo_kml')); return; }
   let body = '';
   for (const p of geoPts) {
     body += `<Placemark><name>${escapeXml(p.name)}</name><description>${escapeXml(p.desc)}</description><Point><coordinates>${p.lon},${p.lat},${p.z}</coordinates></Point></Placemark>\n`;
@@ -1621,13 +2246,13 @@ function escapeAttr(s) { return escapeHtml(s); }
 function escapeXml(s) { return escapeHtml(s); }
 
 window.addEventListener('DOMContentLoaded', () => {
+  let savedLang = 'zh';
   try {
-    const savedLang = localStorage.getItem('fp_lang');
-    if (savedLang) {
-      document.getElementById('lang-select').value = savedLang;
-      setLanguage(savedLang);
-    }
+    const stored = localStorage.getItem('fp_lang');
+    if (stored && I18N[stored]) savedLang = stored;
   } catch (e) {}
+  document.getElementById('lang-select').value = savedLang;
+  setLanguage(savedLang);
 
   // 拖拽上传支持
   const dz = document.getElementById('dropzone');

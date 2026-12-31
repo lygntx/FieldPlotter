@@ -15,8 +15,7 @@ const I18N = {
     tab_export: "3. 导出拓扑/CAD",
     quick_samples: "测试数据快速加载",
     import_data: "导入外业数据 / 存档回导",
-    sample_south10: "10点南方DAT",
-    sample_south12: "12点南方DAT",
+    sample_wgs84_20: "20点 WGS84 演示",
     sample_austin30: "30点UTM(Austin)",
     sample_bench3000: "⚡ 3000点压测",
     dropzone: "点击选择或拖拽文件 (.dat, .csv, .txt, .xlsx, .geojson)",
@@ -132,8 +131,7 @@ const I18N = {
     tab_export: "3. 匯出拓撲/CAD",
     quick_samples: "測試資料快速載入",
     import_data: "匯入外業資料 / 存檔還原",
-    sample_south10: "10點南方DAT",
-    sample_south12: "12點南方DAT",
+    sample_wgs84_20: "20點 WGS84 示範資料",
     sample_austin30: "30點UTM(Austin)",
     sample_bench3000: "⚡ 3000點壓測",
     dropzone: "點擊選擇或拖曳檔案 (.dat, .csv, .txt, .xlsx, .geojson)",
@@ -249,8 +247,7 @@ const I18N = {
     tab_export: "3. Export Topology/CAD",
     quick_samples: "Quick Sample Datasets",
     import_data: "Import Survey / Project Files",
-    sample_south10: "10-pt South DAT",
-    sample_south12: "12-pt South DAT",
+    sample_wgs84_20: "20-pt WGS84 Demo",
     sample_austin30: "30-pt UTM (Austin)",
     sample_bench3000: "⚡ 3000-pt Stress Test",
     dropzone: "Click or drop a file (.dat, .csv, .txt, .xlsx, .geojson)",
@@ -366,8 +363,7 @@ const I18N = {
     tab_export: "3. Export Topologie/CAD",
     quick_samples: "Beispieldaten laden",
     import_data: "Messdaten / Projekt importieren",
-    sample_south10: "10-Pkt.-South-DAT",
-    sample_south12: "12-Pkt.-South-DAT",
+    sample_wgs84_20: "20-Pkt.-WGS84-Demo",
     sample_austin30: "30-Pkt.-UTM (Austin)",
     sample_bench3000: "⚡ 3000-Pkt.-Stresstest",
     dropzone: "Datei auswählen oder ablegen (.dat, .csv, .txt, .xlsx, .geojson)",
@@ -483,8 +479,7 @@ const I18N = {
     tab_export: "3. Export topologie/CAO",
     quick_samples: "Jeux de données test",
     import_data: "Importer levés / projets",
-    sample_south10: "DAT South 10 pts",
-    sample_south12: "DAT South 12 pts",
+    sample_wgs84_20: "Démo WGS84 20 pts",
     sample_austin30: "UTM 30 pts (Austin)",
     sample_bench3000: "⚡ Test de charge 3000 pts",
     dropzone: "Cliquez ou déposez un fichier (.dat, .csv, .txt, .xlsx, .geojson)",
@@ -600,8 +595,7 @@ const I18N = {
     tab_export: "3. トポロジー/CAD出力",
     quick_samples: "サンプルデータ読込",
     import_data: "測量データ・案件読込",
-    sample_south10: "南方DAT 10点",
-    sample_south12: "南方DAT 12点",
+    sample_wgs84_20: "WGS84 20点デモ",
     sample_austin30: "UTM 30点 (Austin)",
     sample_bench3000: "⚡ 3000点負荷テスト",
     dropzone: "クリックまたはドラッグでファイル選択 (.dat, .csv, .txt, .xlsx, .geojson)",
@@ -710,7 +704,7 @@ const I18N = {
 };
 
 const LANG_HTML = { zh: 'zh-CN', 'zh-TW': 'zh-TW', en: 'en', de: 'de', fr: 'fr', ja: 'ja' };
-let currentLang = 'zh';
+let currentLang = 'en';
 
 /** 取当前语言文案；缺失时回退中文，再回退 key 本身。vars 用 {name} 占位，单趟替换，替换值内的 {x} 不再二次解析。 */
 function t(key, vars) {
@@ -722,7 +716,7 @@ function t(key, vars) {
 
 /** 翻译 HTML 中的静态文案：data-i18n（textContent）、data-i18n-placeholder（placeholder）。 */
 function applyStaticTranslations() {
-  document.documentElement.lang = LANG_HTML[currentLang] || 'zh-CN';
+  document.documentElement.lang = LANG_HTML[currentLang] || 'en';
   document.title = t('app_title');
   document.querySelectorAll('[data-i18n]').forEach(el => {
     el.textContent = t(el.getAttribute('data-i18n'));
@@ -744,7 +738,7 @@ function refreshLocalizedUI() {
 }
 
 function setLanguage(lang) {
-  if (!I18N[lang]) lang = 'zh';
+  if (!I18N[lang]) lang = 'en';
   currentLang = lang;
   try { localStorage.setItem('fp_lang', lang); } catch (e) {}
   applyStaticTranslations();
@@ -2260,40 +2254,51 @@ function downloadText(content, filename, mime) {
 }
 
 /* =========================================================================
- * 14. 内置测试数据集 (含 10 点 / 12 点南方 DAT、Austin 30 点、3000 点压测)
+ * 14. 内置演示数据集 (20 点 WGS84 演示、Austin 30 点 UTM、3000 点压测)
  * ========================================================================= */
 function loadSample(type) {
   document.getElementById('append-mode').checked = false;
-  if (type === 'south10') {
-    document.getElementById('format-select').value = 'south_dat';
+  if (type === 'wgs84_20') {
+    // 20 点 WGS84 经纬度演示数据（地块边界 / 中线 / 电力线 / 控制点），加载后自动连好线并定位到卫星图
+    document.getElementById('format-select').value = 'latlon';
+    document.getElementById('unit-select').value = 'm';
+    document.getElementById('utm-zone').value = 13;
+    document.getElementById('utm-hemi').value = 'N';
     document.getElementById('raw-input').value =
-`1,,13766.816,42999.320,3.927
-2..1,,13785.592,42999.252,3.984
-3..2,,13785.600,42998.619,4.005
-4..3,,13786.549,42995.708,4.753
-5..4,,13787.448,42995.752,4.760
-6..5,,13787.553,42994.223,4.948
-7..6,,13787.449,42992.601,4.961
-8..7,,13787.510,42990.651,4.934
-9..4,,13785.744,42995.016,4.848
-10..9,,13785.698,42993.962,4.957`;
+`B1,40.01480,-105.27050,1652.4,Boundary
+B2,40.01495,-105.26970,1652.9,Boundary
+B3,40.01480,-105.26890,1651.8,Boundary
+B4,40.01440,-105.26890,1651.2,Boundary
+B5,40.01400,-105.26890,1650.7,Boundary
+B6,40.01385,-105.26970,1650.4,Boundary
+B7,40.01400,-105.27050,1650.9,Boundary
+B8,40.01440,-105.27050,1651.6,Boundary
+CL1,40.01440,-105.27040,1651.5,Centerline
+CL2,40.01442,-105.27010,1651.7,Centerline
+CL3,40.01443,-105.26980,1652.0,Centerline
+CL4,40.01445,-105.26950,1652.2,Centerline
+CL5,40.01446,-105.26920,1652.0,Centerline
+PWR1,40.01472,-105.27030,1652.6,PowerPole
+PWR2,40.01474,-105.26995,1652.8,PowerPole
+PWR3,40.01476,-105.26960,1653.0,PowerPole
+PWR4,40.01478,-105.26925,1653.1,PowerPole
+CP1,40.01482,-105.27042,1652.9,Control
+CP2,40.01485,-105.26910,1653.2,Control
+BM1,40.01410,-105.27000,1651.1,Benchmark`;
     importFromTextarea();
-  } else if (type === 'south12') {
-    document.getElementById('format-select').value = 'south_dat';
-    document.getElementById('raw-input').value =
-`1,,12377.956,48291.011,4.090
-2,,12375.220,48296.440,3.980
-3,,12372.105,48302.812,3.850
-4,,12369.510,48308.120,3.720
-5,,12366.804,48313.550,3.610
-6,,12363.920,48318.900,3.490
-7,,12360.415,48322.340,3.380
-8,,12357.880,48325.710,3.210
-9,,12355.102,48328.450,3.120
-10,,12353.660,48329.880,3.050
-11,,12352.410,48330.520,2.990
-12,,12351.307,48331.126,2.944`;
-    importFromTextarea();
+    const idByName = new Map(state.points.map(p => [p.name, p.id]));
+    const addLine = (name, names, closeLoop) => {
+      const pointIds = names.map(n => idByName.get(n)).filter(Boolean);
+      if (closeLoop && pointIds.length) pointIds.push(pointIds[0]);
+      state.lines.push({ id: nextUid('L'), name, pointIds });
+    };
+    addLine('Boundary', ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8'], true);
+    addLine('Centerline', ['CL1', 'CL2', 'CL3', 'CL4', 'CL5'], false);
+    addLine('PowerLine', ['PWR1', 'PWR2', 'PWR3', 'PWR4'], false);
+    state.activeLineId = state.lines.length ? state.lines[0].id : null;
+    renderAllPointsAndLines();
+    renderLinesList();
+    refreshCalibDropdowns();
   } else if (type === 'austin30') {
     document.getElementById('format-select').value = 'pnezd';
     document.getElementById('unit-select').value = 'm';
@@ -2358,7 +2363,7 @@ function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;
 function escapeAttr(s) { return escapeHtml(s); }
 function escapeXml(s) { return escapeHtml(s); }
 
-/** 启动语言：URL `?lang=` 优先（供站外链接/落地页直达指定语言），其次上次选择，默认中文。 */
+/** 启动语言：URL `?lang=` 优先（供站外链接/落地页直达指定语言），其次上次选择，默认英文（海外工具站）。 */
 function initialLanguage() {
   try {
     const q = new URLSearchParams(location.search).get('lang');
@@ -2368,7 +2373,7 @@ function initialLanguage() {
     const stored = localStorage.getItem('fp_lang');
     if (stored && I18N[stored]) return stored;
   } catch (e) {}
-  return 'zh';
+  return 'en';
 }
 
 window.addEventListener('DOMContentLoaded', () => {
@@ -2387,6 +2392,7 @@ window.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 默认先加载你的 10 点南方 DAT，方便直接验证磁吸与悬浮窗
-  loadSample('south10');
+  // 默认空白工程：不预载示例数据，只渲染离线 CAD 网格；导入文件或点击演示数据后再绘制
+  initMap(true, 'local');
+  clearProject();
 });

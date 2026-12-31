@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FieldPlotter v2.3 — 高性能 RTK 测绘绘图 & GIS 拓扑工具</title>
+  <title>FieldPlotter v2.3 — High-performance RTK Survey Plotter & GIS Topology Tool</title>
 
   <!-- 本地 Leaflet 1.9.4 -->
   <link rel="stylesheet" href="css/leaflet.css" />
@@ -20,10 +20,10 @@
     <span>📐 FieldPlotter</span>
     <span class="badge">v2.3 Canvas 60fps</span>
     <span id="crs-status-badge" class="badge ok">Local CAD Grid</span>
-    <span id="stats-badge" class="badge">0 点 · 0 线</span>
+    <span id="stats-badge" class="badge">0 pts · 0 lines</span>
   </div>
   <div class="header-right">
-    <button id="btn-draw-toggle" class="sm" onclick="toggleDrawMode()">✏️ 连线模式：关</button>
+    <button id="btn-draw-toggle" class="sm" onclick="toggleDrawMode()">✏️ Draw mode: off</button>
     <select id="lang-select" style="width:104px;" onchange="setLanguage(this.value)">
       <option value="zh">🇨🇳 中文</option>
       <option value="zh-TW">繁體中文</option>
@@ -51,11 +51,10 @@
           <span data-i18n="quick_samples">测试数据快速加载</span>
         </div>
         <div class="row">
-          <button class="sm primary" onclick="loadSample('south10')" data-i18n="sample_south10">10点南方DAT</button>
-          <button class="sm" onclick="loadSample('south12')" data-i18n="sample_south12">12点南方DAT</button>
+          <button class="sm primary" onclick="loadSample('wgs84_20')" data-i18n="sample_wgs84_20">20-pt WGS84 Demo</button>
+          <button class="sm" onclick="loadSample('austin30')" data-i18n="sample_austin30">30点UTM(Austin)</button>
         </div>
         <div class="row mt-6">
-          <button class="sm" onclick="loadSample('austin30')" data-i18n="sample_austin30">30点UTM(Austin)</button>
           <button class="sm warn" onclick="loadSample('bench3000')" data-i18n="sample_bench3000">⚡ 3000点压测</button>
         </div>
       </div>

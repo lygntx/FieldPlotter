@@ -26,7 +26,7 @@ uv run python -m http.server 8080
 # 浏览器打开 http://localhost:8080/main.html
 ```
 
-首次打开自动载入 10 点南方 DAT 样例。ESRI / OSM 底图瓦片需要联网；其余功能离线可用。
+首次打开为空白工程、默认英文界面；点击 **20-pt WGS84 Demo** 载入 20 点 WGS84 演示数据（自动生成 Boundary / Centerline / PowerLine 三条连线并定位到卫星图）。ESRI / OSM 底图瓦片需要联网；其余功能离线可用。
 
 ## 界面
 

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FieldPlotter v2.3 — 高性能 RTK 测绘绘图 & GIS 拓扑工具</title>
+
+  <!-- 本地 Leaflet 1.9.4 -->
+  <link rel="stylesheet" href="css/leaflet.css" />
+  <script src="js/leaflet.js"></script>
+
+  <!-- 本地 SheetJS（客户端生成/读取 .xlsx 双表 Excel） -->
+  <script src="js/xlsx.full.min.js"></script>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span>📐 FieldPlotter</span>
+    <span class="badge">v2.3 Canvas 60fps</span>
+    <span id="crs-status-badge" class="badge ok">Local CAD Grid</span>
+    <span id="stats-badge" class="badge">0 点 · 0 线</span>
+  </div>
+  <div class="header-right">
+    <button id="btn-draw-toggle" class="sm" onclick="toggleDrawMode()">✏️ 连线模式：关</button>
+    <select id="lang-select" style="width:92px;" onchange="setLanguage(this.value)">
+      <option value="zh">🇨🇳 中文</option>
+      <option value="en">🇺🇸 EN</option>
+      <option value="de">🇩🇪 DE</option>
+      <option value="fr">🇫🇷 FR</option>
+      <option value="ja">🇯🇵 日本語</option>
+    </select>
+  </div>
+</header>
+
+<div class="main">
+  <!-- 左侧操作面板 -->
+  <aside>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-import" onclick="switchTab('tab-import', this)">1. 导入与坐标</button>
+      <button class="tab-btn" data-tab="tab-work" onclick="switchTab('tab-work', this)">2. 点线作业</button>
+      <button class="tab-btn" data-tab="tab-export" onclick="switchTab('tab-export', this)">3. 导出拓扑/CAD</button>
+    </div>
+
+    <!-- Tab 1: 导入与坐标 -->
+    <div id="tab-import" class="tab-content active">
+      <div class="card">
+        <div class="card-title">
+          <span data-i18n="quick_samples">测试数据快速加载</span>
+        </div>
+        <div class="row">
+          <button class="sm primary" onclick="loadSample('south10')">10点南方DAT</button>
+          <button class="sm" onclick="loadSample('south12')">12点南方DAT</button>
+        </div>
+        <div class="row mt-6">
+          <button class="sm" onclick="loadSample('austin30')">30点UTM(Austin)</button>
+          <button class="sm warn" onclick="loadSample('bench3000')">⚡ 3000点压测</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span data-i18n="import_data">导入外业数据 / 存档回导</span>
+        </div>
+        <div id="dropzone" class="dropzone" onclick="document.getElementById('file-input').click()">
+          点击选择或拖拽文件 (.dat, .csv, .txt, .xlsx, .geojson)
+        </div>
+        <input type="file" id="file-input" style="display:none" accept=".dat,.csv,.txt,.xlsx,.xls,.geojson,.json" onchange="handleFileInput(event)" />
+
+        <label>或直接粘贴坐标文本：</label>
+        <textarea id="raw-input" placeholder="支持：南方DAT (点名,编码,Y东,X北,高程)、PNEZD、PENZD、WGS84经纬度..."></textarea>
+
+        <div class="row mt-6">
+          <label class="checkbox-line">
+            <input type="checkbox" id="append-mode" />
+            <span>连续作业 (追加到现有工程)</span>
+          </label>
+        </div>
+        <div class="row mt-6">
+          <button class="primary" onclick="importFromTextarea()">解析并加载到地图</button>
+          <button class="danger" style="flex:0.45;" onclick="clearProject()">清空</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">坐标系与投影参数</div>
+        <div class="row">
+          <div>
+            <label>数据格式</label>
+            <select id="format-select">
+              <option value="auto">自动识别 (Auto)</option>
+              <option value="south_dat">南方 DAT (点,码,E,N,Z)</option>
+              <option value="pnezd">PNEZD (点,N,E,Z,码)</option>
+              <option value="penzd">PENZD (点,E,N,Z,码)</option>
+              <option value="latlon">WGS84 (点,Lat,Lon,Z,码)</option>
+            </select>
+          </div>
+          <div>
+            <label>单位</label>
+            <select id="unit-select">
+              <option value="m">米 (Meter)</option>
+              <option value="usft">美制英尺 (US ft)</option>
+              <option value="ft">国际英尺 (Intl ft)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row mt-6">
+          <div>
+            <label>UTM 分带 (1-60)</label>
+            <input type="number" id="utm-zone" value="50" min="1" max="60" />
+          </div>
+          <div>
+            <label>南北半球</label>
+            <select id="utm-hemi">
+              <option value="N">北半球 (N)</option>
+              <option value="S">南半球 (S)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row mt-6">
+          <label class="checkbox-line">
+            <input type="checkbox" id="swap-en" />
+            <span>E / N 坐标互换 (修正XY颠倒)</span>
+          </label>
+        </div>
+
+        <div class="row mt-6">
+          <div>
+            <label>加东偏移 +ΔE (m)</label>
+            <input type="number" id="offset-e" value="0" step="any" />
+          </div>
+          <div>
+            <label>加北偏移 +ΔN (m)</label>
+            <input type="number" id="offset-n" value="0" step="any" />
+          </div>
+        </div>
+        <div class="row mt-6">
+          <button onclick="reprojectAllPoints()">重新计算坐标并刷新</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>🛰️ 两点卫星校准 (Helmert 2D)</span>
+          <button class="sm" onclick="resetHelmert()">重置</button>
+        </div>
+        <p class="muted-note">针对 5 位数局部坐标/带旋转的地方坐标：切到 ESRI 卫星图后，选 2 个距离最远的点在卫星图上点选实际位置即可。</p>
+        <div class="row mt-6">
+          <select id="calib-pt-a"></select>
+          <button class="sm" onclick="startPickCalib('A')">地图拾取 A</button>
+        </div>
+        <div class="muted-note" id="calib-a-info">A 目标位置：未拾取</div>
+        <div class="row mt-6">
+          <select id="calib-pt-b"></select>
+          <button class="sm" onclick="startPickCalib('B')">地图拾取 B</button>
+        </div>
+        <div class="muted-note" id="calib-b-info">B 目标位置：未拾取</div>
+        <div class="row mt-6">
+          <button class="success" onclick="solveAndApplyHelmert()">解算四参数并贴合卫星图</button>
+        </div>
+        <div class="muted-note mt-6" id="helmert-status">当前状态：未校准</div>
+      </div>
+    </div>
+
+    <!-- Tab 2: 点线作业 -->
+    <div id="tab-work" class="tab-content">
+      <div class="card">
+        <div class="card-title">
+          <span>拓扑连线管理 (From → To)</span>
+          <button class="sm primary" onclick="createNewLine()">+ 新建线</button>
+        </div>
+        <div class="row">
+          <button id="btn-draw-mode-2" onclick="toggleDrawMode()">✏️ 开启连续连线</button>
+          <button class="sm" onclick="undoLastSegment()">↩ 撤销上一段</button>
+        </div>
+        <div id="lines-list" class="mt-8" style="max-height:190px; overflow-y:auto;"></div>
+      </div>
+
+      <div class="card" style="padding: 8px;">
+        <div class="card-title">
+          <span>点位列表 (分页极速模式)</span>
+          <span id="pt-page-info" style="color:var(--muted); font-weight:400;"></span>
+        </div>
+        <div class="row" style="margin-bottom:6px;">
+          <input type="text" id="pt-search" placeholder="搜索点名 / 编码..." oninput="onSearchPoints()" />
+        </div>
+        <div style="max-height: 320px; overflow-y: auto; border: 1px solid #1e293b; border-radius: 6px;">
+          <table>
+            <thead>
+              <tr>
+                <th>点名</th>
+                <th>编码</th>
+                <th>E (东/Y)</th>
+                <th>N (北/X)</th>
+                <th>Z</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="points-tbody"></tbody>
+          </table>
+        </div>
+        <div class="row mt-6">
+          <button class="sm" onclick="changePage(-1)">◀ 上页</button>
+          <button class="sm" onclick="changePage(1)">下页 ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: 导出 -->
+    <div id="tab-export" class="tab-content">
+      <div class="card">
+        <div class="card-title">导出精度与格式选项</div>
+        <label class="checkbox-line">
+          <input type="checkbox" id="keep-raw-export" checked />
+          <span>DAT / DXF / 局部WKT 保留原始采集坐标</span>
+        </label>
+        <label class="checkbox-line mt-6">
+          <input type="checkbox" id="dat-include-header" />
+          <span>南方 .dat 导出包含首行表头 (CASS 展点请勿勾选)</span>
+        </label>
+      </div>
+
+      <div class="card">
+        <div class="card-title">GIS 拓扑表格与存档</div>
+        <div class="row">
+          <button class="primary" onclick="exportExcelWorkbook()">📊 Excel 双表 (.xlsx)</button>
+        </div>
+        <div class="row mt-6">
+          <button onclick="exportFromToCSV()">🔗 起止点拓扑 CSV</button>
+          <button onclick="exportGeoJSON()">🌐 GeoJSON (存档)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">测绘手簿 / CAD / Google Earth</div>
+        <div class="row">
+          <button class="success" onclick="exportSouthDAT()">📟 南方 CASS (.dat)</button>
+          <button onclick="exportDXF()">📐 AutoCAD R12 (.dxf)</button>
+        </div>
+        <div class="row mt-6">
+          <button onclick="exportPointsCSV()">📄 点位表 CSV</button>
+          <button onclick="exportKML()">🌍 Google Earth (.kml)</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 右侧地图交互区 -->
+  <div class="map-wrap">
+    <!-- 顶部悬浮工具栏 -->
+    <div class="map-toolbar">
+      <div class="map-toolbar-group">
+        <span style="font-size:11px; color:var(--muted);">底图:</span>
+        <select id="basemap-select" onchange="switchBaseMap(this.value)">
+          <option value="local">📐 Local CAD 网格</option>
+          <option value="esri">🛰️ ESRI 卫星图</option>
+          <option value="osm">🗺️ OSM 街道图</option>
+        </select>
+        <button class="sm" onclick="fitAllPoints()">🔍 全图</button>
+      </div>
+
+      <div class="map-toolbar-group">
+        <span style="font-size:11px; color:var(--muted);">点名:</span>
+        <select id="label-mode-select" onchange="onDisplayOptionChange()">
+          <option value="auto">智能防重叠</option>
+          <option value="all">视口全显</option>
+          <option value="minimal">仅选中/端点</option>
+          <option value="off">隐藏</option>
+        </select>
+
+        <span style="font-size:11px; color:var(--muted); margin-left:4px;">磁吸:</span>
+        <select id="snap-radius-select" onchange="onDisplayOptionChange()">
+          <option value="16" selected>16 px</option>
+          <option value="24">24 px</option>
+          <option value="10">10 px</option>
+          <option value="0">关闭</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="map"></div>
+
+    <!-- 磁吸悬浮信息窗 (HUD) -->
+    <div id="hover-info-card"></div>
+
+    <!-- 选中点快捷编辑栏 -->
+    <div id="selected-point-bar">
+      <span style="font-size:11px; color:var(--accent); font-weight:700;">已选点:</span>
+      <input type="text" id="sel-pt-name" style="width:90px;" placeholder="点名" />
+      <input type="text" id="sel-pt-desc" style="width:90px;" placeholder="编码" />
+      <button class="sm primary" onclick="saveSelectedPointEdit()">保存</button>
+      <button class="sm success" onclick="startLineFromSelected()">从该点连线</button>
+      <button class="sm danger" onclick="deleteSelectedPoint()">删除</button>
+      <button class="sm" onclick="clearSelectedPoint()">✕</button>
+    </div>
+
+    <!-- 拾取校准点提示条 -->
+    <div id="calib-banner">🎯 请在卫星图上点击对应控制点位置... <button class="sm" onclick="cancelPickCalib()">取消</button></div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

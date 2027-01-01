@@ -1632,7 +1632,7 @@ function detectRawFormat(lines) {
   for (const raw of lines) {
     const t = raw.trim();
     if (!t || t.startsWith('#')) continue;
-    const cols = t.split(/[,\t;]+/).map(s => s.trim());
+    const cols = t.split(/[,\t;]/).map(s => s.trim());
     if (cols.length < 3) continue;
     const c1 = parseFloat(cols[1]), c2 = parseFloat(cols[2]), c3 = parseFloat(cols[3]);
     // 南方 DAT：第2列常为空或字符编码，第3、4列为坐标数字
@@ -2131,12 +2131,15 @@ function renameLine(lineId, val) {
 }
 
 function refreshCalibDropdowns() {
-  const opts = state.points.slice(0, 200).map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.rawE.toFixed(1)}, ${p.rawN.toFixed(1)})</option>`).join('');
-  document.getElementById('calib-pt-a').innerHTML = opts;
-  document.getElementById('calib-pt-b').innerHTML = opts;
-  if (state.points.length >= 2) {
-    document.getElementById('calib-pt-b').selectedIndex = Math.min(state.points.length - 1, 7);
-  }
+  const selA = document.getElementById('calib-pt-a');
+  const selB = document.getElementById('calib-pt-b');
+  const prevA = selA.value, prevB = selB.value;
+  const opts = state.points.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.rawE.toFixed(1)}, ${p.rawN.toFixed(1)})</option>`).join('');
+  selA.innerHTML = opts;
+  selB.innerHTML = opts;
+  if (prevA && state.pointMap.has(prevA)) selA.value = prevA;
+  if (prevB && state.pointMap.has(prevB)) selB.value = prevB;
+  else if (state.points.length >= 2) selB.selectedIndex = Math.min(state.points.length - 1, 7);
 }
 
 function updateStatsUI() {
@@ -2440,6 +2443,15 @@ window.addEventListener('DOMContentLoaded', () => {
     if (e.dataTransfer.files.length) {
       handleFileInput({ target: { files: e.dataTransfer.files, value: '' } });
     }
+  });
+
+  // Esc 退出连线模式
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !state.drawMode) return;
+    const el = e.target;
+    if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable)) return;
+    e.preventDefault();
+    toggleDrawMode(false);
   });
 
   // 默认空白工程：不预载示例数据，只渲染离线 CAD 网格；导入文件或点击演示数据后再绘制

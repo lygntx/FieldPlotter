@@ -115,6 +115,7 @@
     .inline-input {
       background: transparent !important; border: 1px solid transparent !important;
       padding: 2px 4px !important; font-size: 11px !important; width: 100%;
+      color: var(--text);
     }
     .inline-input:focus { border-color: var(--accent) !important; background: #0f172a !important; }
 

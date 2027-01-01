@@ -9,7 +9,7 @@ Turn raw RTK/GPS survey points into GIS topology lines and CAD drawings — 100%
 ## 特性
 
 - **零依赖部署**：纯 HTML/CSS/JS；Leaflet 1.9.4 与 SheetJS 0.20.3 已本地化，无需 npm、无需联网即可运行核心功能。
-- **双地图模式**：离线 `Local CAD 网格`（自绘 Canvas 瓦片 + 坐标标尺）；联网 `ESRI 卫星图` / `OSM 街道图`。
+- **双地图模式**：离线 `Local CAD 网格`（自绘 Canvas 瓦片 + 坐标标尺）；联网 `ESRI 卫星图` / `街道图`（街道图优先 OSM，不可达时自动改用 ESRI World Street Map）。
 - **多格式导入**：南方 DAT、PNEZD、PENZD、WGS84 经纬度（可自动识别），支持粘贴文本、选择/拖拽文件、`.xlsx`、`.geojson`、From-To CSV。
 - **坐标纠偏**：E/N 互换、`+ΔE/+ΔN` 偏移、米/美制英尺/国际英尺单位、UTM 分带反算，以及**两点卫星校准（Helmert 四参数）**。
 - **点线作业**：像素磁吸（半径可调/可关闭）、磁吸悬浮信息窗（含连线预览平距/斜距）、连续连线与实时橡皮筋、撤销上一段、在线改名/编码/删点、点名智能防重叠；Esc 退出连线模式。
@@ -35,7 +35,7 @@ uv run python -m http.server 8080
 # 浏览器打开 http://localhost:8080/main.html
 ```
 
-首次打开为空白工程、默认英文界面；点击 **20-pt WGS84 Demo** 载入 20 点 WGS84 演示数据（自动生成 Boundary / Centerline / PowerLine 三条连线并定位到卫星图）。ESRI / OSM 底图瓦片需要联网；其余功能离线可用。`main.html?lang=zh` 可直达中文界面。
+首次打开为空白工程、默认英文界面；点击 **20-pt WGS84 Demo** 载入 20 点 WGS84 演示数据（自动生成 Boundary / Centerline / PowerLine 三条连线并定位到卫星图）。ESRI / 街道图底图瓦片需要联网；其余功能离线可用。`main.html?lang=zh` 可直达中文界面。
 
 ## 界面
 

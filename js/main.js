@@ -104,7 +104,7 @@ const I18N = {
     toolbar_basemap: "底图:",
     map_local: "📐 Local CAD 网格",
     map_esri: "🛰️ ESRI 卫星图",
-    map_osm: "🗺️ OSM 街道图",
+    map_osm: "🗺️ 街道图",
     btn_fit: "🔍 全图",
     toolbar_label: "点名:",
     label_auto: "智能防重叠",
@@ -126,7 +126,7 @@ const I18N = {
     hud_z: "Z (高程)",
     hud_preview_line: "📏 连线预览: {from} → {to}<br/>平距 {d2} m · 斜距 {d3} m",
     hud_preview_start: "✏️ 点击即可作为起点开始连线",
-    alert_need_satellite: "请先将底图切换为 ESRI 卫星图或 OSM 街道图后再拾取地理坐标！",
+    alert_need_satellite: "请先将底图切换为 ESRI 卫星图或街道图后再拾取地理坐标！",
     alert_need_two_points: "至少需要 2 个测点才能进行两点校准！",
     alert_pick_two_controls: "请选择两个不同的控制点 A 和 B！",
     alert_pick_targets: "请先在卫星图上分别拾取 A 和 B 的目标位置！",
@@ -237,7 +237,7 @@ const I18N = {
     toolbar_basemap: "底圖:",
     map_local: "📐 Local CAD 網格",
     map_esri: "🛰️ ESRI 衛星圖",
-    map_osm: "🗺️ OSM 街道圖",
+    map_osm: "🗺️ 街道圖",
     btn_fit: "🔍 全圖",
     toolbar_label: "點名:",
     label_auto: "智慧防重疊",
@@ -259,7 +259,7 @@ const I18N = {
     hud_z: "Z (高程)",
     hud_preview_line: "📏 連線預覽: {from} → {to}<br/>平距 {d2} m · 斜距 {d3} m",
     hud_preview_start: "✏️ 點擊即可作為起點開始連線",
-    alert_need_satellite: "請先將底圖切換為 ESRI 衛星圖或 OSM 街道圖後再拾取地理座標！",
+    alert_need_satellite: "請先將底圖切換為 ESRI 衛星圖或街道圖後再拾取地理座標！",
     alert_need_two_points: "至少需要 2 個測點才能進行兩點校正！",
     alert_pick_two_controls: "請選擇兩個不同的控制點 A 和 B！",
     alert_pick_targets: "請先在衛星圖上分別拾取 A 和 B 的目標位置！",
@@ -370,7 +370,7 @@ const I18N = {
     toolbar_basemap: "Basemap:",
     map_local: "📐 Local CAD Grid",
     map_esri: "🛰️ ESRI Satellite",
-    map_osm: "🗺️ OSM Streets",
+    map_osm: "🗺️ Street Map",
     btn_fit: "🔍 Fit All",
     toolbar_label: "Labels:",
     label_auto: "Smart anti-overlap",
@@ -392,7 +392,7 @@ const I18N = {
     hud_z: "Z (elevation)",
     hud_preview_line: "📏 Preview: {from} → {to}<br/>2D {d2} m · 3D {d3} m",
     hud_preview_start: "✏️ Click to use as the line start point",
-    alert_need_satellite: "Switch the basemap to ESRI Satellite or OSM Streets before picking geographic coordinates!",
+    alert_need_satellite: "Switch the basemap to ESRI Satellite or Street Map before picking geographic coordinates!",
     alert_need_two_points: "At least 2 points are required for 2-point calibration!",
     alert_pick_two_controls: "Select two different control points A and B!",
     alert_pick_targets: "Pick the target positions for A and B on the satellite map first!",
@@ -503,7 +503,7 @@ const I18N = {
     toolbar_basemap: "Basiskarte:",
     map_local: "📐 Local-CAD-Raster",
     map_esri: "🛰️ ESRI-Satellit",
-    map_osm: "🗺️ OSM-Straßen",
+    map_osm: "🗺️ Straßenkarte",
     btn_fit: "🔍 Alles anzeigen",
     toolbar_label: "Namen:",
     label_auto: "Intelligente Überlappungsvermeidung",
@@ -525,7 +525,7 @@ const I18N = {
     hud_z: "Z (Höhe)",
     hud_preview_line: "📏 Vorschau: {from} → {to}<br/>2D {d2} m · 3D {d3} m",
     hud_preview_start: "✏️ Klicken, um hier eine Linie zu starten",
-    alert_need_satellite: "Bitte zuerst die Basiskarte auf ESRI-Satellit oder OSM-Straßen umstellen, bevor geografische Koordinaten gewählt werden!",
+    alert_need_satellite: "Bitte zuerst die Basiskarte auf ESRI-Satellit oder Straßenkarte umstellen, bevor geografische Koordinaten gewählt werden!",
     alert_need_two_points: "Für die 2-Punkt-Kalibrierung sind mindestens 2 Punkte erforderlich!",
     alert_pick_two_controls: "Bitte zwei verschiedene Passpunkte A und B wählen!",
     alert_pick_targets: "Bitte zuerst die Zielpositionen für A und B auf der Satellitenkarte wählen!",
@@ -636,7 +636,7 @@ const I18N = {
     toolbar_basemap: "Fond :",
     map_local: "📐 Grille CAO locale",
     map_esri: "🛰️ Satellite ESRI",
-    map_osm: "🗺️ Rues OSM",
+    map_osm: "🗺️ Plan des rues",
     btn_fit: "🔍 Tout voir",
     toolbar_label: "Étiquettes :",
     label_auto: "Anti-chevauchement intelligent",
@@ -658,7 +658,7 @@ const I18N = {
     hud_z: "Z (altitude)",
     hud_preview_line: "📏 Aperçu : {from} → {to}<br/>2D {d2} m · 3D {d3} m",
     hud_preview_start: "✏️ Cliquez pour commencer une ligne ici",
-    alert_need_satellite: "Passez d'abord le fond sur Satellite ESRI ou Rues OSM avant de choisir des coordonnées géographiques !",
+    alert_need_satellite: "Passez d'abord le fond sur Satellite ESRI ou Plan des rues avant de choisir des coordonnées géographiques !",
     alert_need_two_points: "Il faut au moins 2 points pour le calage 2 points !",
     alert_pick_two_controls: "Sélectionnez deux points de contrôle différents A et B !",
     alert_pick_targets: "Choisissez d'abord les positions cibles de A et B sur la carte satellite !",
@@ -769,7 +769,7 @@ const I18N = {
     toolbar_basemap: "背景地図:",
     map_local: "📐 ローカルCADグリッド",
     map_esri: "🛰️ ESRI衛星画像",
-    map_osm: "🗺️ OSM道路地図",
+    map_osm: "🗺️ 道路地図",
     btn_fit: "🔍 全体表示",
     toolbar_label: "点名:",
     label_auto: "重なり自動回避",
@@ -791,7 +791,7 @@ const I18N = {
     hud_z: "Z (標高)",
     hud_preview_line: "📏 プレビュー: {from} → {to}<br/>2D {d2} m · 3D {d3} m",
     hud_preview_start: "✏️ クリックでこの点からライン開始",
-    alert_need_satellite: "先に背景地図をESRI衛星画像またはOSM道路地図に切り替えてから地理座標を取得してください！",
+    alert_need_satellite: "先に背景地図をESRI衛星画像または道路地図に切り替えてから地理座標を取得してください！",
     alert_need_two_points: "2点キャリブレーションには2点以上の測点が必要です！",
     alert_pick_two_controls: "異なる2つの基準点AとBを選択してください！",
     alert_pick_targets: "先に衛星図上でAとBの目標位置を取得してください！",
@@ -1284,6 +1284,82 @@ const CanvasOverlayLayer = L.Layer.extend({
 /* =========================================================================
  * 5. 地图初始化与模式切换 (Local CRS.Simple <-> Geo EPSG3857)
  * ========================================================================= */
+/* 街道底图瓦片源：优先 OSM；探测不可达（如部分网络封锁 OSM）时自动改用 ESRI World Street Map */
+const STREET_TILE_SOURCES = [
+  {
+    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    attribution: '&copy; OpenStreetMap contributors',
+    probe: 'https://tile.openstreetmap.org/0/0/0.png'
+  },
+  {
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'ESRI World Street Map'
+  }
+];
+let streetSourceIndex = null;
+let streetProbePromise = null;
+
+function probeTileUrl(url, timeoutMs) {
+  return new Promise((resolve) => {
+    let settled = false;
+    const img = new Image();
+    const finish = (ok) => {
+      if (settled) return;
+      settled = true;
+      img.onload = null;
+      img.onerror = null;
+      resolve(ok);
+    };
+    const timer = setTimeout(() => { finish(false); img.src = ''; }, timeoutMs);
+    img.onload = () => { clearTimeout(timer); finish(true); };
+    img.onerror = () => { clearTimeout(timer); finish(false); };
+    img.src = url;
+  });
+}
+
+function resolveStreetSourceIndex() {
+  if (streetSourceIndex !== null) return Promise.resolve(streetSourceIndex);
+  if (!streetProbePromise) {
+    streetProbePromise = probeTileUrl(STREET_TILE_SOURCES[0].probe, 2000).then((ok) => {
+      streetSourceIndex = ok ? 0 : 1;
+      return streetSourceIndex;
+    });
+  }
+  return streetProbePromise;
+}
+
+function removeTileLayerSafe(map, layer) {
+  if (layer && map && map.hasLayer(layer)) map.removeLayer(layer);
+}
+
+function addStreetTileLayer(map, sourceIdx) {
+  const src = STREET_TILE_SOURCES[sourceIdx];
+  const layer = L.tileLayer(src.url, { maxNativeZoom: 18, maxZoom: 22, attribution: src.attribution });
+  state.baseTileLayer = layer;
+  layer.addTo(map);
+
+  // 连续多个瓦片加载失败且尚未加载成功过：按序切到下一个备用源（会话内记住结果）
+  let errors = 0;
+  let loaded = 0;
+  layer.on('tileload', () => { loaded++; errors = 0; });
+  layer.on('tileerror', () => {
+    if (loaded > 0 || state.map !== map || state.baseTileLayer !== layer) return;
+    errors++;
+    const next = sourceIdx + 1;
+    if (errors < 3 || next >= STREET_TILE_SOURCES.length) return;
+    streetSourceIndex = next;
+    removeTileLayerSafe(map, layer);
+    addStreetTileLayer(map, next);
+  });
+}
+
+function createStreetTileLayer(map) {
+  resolveStreetSourceIndex().then((idx) => {
+    if (state.map !== map) return;
+    addStreetTileLayer(map, idx);
+  });
+}
+
 function initMap(isLocal, targetBaseType) {
   if (state.map) {
     state.map.off();
@@ -1318,11 +1394,9 @@ function initMap(isLocal, targetBaseType) {
     ).addTo(state.map);
     state.map.setView([31.23, 121.47], 4);
   } else {
-    state.baseTileLayer = L.tileLayer(
-      'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-      { maxNativeZoom: 18, maxZoom: 22, attribution: 'OpenStreetMap' }
-    ).addTo(state.map);
     state.map.setView([31.23, 121.47], 4);
+    state.baseTileLayer = null;
+    createStreetTileLayer(state.map);
   }
 
   // 图层分离：线层、点层、Canvas 标注磁吸层

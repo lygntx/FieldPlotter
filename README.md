@@ -4,7 +4,7 @@ Turn raw RTK/GPS survey points into GIS topology lines and CAD drawings — 100%
 
 `index.html` 是宣传首页（默认英文，支持 en / zh / zh-TW / de / fr / ja 六语言本地切换；`main.html` 为完整应用）；源文件即线上文件，Cloudflare Pages 直连 GitHub 仓库根路径发布（线上地址 `https://fieldplotter.lygntx.eu.org/`，站内链接用 pretty URL `/main`）。
 
-把外业 RTK/GPS 原始测点变成 GIS 拓扑连线与 CAD 图纸——纯静态、无后端、无构建，直接在浏览器本地完成。当前版本 **v2.6**。
+把外业 RTK/GPS 原始测点变成 GIS 拓扑连线与 CAD 图纸——纯静态、无后端、无构建，直接在浏览器本地完成。当前版本 **v2.8**。
 
 ## 特性
 
@@ -17,8 +17,9 @@ Turn raw RTK/GPS survey points into GIS topology lines and CAD drawings — 100%
 - **高性能**：视口缓存 + rAF 节流 + Canvas 覆盖层增量重绘，内置 3000 点压测样例。
 - **6 种导出**：Excel 双表（Points + From-To_Lines）、起止点拓扑 CSV、点位表 CSV、AutoCAD R12 `.dxf`、Google Earth `.kml`、GeoJSON。
 
-## v2.6 改进要点
+## 近期改进（v2.6 → v2.8）
 
+- **街道底图容错（v2.8）**：街道图优先 OSM 瓦片，探测不可达（如国内网络）时自动改用 ESRI World Street Map，不再出现空白底图；下拉选项更名为「街道图」。
 - **两点校准更顺手**：选点输入框改为自定义自动补全（点名子串过滤、前缀优先、↑↓/Enter/Esc，取代会卡顿的原生 `datalist`）；A/B 目标可直接录入/粘贴经纬度或用 ΔE/ΔN 米制偏移微调；微调输入未应用前在地图上显示 70% 透明**虚影点**作为落点参考。
 - **写回不阻塞地图**：解算后改为页面内确认条（不再用阻塞渲染的 `confirm`），可先平移/缩放核对卫星贴合，再选择「写回坐标 (UTM 米制)」或「保留原坐标」。
 - **写回后重复解算修复**：再次移动 A/B 并解算会按新四参数联动全体测点（此前因 `sourceIsLatLon` 提前返回而不动）。

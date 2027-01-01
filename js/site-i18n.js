@@ -131,7 +131,7 @@ window.FP_SITE_I18N = {
     footer_license: "AGPL-3.0 license",
     footer_privacy: "Privacy",
     footer_tagline: "Survey points to GIS lines and CAD drawings — locally in your browser.",
-    footer_copy: "© 2026 FieldPlotter v2.6 · lygntx. Built with vanilla JS, Leaflet and SheetJS.",
+    footer_copy: "© 2026 FieldPlotter v2.8 · lygntx. Built with vanilla JS, Leaflet and SheetJS.",
     footer_custom: "Paid customization: lygntx77@qq.com",
   },
 
@@ -264,7 +264,7 @@ window.FP_SITE_I18N = {
     footer_license: "AGPL-3.0 许可",
     footer_privacy: "隐私",
     footer_tagline: "浏览器本地的测点转 GIS 连线与 CAD 图纸工具。",
-    footer_copy: "© 2026 FieldPlotter v2.6 · lygntx。使用原生 JS、Leaflet 与 SheetJS 构建。",
+    footer_copy: "© 2026 FieldPlotter v2.8 · lygntx。使用原生 JS、Leaflet 与 SheetJS 构建。",
     footer_custom: "有偿定制服务：lygntx77@qq.com",
   },
 
@@ -397,7 +397,7 @@ window.FP_SITE_I18N = {
     footer_license: "AGPL-3.0 授權",
     footer_privacy: "隱私",
     footer_tagline: "瀏覽器本機的測點轉 GIS 連線與 CAD 圖面工具。",
-    footer_copy: "© 2026 FieldPlotter v2.6 · lygntx。使用原生 JS、Leaflet 與 SheetJS 建構。",
+    footer_copy: "© 2026 FieldPlotter v2.8 · lygntx。使用原生 JS、Leaflet 與 SheetJS 建構。",
     footer_custom: "有償定製服務：lygntx77@qq.com",
   },
 
@@ -530,7 +530,7 @@ window.FP_SITE_I18N = {
     footer_license: "AGPL-3.0-Lizenz",
     footer_privacy: "Datenschutz",
     footer_tagline: "Vermessungspunkte zu GIS-Linien und CAD-Zeichnungen – lokal im Browser.",
-    footer_copy: "© 2026 FieldPlotter v2.6 · lygntx. Gebaut mit Vanilla JS, Leaflet und SheetJS.",
+    footer_copy: "© 2026 FieldPlotter v2.8 · lygntx. Gebaut mit Vanilla JS, Leaflet und SheetJS.",
     footer_custom: "Individuelle Anpassung (kostenpflichtig): lygntx77@qq.com",
   },
 
@@ -663,7 +663,7 @@ window.FP_SITE_I18N = {
     footer_license: "Licence AGPL-3.0",
     footer_privacy: "Confidentialité",
     footer_tagline: "Des points de lever aux lignes SIG et aux plans CAD — localement dans votre navigateur.",
-    footer_copy: "© 2026 FieldPlotter v2.6 · lygntx. Construit avec Vanilla JS, Leaflet et SheetJS.",
+    footer_copy: "© 2026 FieldPlotter v2.8 · lygntx. Construit avec Vanilla JS, Leaflet et SheetJS.",
     footer_custom: "Développement sur mesure (payant) : lygntx77@qq.com",
   },
 
@@ -796,7 +796,7 @@ window.FP_SITE_I18N = {
     footer_license: "AGPL-3.0 ライセンス",
     footer_privacy: "プライバシー",
     footer_tagline: "測量点を GIS ラインと CAD 図面へ。ブラウザ内でローカルに。",
-    footer_copy: "© 2026 FieldPlotter v2.6 · lygntx。Vanilla JS、Leaflet、SheetJS で構築。",
+    footer_copy: "© 2026 FieldPlotter v2.8 · lygntx。Vanilla JS、Leaflet、SheetJS で構築。",
     footer_custom: "有償カスタマイズ：lygntx77@qq.com",
   }
 };

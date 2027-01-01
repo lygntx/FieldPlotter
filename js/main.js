@@ -6,7 +6,7 @@
  * ========================================================================= */
 const I18N = {
   zh: {
-    app_title: "FieldPlotter v2.6 — 高性能 RTK 测绘绘图 & GIS 拓扑工具",
+    app_title: "FieldPlotter v2.8 — 高性能 RTK 测绘绘图 & GIS 拓扑工具",
     stats_badge: "{points} 点 · {lines} 线",
     draw_toggle_off: "✏️ 连线模式：关",
     draw_toggle_on: "✏️ 连线模式：开",
@@ -135,11 +135,11 @@ const I18N = {
     alert_sheetjs_xlsx: "SheetJS 未加载，无法导出 .xlsx",
     alert_no_lines: "暂无连线数据可导出！",
     alert_no_geo_kml: "当前点位处于未校准的 Local Grid，请先校准或设置投影带后再导出 KML！",
-    app_credit: "© 2026 FieldPlotter v2.6 · lygntx",
+    app_credit: "© 2026 FieldPlotter v2.8 · lygntx",
     app_custom: "有偿定制服务：lygntx77@qq.com",
   },
   'zh-TW': {
-    app_title: "FieldPlotter v2.6 — 高效能 RTK 測繪繪圖 & GIS 拓撲工具",
+    app_title: "FieldPlotter v2.8 — 高效能 RTK 測繪繪圖 & GIS 拓撲工具",
     stats_badge: "{points} 點 · {lines} 線",
     draw_toggle_off: "✏️ 連線模式：關",
     draw_toggle_on: "✏️ 連線模式：開",
@@ -268,11 +268,11 @@ const I18N = {
     alert_sheetjs_xlsx: "SheetJS 未載入，無法匯出 .xlsx",
     alert_no_lines: "尚無連線資料可匯出！",
     alert_no_geo_kml: "目前點位處於未校正的 Local Grid，請先校正或設定投影帶後再匯出 KML！",
-    app_credit: "© 2026 FieldPlotter v2.6 · lygntx",
+    app_credit: "© 2026 FieldPlotter v2.8 · lygntx",
     app_custom: "有償定製服務：lygntx77@qq.com",
   },
   en: {
-    app_title: "FieldPlotter v2.6 — RTK Survey Plotter & GIS Export",
+    app_title: "FieldPlotter v2.8 — RTK Survey Plotter & GIS Export",
     stats_badge: "{points} pts · {lines} lines",
     draw_toggle_off: "✏️ Line mode: OFF",
     draw_toggle_on: "✏️ Line mode: ON",
@@ -401,11 +401,11 @@ const I18N = {
     alert_sheetjs_xlsx: "SheetJS not loaded; cannot export .xlsx",
     alert_no_lines: "No line data to export!",
     alert_no_geo_kml: "Points are in an uncalibrated Local Grid; calibrate or set the UTM zone before exporting KML!",
-    app_credit: "© 2026 FieldPlotter v2.6 · lygntx",
+    app_credit: "© 2026 FieldPlotter v2.8 · lygntx",
     app_custom: "Paid customization: lygntx77@qq.com",
   },
   de: {
-    app_title: "FieldPlotter v2.6 — Hochleistungs-RTK-Vermessungsplotter & GIS-Topologie-Tool",
+    app_title: "FieldPlotter v2.8 — Hochleistungs-RTK-Vermessungsplotter & GIS-Topologie-Tool",
     stats_badge: "{points} Pkt. · {lines} Linien",
     draw_toggle_off: "✏️ Linienmodus: Aus",
     draw_toggle_on: "✏️ Linienmodus: Ein",
@@ -534,11 +534,11 @@ const I18N = {
     alert_sheetjs_xlsx: "SheetJS nicht geladen; .xlsx-Export nicht möglich",
     alert_no_lines: "Keine Liniendaten zum Export!",
     alert_no_geo_kml: "Punkte liegen in einem unkalibrierten Local Grid; vor dem KML-Export kalibrieren oder UTM-Zone setzen!",
-    app_credit: "© 2026 FieldPlotter v2.6 · lygntx",
+    app_credit: "© 2026 FieldPlotter v2.8 · lygntx",
     app_custom: "Individuelle Anpassung (kostenpflichtig): lygntx77@qq.com",
   },
   fr: {
-    app_title: "FieldPlotter v2.6 — Traceur RTK haute performance & outil de topologie SIG",
+    app_title: "FieldPlotter v2.8 — Traceur RTK haute performance & outil de topologie SIG",
     stats_badge: "{points} pts · {lines} lignes",
     draw_toggle_off: "✏️ Mode ligne : OFF",
     draw_toggle_on: "✏️ Mode ligne : ON",
@@ -667,11 +667,11 @@ const I18N = {
     alert_sheetjs_xlsx: "SheetJS non chargé ; export .xlsx impossible",
     alert_no_lines: "Aucune donnée de ligne à exporter !",
     alert_no_geo_kml: "Les points sont dans une grille locale non calibrée ; calibrez ou définissez le fuseau UTM avant d'exporter en KML !",
-    app_credit: "© 2026 FieldPlotter v2.6 · lygntx",
+    app_credit: "© 2026 FieldPlotter v2.8 · lygntx",
     app_custom: "Développement sur mesure (payant) : lygntx77@qq.com",
   },
   ja: {
-    app_title: "FieldPlotter v2.6 — 高性能RTK測量作図＆GISトポロジーツール",
+    app_title: "FieldPlotter v2.8 — 高性能RTK測量作図＆GISトポロジーツール",
     stats_badge: "{points}点 · {lines}線",
     draw_toggle_off: "✏️ ライン接続モード：OFF",
     draw_toggle_on: "✏️ ライン接続モード：ON",
@@ -800,7 +800,7 @@ const I18N = {
     alert_sheetjs_xlsx: "SheetJSが読み込まれていないため.xlsxを出力できません",
     alert_no_lines: "出力できるラインデータがありません！",
     alert_no_geo_kml: "点が未キャリブレーションのLocal Gridにあります。KML出力前にキャリブレーションまたはUTMゾーンを設定してください！",
-    app_credit: "© 2026 FieldPlotter v2.6 · lygntx",
+    app_credit: "© 2026 FieldPlotter v2.8 · lygntx",
     app_custom: "有償カスタマイズ：lygntx77@qq.com",
   }
 };

@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FieldPlotter — Free Survey Data to CAD Converter, 100% in Your Browser</title>
-  <meta name="description" content="Convert PNEZD, South DAT or lat/lon survey points into connected lines and DXF, Excel, KML or GeoJSON. Free, browser-based, nothing uploaded." />
+  <title>FieldPlotter — RTK Survey Points to CAD &amp; GIS</title>
+  <meta name="description" content="Turn RTK survey points into CAD and GIS lines. Fit local coordinates to satellite imagery, then export DXF, Excel, KML or GeoJSON — free, in your browser." />
+  <meta name="keywords" content="RTK survey plotter, PNEZD converter, PENZD, South DAT, survey points to DXF, Excel to GIS, Helmert calibration, satellite calibration, KML export, GeoJSON survey, UTM coordinates, free survey software" />
+  <meta name="author" content="lygntx" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0b1220" />
   <link rel="canonical" href="https://fieldplotter.lygntx.eu.org/" />
@@ -12,94 +14,182 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="FieldPlotter" />
-  <meta property="og:title" content="FieldPlotter — Survey points in. CAD drawings out." />
-  <meta property="og:description" content="Import PNEZD, PENZD, South DAT or lat/lon points, connect them with snapping, and export DXF, Excel, KML or GeoJSON. Free and fully browser-based." />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:title" content="FieldPlotter — Survey points in. Satellite-fitted CAD drawings out." />
+  <meta property="og:description" content="Import PNEZD, PENZD, South DAT, Excel or lat/lon points, fit them to satellite imagery with a two-point Helmert solve, and export metric DXF, Excel, KML or GeoJSON." />
   <meta property="og:url" content="https://fieldplotter.lygntx.eu.org/" />
   <meta property="og:image" content="https://fieldplotter.lygntx.eu.org/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="FieldPlotter — survey points fitted on satellite imagery and exported to DXF, Excel, KML and GeoJSON." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="FieldPlotter — Survey points in. CAD drawings out." />
-  <meta name="twitter:description" content="Free browser-based survey point plotting and CAD export. No sign-up, no upload." />
+  <meta name="twitter:title" content="FieldPlotter — Survey points in. Satellite-fitted CAD drawings out." />
+  <meta name="twitter:description" content="Free browser-based survey plotting, satellite calibration and CAD/GIS export. No sign-up, no upload." />
   <meta name="twitter:image" content="https://fieldplotter.lygntx.eu.org/assets/og-image.png" />
+  <meta name="twitter:image:alt" content="FieldPlotter — survey points fitted on satellite imagery and exported to DXF, Excel, KML and GeoJSON." />
 
   <link rel="stylesheet" href="css/site.css" />
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebApplication",
-        "@id": "https://fieldplotter.lygntx.eu.org/#app",
-        "name": "FieldPlotter",
-        "url": "https://fieldplotter.lygntx.eu.org/main",
-        "description": "Browser-based survey point plotting tool that converts RTK/GPS points into connected GIS lines and exports DXF, Excel, KML, GeoJSON and CSV.",
-        "applicationCategory": "BusinessApplication",
-        "applicationSubCategory": "Surveying and CAD data conversion",
-        "operatingSystem": "Any modern web browser",
-        "browserRequirements": "Requires JavaScript",
-        "isAccessibleForFree": true,
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "license": "https://www.gnu.org/licenses/agpl-3.0.html",
-        "featureList": [
-          "Import South DAT, PNEZD, PENZD and WGS84 lat/lon point files",
-          "Pixel snapping, connected lines, hover distance preview",
-          "Coordinate offsets, unit conversion, UTM zone handling and two-point Helmert calibration",
-          "Export AutoCAD R12 DXF, Excel, CSV, KML and GeoJSON",
-          "Runs locally in the browser with an offline CAD grid"
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://fieldplotter.lygntx.eu.org/#app",
+      "name": "FieldPlotter",
+      "url": "https://fieldplotter.lygntx.eu.org/main",
+      "description": "Browser-based survey point plotting tool that converts RTK/GPS points into connected GIS lines, fits local coordinates onto satellite imagery with two-point Helmert calibration, and exports DXF, Excel, KML, GeoJSON and CSV.",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Surveying and CAD data conversion",
+      "operatingSystem": "Any modern web browser",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
       },
-      {
-        "@type": "WebSite",
-        "@id": "https://fieldplotter.lygntx.eu.org/#website",
-        "name": "FieldPlotter",
-        "url": "https://fieldplotter.lygntx.eu.org/",
-        "inLanguage": "en"
+      "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+      "featureList": [
+        "Import South DAT, PNEZD, PENZD, WGS84 lat/lon, Excel, GeoJSON and From-To CSV point files",
+        "Two-point Helmert satellite calibration with map picking, WGS84 lat/lon entry, metric ΔE/ΔN nudges and a 70% ghost preview",
+        "Pixel snapping, connected lines, hover 2D/3D distance preview and one-click undo",
+        "Coordinate swap, offsets, unit conversion, UTM zone handling and UTM metric write-back",
+        "Export AutoCAD R12 DXF, two-sheet Excel, topology CSV, KML and GeoJSON with UTM metric E/N and WGS84 lat/lon",
+        "Runs locally in the browser with an offline CAD grid and a six-language interface"
+      ],
+      "softwareVersion": "2.6",
+      "inLanguage": [
+        "en",
+        "zh-CN",
+        "zh-TW",
+        "de",
+        "fr",
+        "ja"
+      ],
+      "screenshot": "https://fieldplotter.lygntx.eu.org/assets/og-image.png",
+      "isPartOf": {
+        "@id": "https://fieldplotter.lygntx.eu.org/#website"
       },
-      {
-        "@type": "FAQPage",
-        "@id": "https://fieldplotter.lygntx.eu.org/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is FieldPlotter really free?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. FieldPlotter is free to use with no account and no export watermark. The source code is open under the GNU AGPL-3.0 license." }
-          },
-          {
-            "@type": "Question",
-            "name": "Are my survey files uploaded to a server?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. Importing, coordinate conversion, editing and every export run entirely inside your browser. Your point data never leaves your device. Only the optional ESRI and OpenStreetMap basemap tiles need a network connection." }
-          },
-          {
-            "@type": "Question",
-            "name": "Which survey point formats can I import?",
-            "acceptedAnswer": { "@type": "Answer", "text": "FieldPlotter imports South DAT, PNEZD, PENZD and WGS84 lat/lon text files, with automatic format detection. It can also reopen its own Excel workbook, GeoJSON files and From-To CSV topology files." }
-          },
-          {
-            "@type": "Question",
-            "name": "Which formats can I export?",
-            "acceptedAnswer": { "@type": "Answer", "text": "You can export an Excel workbook with Points and From-To_Lines sheets, a From-To topology CSV, a points CSV, an AutoCAD R12 DXF drawing, a KML file for Google Earth and GeoJSON." }
-          },
-          {
-            "@type": "Question",
-            "name": "Does FieldPlotter work offline?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes for the core workflow. The Local CAD grid, snapping, editing and all exports work without a connection. ESRI satellite and OpenStreetMap street basemaps require internet access." }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I fit local grid coordinates onto satellite imagery?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pick two known points and their true positions on the satellite map, and FieldPlotter solves a two-point Helmert transformation (rotation, scale and translation) to place the whole survey on WGS84. You can reset the calibration at any time." }
-          },
-          {
-            "@type": "Question",
-            "name": "Which languages does the app support?",
-            "acceptedAnswer": { "@type": "Answer", "text": "The interface is available in English, Simplified Chinese, Traditional Chinese, German, French and Japanese, and switches instantly without reloading." }
-          }
-        ]
+      "author": {
+        "@id": "https://fieldplotter.lygntx.eu.org/#author"
+      },
+      "publisher": {
+        "@id": "https://fieldplotter.lygntx.eu.org/#author"
+      },
+      "dateModified": "2027-01-01",
+      "keywords": "RTK survey plotter, PNEZD converter, PENZD, South DAT, survey points to DXF, Excel to GIS, Helmert calibration, satellite calibration, KML export, GeoJSON survey, UTM coordinates"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://fieldplotter.lygntx.eu.org/#author",
+      "name": "lygntx",
+      "url": "https://github.com/lygntx",
+      "email": "lygntx77@qq.com",
+      "sameAs": [
+        "https://github.com/lygntx"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://fieldplotter.lygntx.eu.org/#website",
+      "name": "FieldPlotter",
+      "url": "https://fieldplotter.lygntx.eu.org/",
+      "inLanguage": [
+        "en",
+        "zh-CN",
+        "zh-TW",
+        "de",
+        "fr",
+        "ja"
+      ],
+      "description": "FieldPlotter — free browser-based RTK survey plotter and CAD/GIS converter.",
+      "publisher": {
+        "@id": "https://fieldplotter.lygntx.eu.org/#author"
+      },
+      "author": {
+        "@id": "https://fieldplotter.lygntx.eu.org/#author"
       }
-    ]
-  }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fieldplotter.lygntx.eu.org/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is FieldPlotter really free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. FieldPlotter is free to use with no account and no export watermark. The source code is open under the GNU AGPL-3.0 license."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my survey files uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Importing, coordinate conversion, satellite calibration, editing and every export run entirely inside your browser. Your point data never leaves your device. Only the optional ESRI and OpenStreetMap basemap tiles need a network connection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which survey point formats can I import?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "FieldPlotter imports South DAT, PNEZD, PENZD and WGS84 lat/lon text files with automatic format detection. It can also reopen its own Excel workbook, GeoJSON files and From-To CSV topology files."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which formats can I export?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can export an AutoCAD R12 DXF drawing, an Excel workbook with Points and From-To_Lines sheets, a From-To topology CSV, a points CSV, a KML file for Google Earth and GeoJSON."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does satellite calibration work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pick two control points A and B, then set their true positions by clicking the satellite map or typing WGS84 latitude and longitude. Fine-tune with ΔE/ΔN metre offsets while a 70%-opacity ghost point previews the result, then solve a two-point Helmert transformation. Every point is placed on the map, and you choose whether to write the UTM metric coordinates back or keep the original field values. Calibration can be reset at any time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What coordinate system does the Excel export use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Points sheet writes E_Local and N_Local as UTM metric easting and northing, with a UTM_Zone column such as 50N (EPSG:32650) chosen automatically from longitude. Lat and Lon hold WGS84 decimal degrees (EPSG:4326), and optional Raw_E and Raw_N columns keep the original survey coordinates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does FieldPlotter work offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes for the core workflow. The Local CAD grid, snapping, editing, calibration and all exports work without a connection. ESRI satellite and OpenStreetMap street basemaps require internet access."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which languages does the app support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The interface is available in English, Simplified Chinese, Traditional Chinese, German, French and Japanese, and switches instantly without reloading. You can open a specific language directly with the lang URL parameter."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -117,16 +207,27 @@
         <circle cx="51" cy="17" r="5" fill="#f59e0b"/>
       </svg>
       <span>FieldPlotter</span>
-      <span class="brand-tag">v2.3</span>
+      <span class="brand-tag">v2.6</span>
     </a>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="#features">Features</a>
-      <a href="#workflow">Workflow</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#faq">FAQ</a>
+    <nav class="nav-links" aria-label="Main navigation" data-i18n-aria="nav_aria">
+      <a href="#features" data-i18n="nav_features">Features</a>
+      <a href="#calibration" data-i18n="nav_calibration">Calibration</a>
+      <a href="#exports" data-i18n="nav_exports">Exports</a>
+      <a href="#privacy" data-i18n="nav_privacy">Privacy</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
       <a href="https://github.com/lygntx/FieldPlotter" rel="noopener">GitHub</a>
     </nav>
-    <a class="btn btn-primary btn-sm nav-cta" href="./main?lang=en">Open app</a>
+    <label class="lang-pick">
+      <select id="lang-select" aria-label="Language" data-i18n-aria="lang_aria">
+        <option value="en">English</option>
+        <option value="zh">简体中文</option>
+        <option value="zh-TW">繁體中文</option>
+        <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+        <option value="ja">日本語</option>
+      </select>
+    </label>
+    <a class="btn btn-primary btn-sm nav-cta" href="./main?lang=en" data-app-link data-i18n="nav_open">Open app</a>
   </div>
 </header>
 
@@ -135,35 +236,36 @@
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Free · Browser-based · No sign-up</p>
-        <h1>Survey points in.<br /><span>CAD drawings out.</span></h1>
-        <p class="lead">FieldPlotter turns RTK/GPS points from PNEZD, PENZD, South DAT and lat/lon files into connected GIS lines and clean CAD drawings. Import, adjust, snap, connect and export DXF, Excel, KML or GeoJSON — all inside your browser, with nothing uploaded.</p>
+        <p class="eyebrow" data-i18n="hero_eyebrow">Free · Browser-based · No sign-up</p>
+        <h1><span data-i18n="hero_h1_1">Survey points in.</span><span class="accent" data-i18n="hero_h1_2">CAD drawings out.</span></h1>
+        <p class="lead" data-i18n="hero_lead">FieldPlotter turns RTK/GPS points from PNEZD, PENZD, South DAT, Excel and lat/lon files into connected GIS lines and clean CAD drawings. Fit local grid coordinates onto satellite imagery with a two-point Helmert solve, then export DXF, Excel, KML or GeoJSON with UTM metric coordinates — all inside your browser, with nothing uploaded.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="./main?lang=en">
-            Open FieldPlotter — free
+          <a class="btn btn-primary" href="./main?lang=en" data-app-link>
+            <span data-i18n="cta_open_free">Open FieldPlotter — free</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-ghost" href="#workflow">See how it works</a>
+          <a class="btn btn-ghost" href="#calibration" data-i18n="cta_see_calib">See satellite calibration</a>
         </div>
         <ul class="trust-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4 4L19 7"/></svg>No uploads</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4 4L19 7"/></svg>No account</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4 4L19 7"/></svg>Works offline</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4 4L19 7"/></svg>Open source</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4 4L19 7"/></svg><span data-i18n="trust_no_uploads">No uploads</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4 4L19 7"/></svg><span data-i18n="trust_no_account">No account</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4 4L19 7"/></svg><span data-i18n="trust_works_offline">Works offline</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4 4L19 7"/></svg><span data-i18n="trust_open_source">Open source</span></li>
         </ul>
       </div>
 
-      <div class="app-mock" role="img" aria-label="FieldPlotter app preview: connected survey points on a local CAD grid with a hover card showing a 2D distance preview and export buttons for DXF, XLSX, KML, GeoJSON and CSV.">
+      <div class="app-mock" role="img" aria-label="FieldPlotter app preview: connected survey points on a local CAD grid with a hover card showing a 2D distance preview and export buttons for DXF, XLSX, KML, GeoJSON and CSV." data-i18n-aria="mock_aria">
         <div class="mock-bar" aria-hidden="true">
           <span class="mock-dots"><i></i><i></i><i></i></span>
           <span class="mock-title">fieldplotter / main.html</span>
-          <span class="mock-badge">v2.3</span>
+          <span class="mock-badge">v2.6</span>
         </div>
         <div class="mock-body" aria-hidden="true">
           <div class="mock-side">
             <div class="mock-step on"><b>01</b> Import</div>
-            <div class="mock-step"><b>02</b> Connect</div>
-            <div class="mock-step"><b>03</b> Export</div>
+            <div class="mock-step"><b>02</b> Calibrate</div>
+            <div class="mock-step"><b>03</b> Connect</div>
+            <div class="mock-step"><b>04</b> Export</div>
             <div class="mock-exports">
               <span>DXF</span><span>XLSX</span><span>KML</span><span>GeoJSON</span><span>CSV</span>
             </div>
@@ -181,7 +283,7 @@
               <rect x="16" y="14" width="132" height="26" rx="6" fill="#111c31" stroke="#334155" stroke-width="1"/>
               <text x="26" y="31" font-family="Consolas, ui-monospace, monospace" font-size="10" fill="#cbd5e1">Local CAD grid</text>
               <rect x="336" y="14" width="168" height="26" rx="6" fill="#111c31" stroke="#334155" stroke-width="1"/>
-              <text x="346" y="31" font-family="Consolas, ui-monospace, monospace" font-size="10" fill="#7dd3fc">E 518.2 · N 246.8 · 1:1</text>
+              <text x="346" y="31" font-family="Consolas, ui-monospace, monospace" font-size="10" fill="#7dd3fc">E 698205.8 · N 3832825.9</text>
 
               <polyline points="62,250 132,206 212,232 286,174" fill="none" stroke="#22c55e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
               <line x1="286" y1="174" x2="358" y2="122" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
@@ -210,8 +312,8 @@
 
               <rect x="308" y="196" width="196" height="58" rx="8" fill="#111c31" stroke="#334155" stroke-width="1"/>
               <text x="320" y="214" font-family="Consolas, ui-monospace, monospace" font-size="10" fill="#e2e8f0">P5 · TOWER</text>
-              <text x="320" y="229" font-family="Consolas, ui-monospace, monospace" font-size="9" fill="#94a3b8">E 518.20   N 246.80   Z 12.40</text>
-              <text x="320" y="244" font-family="Consolas, ui-monospace, monospace" font-size="9" fill="#38bdf8">preview 41.6 m · 2D</text>
+              <text x="320" y="229" font-family="Consolas, ui-monospace, monospace" font-size="9" fill="#94a3b8">E 698205.780  N 3832825.858</text>
+              <text x="320" y="244" font-family="Consolas, ui-monospace, monospace" font-size="9" fill="#38bdf8">preview 41.6 m · 2D / 3D</text>
 
               <g stroke="#7f90a8" stroke-width="1.4">
                 <line x1="20" y1="316" x2="70" y2="316"/>
@@ -226,15 +328,24 @@
     </div>
   </section>
 
+  <section class="stat-band" aria-label="FieldPlotter at a glance">
+    <div class="container stat-grid">
+      <div class="stat"><b>6</b><span data-i18n="stat_export">export formats</span></div>
+      <div class="stat"><b>6</b><span data-i18n="stat_languages">interface languages</span></div>
+      <div class="stat"><b>3,000</b><span data-i18n="stat_stress">point stress sample</span></div>
+      <div class="stat"><b>0</b><span data-i18n="stat_upload">bytes uploaded</span></div>
+    </div>
+  </section>
+
   <section class="formats section-tight" aria-labelledby="formats-title">
     <div class="container formats-grid">
       <div>
-        <p class="eyebrow">Formats</p>
-        <h2 id="formats-title">Built around the files field crews actually hand over.</h2>
+        <p class="eyebrow" data-i18n="formats_eyebrow">Formats</p>
+        <h2 id="formats-title" data-i18n="formats_title">Built around the files field crews actually hand over.</h2>
       </div>
       <div class="format-groups">
         <div class="format-group">
-          <h3>Import</h3>
+          <h3 data-i18n="formats_import">Import</h3>
           <div class="chips">
             <span class="chip">South DAT</span>
             <span class="chip">PNEZD</span>
@@ -243,11 +354,11 @@
             <span class="chip">Excel .xlsx</span>
             <span class="chip">GeoJSON</span>
             <span class="chip">From-To CSV</span>
-            <span class="chip">Paste or drop</span>
+            <span class="chip" data-i18n="chip_paste">Paste or drop</span>
           </div>
         </div>
         <div class="format-group">
-          <h3>Export</h3>
+          <h3 data-i18n="formats_export">Export</h3>
           <div class="chips">
             <span class="chip out">AutoCAD R12 DXF</span>
             <span class="chip out">Excel (Points + Lines)</span>
@@ -264,53 +375,201 @@
   <section class="features section" id="features" aria-labelledby="features-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">What it does</p>
-        <h2 id="features-title">Everything between raw points and a finished drawing.</h2>
-        <p>No spreadsheets stitched together, no desktop license, no reformatting by hand. One page covers the whole field-to-office handoff.</p>
+        <p class="eyebrow" data-i18n="feat_eyebrow">What it does</p>
+        <h2 id="features-title" data-i18n="feat_title">Everything between raw points and a finished drawing.</h2>
+        <p data-i18n="feat_lead">No spreadsheets stitched together, no desktop license, no reformatting by hand. One page covers the whole field-to-office handoff, including fitting local coordinates onto satellite imagery.</p>
       </div>
       <div class="feature-grid">
         <article class="feature-card">
           <div class="feature-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M4 15v5h16v-5"/></svg>
           </div>
-          <h3>Import without reformatting</h3>
-          <p>Paste text, drop a file, or auto-detect the layout. South DAT, PNEZD, PENZD and lat/lon are recognised on the fly, alongside <code>.xlsx</code>, GeoJSON and From-To CSV.</p>
+          <h3 data-i18n="feat1_t">Import without reformatting</h3>
+          <p data-i18n-html="feat1_p">Paste text, drop a file, or auto-detect the layout. South DAT, PNEZD, PENZD and WGS84 lat/lon are recognised on the fly, alongside <code>.xlsx</code>, GeoJSON and From-To CSV. Start from an empty project or load the built-in 20-point WGS84 demo in one click.</p>
+        </article>
+        <article class="feature-card spot">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8" stroke-dasharray="2 3"/></svg>
+          </div>
+          <h3 data-i18n="feat2_t">Fit local grid to satellite</h3>
+          <p data-i18n="feat2_p">Two-point Helmert calibration solves rotation, scale and translation. Pick A and B on the satellite map or type their WGS84 coordinates, nudge them in metres with a ghost preview, then write back UTM metric coordinates or keep the original field values.</p>
         </article>
         <article class="feature-card">
           <div class="feature-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2"/><circle cx="12" cy="10" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 18l4-6.5"/><path d="M14 9l3.5-3"/></svg>
           </div>
-          <h3>Connect with snapping</h3>
-          <p>Click points to build lines with pixel snap, a rubber-band preview and a hover card showing 2D and 3D distance before you commit. Undo the last segment in one click.</p>
+          <h3 data-i18n="feat3_t">Connect with snapping</h3>
+          <p data-i18n="feat3_p">Click points to build lines with pixel snap, a rubber-band preview and a hover card showing 2D and 3D distance before you commit. Undo the last segment, rename or recode points inline, and let labels avoid overlap or hide them entirely.</p>
         </article>
         <article class="feature-card">
           <div class="feature-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
           </div>
-          <h3>Fix coordinates in place</h3>
-          <p>Swap E/N, apply east and north offsets, switch between metres, international feet and US survey feet, set the UTM zone, or fit local grid points to satellite imagery with two-point Helmert calibration.</p>
+          <h3 data-i18n="feat4_t">Fix coordinates in place</h3>
+          <p data-i18n="feat4_p">Swap E/N, apply east and north offsets, switch between metres, international feet and US survey feet, set the UTM zone, or project WGS84 coordinates to UTM automatically. Every change recomputes the whole project without reloading.</p>
         </article>
         <article class="feature-card">
           <div class="feature-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M8 11l4 4 4-4"/><path d="M4 15v5h16v-5"/></svg>
           </div>
-          <h3>Export what downstream needs</h3>
-          <p>Send an AutoCAD R12 DXF to CAD, a two-sheet Excel workbook or topology CSV to the office, KML to Google Earth and GeoJSON to GIS. Choose raw field coordinates or metric values for DXF, CSV and Excel.</p>
+          <h3 data-i18n="feat5_t">Export what downstream needs</h3>
+          <p data-i18n-html="feat5_p">Send an AutoCAD R12 DXF to CAD, a two-sheet Excel workbook or topology CSV to the office, KML to Google Earth and GeoJSON to GIS. Excel and points CSV write E/N as UTM metres with a <code>UTM_Zone</code> column and WGS84 <code>Lat/Lon</code> beside the original survey values.</p>
         </article>
         <article class="feature-card">
           <div class="feature-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
           </div>
-          <h3>Fast with real datasets</h3>
-          <p>Viewport caching, requestAnimationFrame throttling and a canvas overlay keep panning smooth. Load the built-in 3,000-point stress sample to see it for yourself.</p>
+          <h3 data-i18n="feat6_t">Fast, private and multilingual</h3>
+          <p data-i18n="feat6_p">Viewport caching, requestAnimationFrame throttling and a canvas overlay keep panning smooth, even on the built-in 3,000-point stress sample. No backend, no account, no upload — and the interface speaks English, Chinese, German, French and Japanese.</p>
         </article>
-        <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-          </div>
-          <h3>Private by design</h3>
-          <p>No backend, no account, no upload. Everything runs client-side and the Local CAD grid works offline. The interface speaks English, Chinese, German, French and Japanese.</p>
-        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="calib-section section" id="calibration" aria-labelledby="calibration-title">
+    <div class="container calib-grid">
+      <div>
+        <p class="eyebrow" data-i18n="calib_eyebrow">Satellite calibration</p>
+        <h2 id="calibration-title" data-i18n="calib_title">Put local grid points where they really are.</h2>
+        <p class="calib-lead" data-i18n="calib_lead">Local RTK coordinates do not know the world yet. Pick two control points, place them on the satellite imagery, and FieldPlotter solves rotation, scale and translation in one step. No desktop GIS, no external service — the solve runs in your browser.</p>
+        <ol class="calib-steps">
+          <li>
+            <b>01</b>
+            <div><strong data-i18n="calib1_t">Pick A and B</strong><span data-i18n="calib1_s">Click the satellite imagery, or type or paste WGS84 latitude and longitude. A searchable name filter keeps large point tables quick to work with.</span></div>
+          </li>
+          <li>
+            <b>02</b>
+            <div><strong data-i18n="calib2_t">Nudge in metres</strong><span data-i18n="calib2_s">Enter ΔE and ΔN offsets for A or B. Before you apply them, a 70%-opacity ghost point and connector preview exactly where the target will land on the map.</span></div>
+          </li>
+          <li>
+            <b>03</b>
+            <div><strong data-i18n="calib3_t">Solve four parameters</strong><span data-i18n="calib3_s">One click fits the two-point Helmert transform across the whole project. Move A or B again? Re-solving updates every point, and resetting calibration restores the original projection.</span></div>
+          </li>
+          <li>
+            <b>04</b>
+            <div><strong data-i18n="calib4_t">Write back or keep</strong><span data-i18n="calib4_s">Confirm in a non-blocking in-page bar after inspecting the satellite. Write back UTM metric E/N (with WGS84 lat/lon kept), or leave the raw field coordinates untouched.</span></div>
+          </li>
+        </ol>
+        <div class="calib-cta">
+          <a class="btn btn-dark" href="./main?lang=en" data-app-link data-i18n="calib_cta">Try calibration in the app</a>
+          <span data-i18n="calib_note">ESRI satellite tiles need a connection; the rest works offline.</span>
+        </div>
+      </div>
+
+      <div class="calib-mock" role="img" aria-label="Illustration of two-point satellite calibration: target A with a 70 percent opacity ghost point offset by delta east 30 metres and delta north minus 12 metres, target B, and buttons to solve four parameters, write back UTM coordinates or keep originals." data-i18n-aria="calib_mock_aria">
+        <div class="calib-mock-head" aria-hidden="true">
+          <span>Calibration view</span>
+          <span class="calib-pill">2 controls</span>
+        </div>
+        <svg viewBox="0 0 520 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="520" height="400" fill="#0b1220"/>
+          <!-- stylised satellite scene: fields, tracks, vegetation -->
+          <path d="M0 0h206l46 94-64 128L0 244z" fill="#15271f"/>
+          <path d="M206 0h314v116l-122 32-146-54z" fill="#1b2a1c"/>
+          <path d="M0 244l188-34 26 190H0z" fill="#17251d"/>
+          <path d="M215 222l148 46 92 36-42 96H244z" fill="#13231c"/>
+          <path d="M62 0v148M118 0v132M170 12l10 116" stroke="#1c3226" stroke-width="1.2"/>
+          <path d="M340 30v110M404 46l-6 94M470 18v114" stroke="#22301f" stroke-width="1.2"/>
+          <path d="M0 166L196 134l164 18 160-42" stroke="#2b3a50" stroke-width="5" fill="none"/>
+          <path d="M298 0l16 152-46 248" stroke="#22324a" stroke-width="3" fill="none"/>
+          <path d="M0 330l520-44" stroke="#1e2b3e" stroke-width="2" fill="none"/>
+          <path d="M44 274l104-16 58 38-58 26-92-12z" fill="none" stroke="#2c4136" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+          <!-- scale / zoom hint -->
+          <rect x="16" y="14" width="176" height="24" rx="6" fill="#0d1628" stroke="#334155"/>
+          <text x="28" y="30" font-family="Consolas, ui-monospace, monospace" font-size="9.5" fill="#cbd5e1">ESRI satellite · WGS84</text>
+          <rect x="352" y="14" width="152" height="24" rx="6" fill="#0d1628" stroke="#334155"/>
+          <text x="364" y="30" font-family="Consolas, ui-monospace, monospace" font-size="9.5" fill="#7dd3fc">ghost preview · 70%</text>
+
+          <!-- survey points already fitted -->
+          <polyline points="150,238 228,260 304,222 372,140" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="228" cy="260" r="3.6" fill="#e2e8f0"/>
+          <circle cx="304" cy="222" r="3.6" fill="#e2e8f0"/>
+
+          <!-- A applied target -->
+          <circle cx="150" cy="238" r="10" fill="rgba(249,115,22,0.16)" stroke="#f97316" stroke-width="2"/>
+          <circle cx="150" cy="238" r="4.4" fill="#f97316"/>
+          <text x="126" y="260" font-family="Consolas, ui-monospace, monospace" font-size="9.5" fill="#fdba74">A · target</text>
+
+          <!-- ghost A' at ~70% opacity -->
+          <line x1="150" y1="238" x2="180" y2="210" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.75"/>
+          <circle cx="180" cy="210" r="12" fill="rgba(249,115,22,0.18)" stroke="#f97316" stroke-width="2" stroke-dasharray="4 3" opacity="0.7"/>
+          <circle cx="180" cy="210" r="4.6" fill="#f97316" opacity="0.7"/>
+          <text x="198" y="202" font-family="Consolas, ui-monospace, monospace" font-size="9.5" fill="#fdba74" opacity="0.85">A′ ghost</text>
+
+          <!-- B target -->
+          <circle cx="372" cy="140" r="10" fill="rgba(168,85,247,0.16)" stroke="#a855f7" stroke-width="2"/>
+          <circle cx="372" cy="140" r="4.4" fill="#a855f7"/>
+          <text x="386" y="144" font-family="Consolas, ui-monospace, monospace" font-size="9.5" fill="#d8b4fe">B · target</text>
+
+          <!-- control panel -->
+          <rect x="20" y="278" width="480" height="106" rx="10" fill="#0d1628" stroke="#334155"/>
+          <text x="34" y="298" font-family="Consolas, ui-monospace, monospace" font-size="9.5" fill="#cbd5e1">A  lat 34.6181700  lon 119.1619000</text>
+          <text x="34" y="315" font-family="Consolas, ui-monospace, monospace" font-size="9" fill="#7dd3fc">ΔE +30.0 m   ΔN −12.0 m   ·   ghost preview on map</text>
+          <rect x="34" y="328" width="152" height="32" rx="6" fill="#f59e0b"/>
+          <text x="110" y="348" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#111827">Solve 4 parameters</text>
+          <rect x="196" y="328" width="140" height="32" rx="6" fill="#22c55e"/>
+          <text x="266" y="348" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#052e16">Write back UTM</text>
+          <rect x="346" y="328" width="140" height="32" rx="6" fill="none" stroke="#475569"/>
+          <text x="416" y="348" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#cbd5e1">Keep original</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="exports section" id="exports" aria-labelledby="exports-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="exports_eyebrow">Exports</p>
+        <h2 id="exports-title" data-i18n="exports_title">Hand over files that open correctly in CAD and GIS.</h2>
+        <p data-i18n="exports_lead">Excel and CSV write projected coordinates in metres, not degrees, so the numbers line up with RTK deliverables and import straight into QGIS, ArcGIS or AutoCAD.</p>
+      </div>
+      <div class="export-grid">
+        <div class="export-table-wrap">
+          <table class="export-table">
+            <thead>
+              <tr><th scope="col" data-i18n="exp_th_file">File</th><th scope="col" data-i18n="exp_th_inside">What is inside</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>AutoCAD R12 DXF</td>
+                <td data-i18n="exp1_desc">Points, codes and lines with 2D/3D geometry; choose raw field coordinates or metric values.</td>
+              </tr>
+              <tr>
+                <td>Excel workbook</td>
+                <td data-i18n-html="exp2_desc"><code>Points</code> and <code>From-To_Lines</code> sheets: UTM metric E/N, WGS84 lat/lon, elevations, segment lengths and WKT.</td>
+              </tr>
+              <tr>
+                <td>From-To topology CSV</td>
+                <td data-i18n="exp3_desc">One row per segment with endpoints, lengths and local plus WGS84 WKT — ready to rebuild lines on re-import.</td>
+              </tr>
+              <tr>
+                <td>Points CSV</td>
+                <td data-i18n="exp4_desc">Point list with UTM metric E/N, WGS84 lat/lon and original raw coordinates.</td>
+              </tr>
+              <tr>
+                <td>Google Earth KML</td>
+                <td data-i18n="exp5_desc">WGS84 placemarks and line strings for a quick 3D walkthrough with clients.</td>
+              </tr>
+              <tr>
+                <td>GeoJSON</td>
+                <td data-i18n="exp6_desc">Points and lines with names and codes for web maps and GIS; reopens in FieldPlotter too.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="sample-card" aria-label="Example Excel coordinate columns" data-i18n-aria="sample_aria">
+          <p class="sample-title" data-i18n="sample_title">Excel · Points sheet</p>
+          <div class="sample-row"><span>Name</span><b>TOWER-01</b></div>
+          <div class="sample-row"><span>E_Local</span><b>698205.780</b><i data-i18n="sample_utme">UTM easting, m</i></div>
+          <div class="sample-row"><span>N_Local</span><b>3832825.858</b><i data-i18n="sample_utmn">UTM northing, m</i></div>
+          <div class="sample-row"><span>UTM_Zone</span><b>50N</b><i>EPSG:32650</i></div>
+          <div class="sample-row"><span>Lat</span><b>34.6181700</b><i data-i18n="sample_wgs">WGS84, °</i></div>
+          <div class="sample-row"><span>Lon</span><b>119.1619000</b><i data-i18n="sample_wgs">WGS84, °</i></div>
+          <div class="sample-row"><span>Raw_E</span><b>12377.960</b><i data-i18n="sample_raw">original RTK, m</i></div>
+          <div class="sample-row"><span>Raw_N</span><b>48291.010</b><i data-i18n="sample_raw">original RTK, m</i></div>
+          <p class="sample-note" data-i18n-html="sample_note">UTM zone is chosen automatically from longitude. Use <code>UTM_Zone</code> for EPSG (50N → 32650) or <code>Lat/Lon</code> for EPSG:4326. Re-importing the workbook restores the same positions.</p>
+        </aside>
       </div>
     </div>
   </section>
@@ -318,29 +577,35 @@
   <section class="workflow section" id="workflow" aria-labelledby="workflow-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Workflow</p>
-        <h2 id="workflow-title">From field file to CAD in three moves.</h2>
-        <p>Open the app with a sample loaded, or start from your own point file. The whole job takes minutes, not an afternoon in Excel.</p>
+        <p class="eyebrow" data-i18n="workflow_eyebrow">Workflow</p>
+        <h2 id="workflow-title" data-i18n="workflow_title">From field file to CAD in four moves.</h2>
+        <p data-i18n="workflow_lead">Start from an empty project or load the built-in 20-point WGS84 demo. The whole job takes minutes, not an afternoon in Excel.</p>
       </div>
-      <div class="steps">
+      <div class="steps steps-4">
         <article class="step-card">
           <p class="step-num">STEP 01</p>
-          <h3>Import points</h3>
-          <p>Paste coordinates, drop a file or load the built-in sample. Format and coordinate options are detected for you and can be overridden when needed.</p>
+          <h3 data-i18n="step1_t">Import points</h3>
+          <p data-i18n="step1_p">Paste coordinates, drop a file or load the 20-point WGS84 demo. Format and coordinate options are detected for you and can be overridden when needed.</p>
           <code class="snippet"><b>P4</b>,TOWER,<i>512.340</i>,<i>208.770</i>,12.40</code>
         </article>
         <article class="step-card">
           <p class="step-num">STEP 02</p>
-          <h3>Plot and connect</h3>
-          <p>Switch to draw mode and click points to chain them into lines. Snap, rename, edit codes, delete points and check segment lengths as you work.</p>
-          <code class="snippet">P1 → P2 → P3 → <i>P4</i>  <b>Δ 41.6 m</b></code>
+          <h3 data-i18n="step2_t">Calibrate</h3>
+          <p data-i18n="step2_p">Pick A and B on the satellite view, nudge with ΔE/ΔN while the ghost point previews the result, then solve and write back UTM metric coordinates.</p>
+          <code class="snippet"><b>ΔE</b> +30 m  <i>ΔN</i> −12 m</code>
         </article>
         <article class="step-card">
           <p class="step-num">STEP 03</p>
-          <h3>Export</h3>
-          <p>Open the export tab and pick a format. DXF goes to CAD, Excel and CSV go to the office, KML goes to Google Earth, GeoJSON goes to GIS.</p>
+          <h3 data-i18n="step3_t">Plot and connect</h3>
+          <p data-i18n="step3_p">Switch to draw mode and click points to chain them into lines. Snap, rename, edit codes, delete points and check segment lengths as you work.</p>
+          <code class="snippet">P1 → P2 → P3 → <i>P4</i>  <b>Δ 41.6 m</b></code>
+        </article>
+        <article class="step-card">
+          <p class="step-num">STEP 04</p>
+          <h3 data-i18n="step4_t">Export</h3>
+          <p data-i18n="step4_p">Open the export tab and pick a format. DXF goes to CAD, Excel and CSV go to the office, KML goes to Google Earth, GeoJSON goes to GIS.</p>
           <div class="step-chips">
-            <span>DXF</span><span>XLSX</span><span>From-To CSV</span><span>KML</span><span>GeoJSON</span>
+            <span>DXF</span><span>XLSX</span><span>CSV</span><span>KML</span><span>GeoJSON</span>
           </div>
         </article>
       </div>
@@ -350,26 +615,26 @@
   <section class="privacy section" id="privacy" aria-labelledby="privacy-title">
     <div class="container privacy-grid">
       <div>
-        <p class="eyebrow">Local-first</p>
-        <h2 id="privacy-title">Your survey data never leaves your device.</h2>
-        <p>Survey files carry client boundaries, control points and elevations. FieldPlotter is built so you do not have to trust a stranger's server with them — because there is no server.</p>
+        <p class="eyebrow" data-i18n="privacy_eyebrow">Local-first</p>
+        <h2 id="privacy-title" data-i18n="privacy_title">Your survey data never leaves your device.</h2>
+        <p data-i18n="privacy_lead">Survey files carry client boundaries, control points and elevations. FieldPlotter is built so you do not have to trust a stranger's server with them — because there is no server.</p>
       </div>
       <ul class="privacy-list">
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4 4L19 7"/></svg>
-          <div><strong>No uploads, no backend</strong><span class="txt">Importing, coordinate conversion, editing and export all run in your browser.</span></div>
+          <div><strong data-i18n="priv1_t">No uploads, no backend</strong><span class="txt" data-i18n="priv1_s">Importing, coordinate conversion, calibration, editing and export all run in your browser.</span></div>
         </li>
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4 4L19 7"/></svg>
-          <div><strong>Offline when you need it</strong><span class="txt">The Local CAD grid, snapping and every export work without a connection. Only ESRI and OSM basemap tiles use the network.</span></div>
+          <div><strong data-i18n="priv2_t">Offline when you need it</strong><span class="txt" data-i18n="priv2_s">The Local CAD grid, snapping, calibration and every export work without a connection. Only ESRI and OSM basemap tiles use the network.</span></div>
         </li>
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4 4L19 7"/></svg>
-          <div><strong>No account, no tracking on this page</strong><span class="txt">This landing page sets no cookies and loads no analytics or ad scripts. The app only remembers your interface language locally.</span></div>
+          <div><strong data-i18n="priv3_t">No account, no tracking on this page</strong><span class="txt" data-i18n="priv3_s">This landing page sets no cookies and loads no analytics or ad scripts. The app only remembers your interface language locally.</span></div>
         </li>
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4 4L19 7"/></svg>
-          <div><strong>Yours to inspect</strong><span class="txt">The source code is open under AGPL-3.0. Export to Excel, GeoJSON or From-To CSV to keep a re-openable archive.</span></div>
+          <div><strong data-i18n="priv4_t">Yours to inspect</strong><span class="txt" data-i18n="priv4_s">The source code is open under AGPL-3.0. Export to Excel, GeoJSON or From-To CSV to keep a re-openable archive.</span></div>
         </li>
       </ul>
     </div>
@@ -378,37 +643,41 @@
   <section class="faq section" id="faq" aria-labelledby="faq-title">
     <div class="container faq-wrap">
       <div class="section-head">
-        <p class="eyebrow">FAQ</p>
-        <h2 id="faq-title">Questions before you plot.</h2>
+        <p class="eyebrow" data-i18n="faq_eyebrow">FAQ</p>
+        <h2 id="faq-title" data-i18n="faq_title">Questions before you plot.</h2>
       </div>
       <div class="faq-list">
         <details class="faq-item" open>
-          <summary>Is FieldPlotter really free?</summary>
-          <div class="faq-answer">Yes. FieldPlotter is free to use with no account and no export watermark. The source code is open under the GNU AGPL-3.0 license.</div>
+          <summary data-i18n="q1">Is FieldPlotter really free?</summary>
+          <div class="faq-answer" data-i18n="a1">Yes. FieldPlotter is free to use with no account and no export watermark. The source code is open under the GNU AGPL-3.0 license.</div>
         </details>
         <details class="faq-item">
-          <summary>Are my survey files uploaded to a server?</summary>
-          <div class="faq-answer">No. Importing, coordinate conversion, editing and every export run entirely inside your browser. Your point data never leaves your device. Only the optional ESRI and OpenStreetMap basemap tiles need a network connection.</div>
+          <summary data-i18n="q2">Are my survey files uploaded to a server?</summary>
+          <div class="faq-answer" data-i18n="a2">No. Importing, coordinate conversion, satellite calibration, editing and every export run entirely inside your browser. Your point data never leaves your device. Only the optional ESRI and OpenStreetMap basemap tiles need a network connection.</div>
         </details>
         <details class="faq-item">
-          <summary>Which survey point formats can I import?</summary>
-          <div class="faq-answer">FieldPlotter imports South DAT, PNEZD, PENZD and WGS84 lat/lon text files, with automatic format detection. It can also reopen its own Excel workbook, GeoJSON files and From-To CSV topology files.</div>
+          <summary data-i18n="q3">Which survey point formats can I import?</summary>
+          <div class="faq-answer" data-i18n="a3">FieldPlotter imports South DAT, PNEZD, PENZD and WGS84 lat/lon text files with automatic format detection. It can also reopen its own Excel workbook, GeoJSON files and From-To CSV topology files.</div>
         </details>
         <details class="faq-item">
-          <summary>Which formats can I export?</summary>
-          <div class="faq-answer">You can export an Excel workbook with <code>Points</code> and <code>From-To_Lines</code> sheets, a From-To topology CSV, a points CSV, an AutoCAD R12 DXF drawing, a KML file for Google Earth and GeoJSON.</div>
+          <summary data-i18n="q4">Which formats can I export?</summary>
+          <div class="faq-answer" data-i18n-html="a4">You can export an AutoCAD R12 DXF drawing, an Excel workbook with <code>Points</code> and <code>From-To_Lines</code> sheets, a From-To topology CSV, a points CSV, a KML file for Google Earth and GeoJSON.</div>
         </details>
         <details class="faq-item">
-          <summary>Does FieldPlotter work offline?</summary>
-          <div class="faq-answer">Yes for the core workflow. The Local CAD grid, snapping, editing and all exports work without a connection. ESRI satellite and OpenStreetMap street basemaps require internet access.</div>
+          <summary data-i18n="q5">How does satellite calibration work?</summary>
+          <div class="faq-answer" data-i18n="a5">Pick two control points A and B, then set their true positions by clicking the satellite map or typing WGS84 latitude and longitude. Fine-tune with ΔE/ΔN metre offsets while a 70%-opacity ghost point previews the result, then solve a two-point Helmert transformation (rotation, scale and translation). Every point is placed on the map, and you choose whether to write the UTM metric coordinates back or keep the original field values. Calibration can be reset at any time.</div>
         </details>
         <details class="faq-item">
-          <summary>Can I fit local grid coordinates onto satellite imagery?</summary>
-          <div class="faq-answer">Yes. Pick two known points and their true positions on the satellite map, and FieldPlotter solves a two-point Helmert transformation (rotation, scale and translation) to place the whole survey on WGS84. You can reset the calibration at any time.</div>
+          <summary data-i18n="q6">What coordinate system does the Excel export use?</summary>
+          <div class="faq-answer" data-i18n-html="a6">The <code>Points</code> sheet writes <code>E_Local</code> and <code>N_Local</code> as UTM metric easting and northing, with a <code>UTM_Zone</code> column such as <code>50N</code> (EPSG:32650) chosen automatically from longitude. <code>Lat</code> and <code>Lon</code> hold WGS84 decimal degrees (EPSG:4326), and optional <code>Raw_E</code> and <code>Raw_N</code> columns keep the original survey coordinates.</div>
         </details>
         <details class="faq-item">
-          <summary>Which languages does the app support?</summary>
-          <div class="faq-answer">The interface is available in English, Simplified Chinese, Traditional Chinese, German, French and Japanese, and switches instantly without reloading.</div>
+          <summary data-i18n="q7">Does FieldPlotter work offline?</summary>
+          <div class="faq-answer" data-i18n="a7">Yes for the core workflow. The Local CAD grid, snapping, editing, calibration and all exports work without a connection. ESRI satellite and OpenStreetMap street basemaps require internet access.</div>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="q8">Which languages does the app support?</summary>
+          <div class="faq-answer" data-i18n-html="a8">The interface is available in English, Simplified Chinese, Traditional Chinese, German, French and Japanese, and switches instantly without reloading. You can open a specific language directly with the <code>lang</code> URL parameter, for example <code>/main?lang=zh</code>.</div>
         </details>
       </div>
     </div>
@@ -417,15 +686,15 @@
   <section class="cta-band" aria-labelledby="cta-title">
     <div class="container cta-inner">
       <div>
-        <h2 id="cta-title">Bring your next point file to life.</h2>
-        <p>Free, browser-based, and ready in one click — the sample data is already loaded.</p>
+        <h2 id="cta-title" data-i18n="cta_title">Bring your next point file to life.</h2>
+        <p data-i18n="cta_lead">Free, browser-based, and ready in one click — start empty or load the 20-point WGS84 demo.</p>
       </div>
       <div class="cta-actions">
-        <a class="btn btn-primary" href="./main?lang=en">
-          Open FieldPlotter
+        <a class="btn btn-primary" href="./main?lang=en" data-app-link>
+          <span data-i18n="cta_open">Open FieldPlotter</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a class="btn btn-ghost" href="https://github.com/lygntx/FieldPlotter" rel="noopener">View source</a>
+        <a class="btn btn-ghost" href="https://github.com/lygntx/FieldPlotter" rel="noopener" data-i18n="cta_source">View source</a>
       </div>
     </div>
   </section>
@@ -447,18 +716,22 @@
         <span>FieldPlotter</span>
       </div>
       <nav class="footer-links" aria-label="Footer navigation">
-        <a href="./main?lang=en">Open app</a>
+        <a href="./main?lang=en" data-app-link data-i18n="nav_open">Open app</a>
         <a href="https://github.com/lygntx/FieldPlotter" rel="noopener">GitHub</a>
-        <a href="https://github.com/lygntx/FieldPlotter/blob/main/LICENSE" rel="noopener">AGPL-3.0 license</a>
-        <a href="privacy/">Privacy</a>
+        <a href="https://github.com/lygntx/FieldPlotter/blob/main/LICENSE" rel="noopener" data-i18n="footer_license">AGPL-3.0 license</a>
+        <a href="privacy/" data-i18n="footer_privacy">Privacy</a>
       </nav>
     </div>
     <div class="footer-note">
-      <span>Survey points to GIS lines and CAD drawings — locally in your browser.</span>
-      <span>© 2026 FieldPlotter. Built with vanilla JS, Leaflet and SheetJS.</span>
+      <span data-i18n="footer_tagline">Survey points to GIS lines and CAD drawings — locally in your browser.</span>
+      <span class="footer-copy">
+        <span data-i18n="footer_copy">© 2026 FieldPlotter v2.6 · lygntx. Built with vanilla JS, Leaflet and SheetJS.</span>
+        <a href="mailto:lygntx77@qq.com" data-i18n="footer_custom">Paid customization: lygntx77@qq.com</a>
+      </span>
     </div>
   </div>
 </footer>
 
+<script src="js/site-i18n.js"></script>
 </body>
 </html>

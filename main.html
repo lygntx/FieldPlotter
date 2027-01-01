@@ -3,7 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FieldPlotter v2.3 — High-performance RTK Survey Plotter & GIS Topology Tool</title>
+  <title>FieldPlotter v2.6 — RTK Survey Plotter &amp; GIS Export</title>
+  <meta name="description" content="Import PNEZD, South DAT, Excel or GeoJSON survey points, connect lines, calibrate to satellite imagery and export DXF, Excel, KML or GeoJSON — in your browser." />
+  <meta name="author" content="lygntx" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://fieldplotter.lygntx.eu.org/main" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FieldPlotter" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="FieldPlotter v2.6 — RTK Survey Plotter &amp; GIS Export" />
+  <meta property="og:description" content="Import survey points, connect lines, fit local coordinates to satellite imagery and export DXF, Excel, KML, GeoJSON or CSV — entirely in your browser." />
+  <meta property="og:url" content="https://fieldplotter.lygntx.eu.org/main" />
+  <meta property="og:image" content="https://fieldplotter.lygntx.eu.org/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="FieldPlotter — survey points fitted on satellite imagery and exported to DXF, Excel, KML and GeoJSON." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FieldPlotter v2.6 — RTK Survey Plotter &amp; GIS Export" />
+  <meta name="twitter:description" content="Survey points to satellite-fitted CAD and GIS files — free, local in your browser." />
+  <meta name="twitter:image" content="https://fieldplotter.lygntx.eu.org/assets/og-image.png" />
 
   <!-- 本地 Leaflet 1.9.4 -->
   <link rel="stylesheet" href="css/leaflet.css" />
@@ -18,7 +37,7 @@
 <header>
   <div class="brand">
     <span>📐 FieldPlotter</span>
-    <span class="badge">v2.3 Canvas 60fps</span>
+    <span class="badge">v2.6 Canvas 60fps</span>
     <span id="crs-status-badge" class="badge ok">Local CAD Grid</span>
     <span id="stats-badge" class="badge">0 pts · 0 lines</span>
   </div>
@@ -149,15 +168,48 @@
         </div>
         <p class="muted-note" data-i18n="calib_note">针对 5 位数局部坐标/带旋转的地方坐标：切到 ESRI 卫星图后，选 2 个距离最远的点在卫星图上点选实际位置即可。</p>
         <div class="row mt-6">
-          <select id="calib-pt-a"></select>
+          <div class="combo-wrap">
+            <input type="text" id="calib-pt-a" class="combo-input" autocomplete="off"
+              data-i18n-placeholder="calib_pt_ph" placeholder="输入点名自动补全…"
+              onfocus="openCalibCombo('A')" oninput="onCalibPointInput('A')"
+              onkeydown="onCalibKeyDown(event, 'A')" onblur="closeCalibCombo('A')" />
+            <div class="combo-list" id="calib-pt-a-list" style="display:none;" onmousedown="if(!event.target.closest('.combo-item')) event.preventDefault()"></div>
+          </div>
           <button class="sm" onclick="startPickCalib('A')" data-i18n="btn_pick_a">地图拾取 A</button>
         </div>
         <div class="muted-note" id="calib-a-info">A 目标位置：未拾取</div>
+        <div class="row mt-6 calib-tune">
+          <input type="text" id="calib-a-lat" autocomplete="off" oninput="previewCalibTarget('A')" data-i18n-placeholder="calib_lat_ph" placeholder="纬度 (十进制度)" />
+          <input type="text" id="calib-a-lon" autocomplete="off" oninput="previewCalibTarget('A')" data-i18n-placeholder="calib_lon_ph" placeholder="经度 (十进制度)" />
+          <button class="sm" onclick="applyCalibLatLon('A')" data-i18n="btn_apply_calib_ll">应用经纬度</button>
+        </div>
+        <div class="row mt-6 calib-tune">
+          <input type="number" id="calib-a-de" step="0.001" oninput="previewCalibTarget('A')" data-i18n-placeholder="calib_de_ph" placeholder="ΔE 东偏移(米)" />
+          <input type="number" id="calib-a-dn" step="0.001" oninput="previewCalibTarget('A')" data-i18n-placeholder="calib_dn_ph" placeholder="ΔN 北偏移(米)" />
+          <button class="sm" onclick="nudgeCalibTarget('A')" data-i18n="btn_apply_offset">偏移调整</button>
+        </div>
         <div class="row mt-6">
-          <select id="calib-pt-b"></select>
+          <div class="combo-wrap">
+            <input type="text" id="calib-pt-b" class="combo-input" autocomplete="off"
+              data-i18n-placeholder="calib_pt_ph" placeholder="输入点名自动补全…"
+              onfocus="openCalibCombo('B')" oninput="onCalibPointInput('B')"
+              onkeydown="onCalibKeyDown(event, 'B')" onblur="closeCalibCombo('B')" />
+            <div class="combo-list" id="calib-pt-b-list" style="display:none;" onmousedown="if(!event.target.closest('.combo-item')) event.preventDefault()"></div>
+          </div>
           <button class="sm" onclick="startPickCalib('B')" data-i18n="btn_pick_b">地图拾取 B</button>
         </div>
         <div class="muted-note" id="calib-b-info">B 目标位置：未拾取</div>
+        <div class="row mt-6 calib-tune">
+          <input type="text" id="calib-b-lat" autocomplete="off" oninput="previewCalibTarget('B')" data-i18n-placeholder="calib_lat_ph" placeholder="纬度 (十进制度)" />
+          <input type="text" id="calib-b-lon" autocomplete="off" oninput="previewCalibTarget('B')" data-i18n-placeholder="calib_lon_ph" placeholder="经度 (十进制度)" />
+          <button class="sm" onclick="applyCalibLatLon('B')" data-i18n="btn_apply_calib_ll">应用经纬度</button>
+        </div>
+        <div class="row mt-6 calib-tune">
+          <input type="number" id="calib-b-de" step="0.001" oninput="previewCalibTarget('B')" data-i18n-placeholder="calib_de_ph" placeholder="ΔE 东偏移(米)" />
+          <input type="number" id="calib-b-dn" step="0.001" oninput="previewCalibTarget('B')" data-i18n-placeholder="calib_dn_ph" placeholder="ΔN 北偏移(米)" />
+          <button class="sm" onclick="nudgeCalibTarget('B')" data-i18n="btn_apply_offset">偏移调整</button>
+        </div>
+        <p class="muted-note mt-6" data-i18n="calib_tune_note">点击拾取后，可在下方直接录入经纬度，或输入 ΔE / ΔN（米）微调 A、B 目标位置。</p>
         <div class="row mt-6">
           <button class="success" onclick="solveAndApplyHelmert()" data-i18n="btn_solve_helmert">解算四参数并贴合卫星图</button>
         </div>
@@ -241,6 +293,12 @@
         </div>
       </div>
     </div>
+
+    <!-- 版权与定制服务 -->
+    <div class="app-credit">
+      <span data-i18n="app_credit">© 2026 FieldPlotter v2.6 · lygntx</span>
+      <a href="mailto:lygntx77@qq.com" data-i18n="app_custom">Paid customization: lygntx77@qq.com</a>
+    </div>
   </aside>
 
   <!-- 右侧地图交互区 -->
@@ -294,6 +352,15 @@
 
     <!-- 拾取校准点提示条 -->
     <div id="calib-banner"><span data-i18n="calib_banner">🎯 请在卫星图上点击对应控制点位置...</span> <button class="sm" onclick="cancelPickCalib()" data-i18n="btn_cancel">取消</button></div>
+
+    <!-- 校准写回确认条（非阻塞，可先平移缩放检查卫星贴合效果） -->
+    <div id="writeback-banner">
+      <span data-i18n="confirm_update_coords">已按四参数贴合卫星图。可平移/缩放检查对齐情况，再决定是否写回坐标。</span>
+      <span class="writeback-btns">
+        <button class="sm primary" onclick="confirmWriteBack(true)" data-i18n="btn_writeback_yes">写回坐标</button>
+        <button class="sm" onclick="confirmWriteBack(false)" data-i18n="btn_writeback_no">保留原坐标</button>
+      </span>
+    </div>
   </div>
 </div>
 

@@ -6,7 +6,7 @@
  * ========================================================================= */
 const I18N = {
   zh: {
-    app_title: "FieldPlotter v2.3 — 高性能 RTK 测绘绘图 & GIS 拓扑工具",
+    app_title: "FieldPlotter v2.6 — 高性能 RTK 测绘绘图 & GIS 拓扑工具",
     stats_badge: "{points} 点 · {lines} 线",
     draw_toggle_off: "✏️ 连线模式：关",
     draw_toggle_on: "✏️ 连线模式：开",
@@ -53,6 +53,21 @@ const I18N = {
     calib_info_a: "A 目标位置：{lat}, {lon}",
     calib_info_b: "B 目标位置：{lat}, {lon}",
     btn_solve_helmert: "解算四参数并贴合卫星图",
+    calib_pt_ph: "输入点名自动补全…",
+    calib_no_match: "无匹配点",
+    calib_more_matches: "还有 {n} 个匹配，继续输入缩小范围",
+    confirm_update_coords: "已按四参数贴合卫星图。可平移/缩放检查点位与卫星影像是否对齐；确认后 E/N 写回为 UTM 米制，并保留 WGS84 经纬度。",
+    btn_writeback_yes: "写回坐标 (UTM 米制)",
+    btn_writeback_no: "保留原坐标",
+    calib_tune_note: "点击拾取后，可在下方直接录入经纬度，或输入 ΔE / ΔN（米）微调 A、B 目标位置。",
+    calib_lat_ph: "纬度 (十进制度)",
+    calib_lon_ph: "经度 (十进制度)",
+    calib_de_ph: "ΔE 东偏移(米)",
+    calib_dn_ph: "ΔN 北偏移(米)",
+    btn_apply_calib_ll: "应用经纬度",
+    btn_apply_offset: "偏移调整",
+    alert_calib_latlon_invalid: "经纬度无效：纬度需在 -90~90、经度需在 -180~180，且为十进制度（可在纬度框粘贴“纬度, 经度”）。",
+    alert_calib_offset_need_target: "请先在地图拾取或录入该控制点的经纬度，再按偏移量调整。",
     helmert_none: "当前状态：未校准",
     helmert_solved: "已校准 · 旋转 {rot}° · 比例 {scale}",
     crs_local_badge: "Local CAD Grid (局部平面)",
@@ -77,7 +92,7 @@ const I18N = {
     line_meta: "段数: {segs} · 2D长: {d2} m · 3D长: {d3} m",
     page_info: "共 {n} 点 · 第 {page}/{pages} 页",
     export_options_title: "导出精度与格式选项",
-    keep_raw: "DXF / CSV / Excel / 局部WKT 保留原始采集坐标",
+    keep_raw: "DXF / 起止点 CSV / 局部WKT 保留原始采集坐标（Excel、点位表固定输出 UTM 米制投影）",
     export_gis_title: "GIS 拓扑表格与存档",
     btn_export_excel: "📊 Excel 双表 (.xlsx)",
     btn_export_fromto: "🔗 起止点拓扑 CSV",
@@ -119,10 +134,12 @@ const I18N = {
     alert_sheetjs_read: "SheetJS 库未加载，请检查网络或本地 libs",
     alert_sheetjs_xlsx: "SheetJS 未加载，无法导出 .xlsx",
     alert_no_lines: "暂无连线数据可导出！",
-    alert_no_geo_kml: "当前点位处于未校准的 Local Grid，请先校准或设置投影带后再导出 KML！"
+    alert_no_geo_kml: "当前点位处于未校准的 Local Grid，请先校准或设置投影带后再导出 KML！",
+    app_credit: "© 2026 FieldPlotter v2.6 · lygntx",
+    app_custom: "有偿定制服务：lygntx77@qq.com",
   },
   'zh-TW': {
-    app_title: "FieldPlotter v2.3 — 高效能 RTK 測繪繪圖 & GIS 拓撲工具",
+    app_title: "FieldPlotter v2.6 — 高效能 RTK 測繪繪圖 & GIS 拓撲工具",
     stats_badge: "{points} 點 · {lines} 線",
     draw_toggle_off: "✏️ 連線模式：關",
     draw_toggle_on: "✏️ 連線模式：開",
@@ -169,6 +186,21 @@ const I18N = {
     calib_info_a: "A 目標位置：{lat}, {lon}",
     calib_info_b: "B 目標位置：{lat}, {lon}",
     btn_solve_helmert: "解算四參數並貼合衛星圖",
+    calib_pt_ph: "輸入點名自動補全…",
+    calib_no_match: "無符合的點",
+    calib_more_matches: "還有 {n} 個符合，繼續輸入縮小範圍",
+    confirm_update_coords: "已依四參數貼合衛星圖。可平移/縮放檢查點位與衛星影像是否對齊；確認後 E/N 寫回為 UTM 米制，並保留 WGS84 經緯度。",
+    btn_writeback_yes: "寫回座標 (UTM 米制)",
+    btn_writeback_no: "保留原座標",
+    calib_tune_note: "點擊拾取後，可在下方直接錄入經緯度，或輸入 ΔE / ΔN（米）微調 A、B 目標位置。",
+    calib_lat_ph: "緯度 (十進制度)",
+    calib_lon_ph: "經度 (十進制度)",
+    calib_de_ph: "ΔE 東偏移(米)",
+    calib_dn_ph: "ΔN 北偏移(米)",
+    btn_apply_calib_ll: "套用經緯度",
+    btn_apply_offset: "偏移調整",
+    alert_calib_latlon_invalid: "經緯度無效：緯度需在 -90~90、經度需在 -180~180，且為十進制度（可在緯度框貼上「緯度, 經度」）。",
+    alert_calib_offset_need_target: "請先在地圖拾取或錄入該控制點的經緯度，再按偏移量調整。",
     helmert_none: "目前狀態：未校正",
     helmert_solved: "已校正 · 旋轉 {rot}° · 比例 {scale}",
     crs_local_badge: "Local CAD Grid (局部平面)",
@@ -193,7 +225,7 @@ const I18N = {
     line_meta: "段數: {segs} · 2D長: {d2} m · 3D長: {d3} m",
     page_info: "共 {n} 點 · 第 {page}/{pages} 頁",
     export_options_title: "匯出精度與格式選項",
-    keep_raw: "DXF / CSV / Excel / 局部WKT 保留原始採集座標",
+    keep_raw: "DXF / 起止點 CSV / 局部WKT 保留原始採集座標（Excel、點位表固定輸出 UTM 米制投影）",
     export_gis_title: "GIS 拓撲表格與存檔",
     btn_export_excel: "📊 Excel 雙表 (.xlsx)",
     btn_export_fromto: "🔗 起訖點拓撲 CSV",
@@ -235,10 +267,12 @@ const I18N = {
     alert_sheetjs_read: "SheetJS 庫未載入，請檢查網路或本地 libs",
     alert_sheetjs_xlsx: "SheetJS 未載入，無法匯出 .xlsx",
     alert_no_lines: "尚無連線資料可匯出！",
-    alert_no_geo_kml: "目前點位處於未校正的 Local Grid，請先校正或設定投影帶後再匯出 KML！"
+    alert_no_geo_kml: "目前點位處於未校正的 Local Grid，請先校正或設定投影帶後再匯出 KML！",
+    app_credit: "© 2026 FieldPlotter v2.6 · lygntx",
+    app_custom: "有償定製服務：lygntx77@qq.com",
   },
   en: {
-    app_title: "FieldPlotter v2.3 — High-performance RTK Survey Plotter & GIS Topology Tool",
+    app_title: "FieldPlotter v2.6 — RTK Survey Plotter & GIS Export",
     stats_badge: "{points} pts · {lines} lines",
     draw_toggle_off: "✏️ Line mode: OFF",
     draw_toggle_on: "✏️ Line mode: ON",
@@ -285,6 +319,21 @@ const I18N = {
     calib_info_a: "A target: {lat}, {lon}",
     calib_info_b: "B target: {lat}, {lon}",
     btn_solve_helmert: "Solve 4 Parameters & Snap to Satellite",
+    calib_pt_ph: "Type a point name to autocomplete…",
+    calib_no_match: "No matching points",
+    calib_more_matches: "{n} more matches — keep typing to narrow down",
+    confirm_update_coords: "Fitted to the satellite map with the 4-parameter transform. Pan/zoom to check the alignment; on confirm, E/N are written back as UTM metres and the WGS84 latitude/longitude is kept.",
+    btn_writeback_yes: "Write back coords (UTM m)",
+    btn_writeback_no: "Keep original coords",
+    calib_tune_note: "After picking on the map, type latitude/longitude directly, or enter ΔE / ΔN (metres) to fine-tune target A/B.",
+    calib_lat_ph: "Latitude (decimal degrees)",
+    calib_lon_ph: "Longitude (decimal degrees)",
+    calib_de_ph: "ΔE east offset (m)",
+    calib_dn_ph: "ΔN north offset (m)",
+    btn_apply_calib_ll: "Apply lat/lon",
+    btn_apply_offset: "Apply offset",
+    alert_calib_latlon_invalid: "Invalid coordinates: latitude must be -90..90 and longitude -180..180 in decimal degrees (you can paste “lat, lon” into the latitude field).",
+    alert_calib_offset_need_target: "Pick the target on the map or enter its latitude/longitude first, then apply the offset.",
     helmert_none: "Status: not calibrated",
     helmert_solved: "Calibrated · rotation {rot}° · scale {scale}",
     crs_local_badge: "Local CAD Grid (local plane)",
@@ -309,7 +358,7 @@ const I18N = {
     line_meta: "Segments: {segs} · 2D: {d2} m · 3D: {d3} m",
     page_info: "{n} points · page {page}/{pages}",
     export_options_title: "Export Precision & Format Options",
-    keep_raw: "Keep raw survey coordinates in DXF / CSV / Excel / local WKT",
+    keep_raw: "Keep raw survey coordinates in DXF / From-To CSV / local WKT (Excel and points table always export UTM metric projection)",
     export_gis_title: "GIS Topology Tables & Archive",
     btn_export_excel: "📊 Excel Workbook (.xlsx)",
     btn_export_fromto: "🔗 From-To Topology CSV",
@@ -351,10 +400,12 @@ const I18N = {
     alert_sheetjs_read: "SheetJS not loaded; check the network or local libs",
     alert_sheetjs_xlsx: "SheetJS not loaded; cannot export .xlsx",
     alert_no_lines: "No line data to export!",
-    alert_no_geo_kml: "Points are in an uncalibrated Local Grid; calibrate or set the UTM zone before exporting KML!"
+    alert_no_geo_kml: "Points are in an uncalibrated Local Grid; calibrate or set the UTM zone before exporting KML!",
+    app_credit: "© 2026 FieldPlotter v2.6 · lygntx",
+    app_custom: "Paid customization: lygntx77@qq.com",
   },
   de: {
-    app_title: "FieldPlotter v2.3 — Hochleistungs-RTK-Vermessungsplotter & GIS-Topologie-Tool",
+    app_title: "FieldPlotter v2.6 — Hochleistungs-RTK-Vermessungsplotter & GIS-Topologie-Tool",
     stats_badge: "{points} Pkt. · {lines} Linien",
     draw_toggle_off: "✏️ Linienmodus: Aus",
     draw_toggle_on: "✏️ Linienmodus: Ein",
@@ -401,6 +452,21 @@ const I18N = {
     calib_info_a: "Ziel A: {lat}, {lon}",
     calib_info_b: "Ziel B: {lat}, {lon}",
     btn_solve_helmert: "4 Parameter lösen & an Satellit anpassen",
+    calib_pt_ph: "Punktnamen eingeben (Autovervollständigung)…",
+    calib_no_match: "Keine Treffer",
+    calib_more_matches: "{n} weitere Treffer – weiter tippen zum Eingrenzen",
+    confirm_update_coords: "Mit der 4-Parameter-Transformation an die Satellitenkarte angepasst. Zoom/Verschieben zum Prüfen der Übereinstimmung; nach Bestätigung werden E/N als UTM-Meter geschrieben, WGS84 Breite/Länge bleibt erhalten.",
+    btn_writeback_yes: "Koordinaten schreiben (UTM m)",
+    btn_writeback_no: "Original behalten",
+    calib_tune_note: "Nach dem Klicken können Sie Breite/Länge direkt eingeben oder ΔE / ΔN (Meter) eingeben, um Ziel A/B fein zu verschieben.",
+    calib_lat_ph: "Breite (Dezimalgrad)",
+    calib_lon_ph: "Länge (Dezimalgrad)",
+    calib_de_ph: "ΔE Ost-Offset (m)",
+    calib_dn_ph: "ΔN Nord-Offset (m)",
+    btn_apply_calib_ll: "Koordinaten übernehmen",
+    btn_apply_offset: "Offset anwenden",
+    alert_calib_latlon_invalid: "Ungültige Koordinaten: Breite -90..90, Länge -180..180 in Dezimalgrad („Breite, Länge“ kann in das Breitenfeld eingefügt werden).",
+    alert_calib_offset_need_target: "Bitte Ziel auf der Karte wählen oder Breite/Länge eingeben, dann Offset anwenden.",
     helmert_none: "Status: nicht kalibriert",
     helmert_solved: "Kalibriert · Drehung {rot}° · Maßstab {scale}",
     crs_local_badge: "Local CAD Grid (lokale Ebene)",
@@ -425,7 +491,7 @@ const I18N = {
     line_meta: "Segmente: {segs} · 2D: {d2} m · 3D: {d3} m",
     page_info: "{n} Punkte · Seite {page}/{pages}",
     export_options_title: "Exportgenauigkeit & Formatoptionen",
-    keep_raw: "Roh-Koordinaten in DXF / CSV / Excel / lokalem WKT beibehalten",
+    keep_raw: "Roh-Koordinaten in DXF / Von-Bis-CSV / lokalem WKT beibehalten (Excel und Punktetabelle exportieren immer UTM-Meterprojektion)",
     export_gis_title: "GIS-Topologietabellen & Archiv",
     btn_export_excel: "📊 Excel-Arbeitsmappe (.xlsx)",
     btn_export_fromto: "🔗 From-To-Topologie-CSV",
@@ -467,10 +533,12 @@ const I18N = {
     alert_sheetjs_read: "SheetJS nicht geladen; Netzwerk oder lokale Bibliotheken prüfen",
     alert_sheetjs_xlsx: "SheetJS nicht geladen; .xlsx-Export nicht möglich",
     alert_no_lines: "Keine Liniendaten zum Export!",
-    alert_no_geo_kml: "Punkte liegen in einem unkalibrierten Local Grid; vor dem KML-Export kalibrieren oder UTM-Zone setzen!"
+    alert_no_geo_kml: "Punkte liegen in einem unkalibrierten Local Grid; vor dem KML-Export kalibrieren oder UTM-Zone setzen!",
+    app_credit: "© 2026 FieldPlotter v2.6 · lygntx",
+    app_custom: "Individuelle Anpassung (kostenpflichtig): lygntx77@qq.com",
   },
   fr: {
-    app_title: "FieldPlotter v2.3 — Traceur RTK haute performance & outil de topologie SIG",
+    app_title: "FieldPlotter v2.6 — Traceur RTK haute performance & outil de topologie SIG",
     stats_badge: "{points} pts · {lines} lignes",
     draw_toggle_off: "✏️ Mode ligne : OFF",
     draw_toggle_on: "✏️ Mode ligne : ON",
@@ -517,6 +585,21 @@ const I18N = {
     calib_info_a: "Cible A : {lat}, {lon}",
     calib_info_b: "Cible B : {lat}, {lon}",
     btn_solve_helmert: "Calculer les 4 paramètres et caler sur le satellite",
+    calib_pt_ph: "Saisir un nom de point (autocomplétion)…",
+    calib_no_match: "Aucun point correspondant",
+    calib_more_matches: "{n} autres résultats — continuez à saisir pour affiner",
+    confirm_update_coords: "Calé sur l’image satellite par transformation à 4 paramètres. Zoomez/déplacez pour vérifier l’alignement ; après confirmation, E/N sont écrits en mètres UTM et la latitude/longitude WGS84 est conservée.",
+    btn_writeback_yes: "Écrire les coordonnées (m UTM)",
+    btn_writeback_no: "Conserver l’original",
+    calib_tune_note: "Après le clic sur la carte, saisissez directement latitude/longitude ou ΔE / ΔN (mètres) pour ajuster finement la cible A/B.",
+    calib_lat_ph: "Latitude (degrés décimaux)",
+    calib_lon_ph: "Longitude (degrés décimaux)",
+    calib_de_ph: "ΔE décalage est (m)",
+    calib_dn_ph: "ΔN décalage nord (m)",
+    btn_apply_calib_ll: "Appliquer lat/lon",
+    btn_apply_offset: "Appliquer le décalage",
+    alert_calib_latlon_invalid: "Coordonnées invalides : latitude -90..90, longitude -180..180 en degrés décimaux (vous pouvez coller « lat, lon » dans le champ latitude).",
+    alert_calib_offset_need_target: "Choisissez la cible sur la carte ou saisissez sa latitude/longitude avant d’appliquer le décalage.",
     helmert_none: "Statut : non calibré",
     helmert_solved: "Calé · rotation {rot}° · échelle {scale}",
     crs_local_badge: "Local CAD Grid (plan local)",
@@ -541,7 +624,7 @@ const I18N = {
     line_meta: "Segments : {segs} · 2D : {d2} m · 3D : {d3} m",
     page_info: "{n} points · page {page}/{pages}",
     export_options_title: "Options de précision et de format",
-    keep_raw: "Conserver les coordonnées brutes dans DXF / CSV / Excel / WKT local",
+    keep_raw: "Conserver les coordonnées brutes dans DXF / CSV From-To / WKT local (Excel et le tableau des points exportent toujours la projection métrique UTM)",
     export_gis_title: "Tables topologiques SIG & archive",
     btn_export_excel: "📊 Classeur Excel (.xlsx)",
     btn_export_fromto: "🔗 CSV topologie From-To",
@@ -583,10 +666,12 @@ const I18N = {
     alert_sheetjs_read: "SheetJS non chargé ; vérifiez le réseau ou les libs locales",
     alert_sheetjs_xlsx: "SheetJS non chargé ; export .xlsx impossible",
     alert_no_lines: "Aucune donnée de ligne à exporter !",
-    alert_no_geo_kml: "Les points sont dans une grille locale non calibrée ; calibrez ou définissez le fuseau UTM avant d'exporter en KML !"
+    alert_no_geo_kml: "Les points sont dans une grille locale non calibrée ; calibrez ou définissez le fuseau UTM avant d'exporter en KML !",
+    app_credit: "© 2026 FieldPlotter v2.6 · lygntx",
+    app_custom: "Développement sur mesure (payant) : lygntx77@qq.com",
   },
   ja: {
-    app_title: "FieldPlotter v2.3 — 高性能RTK測量作図＆GISトポロジーツール",
+    app_title: "FieldPlotter v2.6 — 高性能RTK測量作図＆GISトポロジーツール",
     stats_badge: "{points}点 · {lines}線",
     draw_toggle_off: "✏️ ライン接続モード：OFF",
     draw_toggle_on: "✏️ ライン接続モード：ON",
@@ -633,6 +718,21 @@ const I18N = {
     calib_info_a: "A 目標位置：{lat}, {lon}",
     calib_info_b: "B 目標位置：{lat}, {lon}",
     btn_solve_helmert: "4パラメータを算出して衛星図に合わせる",
+    calib_pt_ph: "点名を入力して自動補完…",
+    calib_no_match: "一致する点なし",
+    calib_more_matches: "他に {n} 件の候補があります。入力を続けて絞り込んでください",
+    confirm_update_coords: "4パラメータ変換で衛星図に合わせました。ズーム・移動して位置合わせを確認してください。確定すると E/N を UTM メートルで書き戻し、WGS84 緯度経度は保持します。",
+    btn_writeback_yes: "座標を書き戻す (UTM m)",
+    btn_writeback_no: "元の座標を保持",
+    calib_tune_note: "地図でクリックした後、緯度・経度を直接入力するか、ΔE / ΔN（メートル）で A/B の目標位置を微調整できます。",
+    calib_lat_ph: "緯度（十進度）",
+    calib_lon_ph: "経度（十進度）",
+    calib_de_ph: "ΔE 東西オフセット (m)",
+    calib_dn_ph: "ΔN 南北オフセット (m)",
+    btn_apply_calib_ll: "緯度経度を適用",
+    btn_apply_offset: "オフセット適用",
+    alert_calib_latlon_invalid: "座標が無効です：緯度は -90～90、経度は -180～180 の十進度で入力してください（緯度欄に「緯度, 経度」を貼り付け可）。",
+    alert_calib_offset_need_target: "先に地図で目標をクリックするか緯度・経度を入力してから、オフセットを適用してください。",
     helmert_none: "状態：未キャリブレーション",
     helmert_solved: "キャリブレーション済 · 回転 {rot}° · 縮尺 {scale}",
     crs_local_badge: "Local CAD Grid（ローカル平面）",
@@ -657,7 +757,7 @@ const I18N = {
     line_meta: "区間数: {segs} · 2D長: {d2} m · 3D長: {d3} m",
     page_info: "全 {n} 点 · {page}/{pages} ページ",
     export_options_title: "出力精度と形式オプション",
-    keep_raw: "DXF / CSV / Excel / ローカルWKTで元の測量座標を保持",
+    keep_raw: "DXF / 起終点CSV / ローカルWKTで元の測量座標を保持（Excel・点一覧は常にUTMメートル投影で出力）",
     export_gis_title: "GISトポロジー表とアーカイブ",
     btn_export_excel: "📊 Excel 2シート (.xlsx)",
     btn_export_fromto: "🔗 起終点トポロジーCSV",
@@ -699,7 +799,9 @@ const I18N = {
     alert_sheetjs_read: "SheetJSが読み込まれていません。ネットワークまたはローカルライブラリを確認してください",
     alert_sheetjs_xlsx: "SheetJSが読み込まれていないため.xlsxを出力できません",
     alert_no_lines: "出力できるラインデータがありません！",
-    alert_no_geo_kml: "点が未キャリブレーションのLocal Gridにあります。KML出力前にキャリブレーションまたはUTMゾーンを設定してください！"
+    alert_no_geo_kml: "点が未キャリブレーションのLocal Gridにあります。KML出力前にキャリブレーションまたはUTMゾーンを設定してください！",
+    app_credit: "© 2026 FieldPlotter v2.6 · lygntx",
+    app_custom: "有償カスタマイズ：lygntx77@qq.com",
   }
 };
 
@@ -780,10 +882,11 @@ const state = {
   searchQuery: '',
 
   // 校准状态
-  helmert: null,       // { a, b, tx, ty, scale, rotDeg }
+  helmert: null,       // { a, b, tx, ty, scale, rotDeg, basisGeo, applied }
   pickTarget: null,    // 'A' | 'B' | null
   calibTargetA: null,  // { lat, lon }
-  calibTargetB: null   // { lat, lon }
+  calibTargetB: null,  // { lat, lon }
+  calibPreview: { A: null, B: null } // 微调输入未应用前的虚影目标 { lat, lon } | null
 };
 
 let uidSeq = 1;
@@ -1087,8 +1190,7 @@ const CanvasOverlayLayer = L.Layer.extend({
     // 5. 卫星校准临时拾取点 A / B
     const calibList = [];
     if (state.calibTargetA) calibList.push({ label: 'A', target: state.calibTargetA, color: '#f97316' });
-    if (state.calibTargetB) calibList.push({ label: 'B', target: state.calibTargetB, color: '#a855f7' });
-    if (calibList.length > 0) {
+    if (state.calibTargetB) calibList.push({ label: 'B', target: state.calibTargetB, color: '#a855f7' });    if (calibList.length > 0) {
       const pts = calibList.map(m => ({
         label: m.label,
         color: m.color,
@@ -1131,6 +1233,50 @@ const CanvasOverlayLayer = L.Layer.extend({
         ctx.fillText(item.label, x, y - 18);
       }
       ctx.textAlign = 'start';
+    }
+
+    // 6. 校准微调虚影点（输入 ΔE/ΔN 或经纬度后、未应用前的候选位置，70% 透明）
+    for (const g of [{ label: 'A', color: '#fb923c', target: state.calibTargetA, ghost: state.calibPreview.A },
+                     { label: 'B', color: '#c084fc', target: state.calibTargetB, ghost: state.calibPreview.B }]) {
+      if (!g.ghost) continue;
+      const gp = this._map.latLngToContainerPoint([g.ghost.lat, g.ghost.lon]);
+      ctx.save();
+      ctx.globalAlpha = 0.7;
+
+      // 由已应用目标指向虚影的位移线
+      if (g.target) {
+        const tp = this._map.latLngToContainerPoint([g.target.lat, g.target.lon]);
+        ctx.beginPath();
+        ctx.setLineDash([4, 4]);
+        ctx.moveTo(tp.x, tp.y);
+        ctx.lineTo(gp.x, gp.y);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      ctx.beginPath();
+      ctx.arc(gp.x, gp.y, 10, 0, Math.PI * 2);
+      ctx.setLineDash([4, 3]);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.arc(gp.x, gp.y, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = g.color;
+      ctx.fill();
+
+      ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(11, 18, 32, 0.88)';
+      ctx.strokeText(`${g.label}′`, gp.x, gp.y - 16);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(`${g.label}′`, gp.x, gp.y - 16);
+      ctx.textAlign = 'start';
+      ctx.restore();
     }
   }
 });
@@ -1297,9 +1443,17 @@ function handleMapHover() {
   if (state.overlayLayer) state.overlayLayer.redraw();
 }
 
+// HUD / 点表显示的 E/N：有 WGS84 的点统一显示 UTM 米制，纯局部点显示原始采集坐标
+function displayMetricEN(p) {
+  const utm = pointMetricUtm(p);
+  if (utm) return { e: utm.easting, n: utm.northing };
+  return { e: p.rawE, n: p.rawN };
+}
+
 function showHoverCard(pt, distPx, mousePt) {
   const card = document.getElementById('hover-info-card');
   const coordGeo = pt.hasGeo ? `${pt.lat.toFixed(7)}, ${pt.lon.toFixed(7)}` : t('hud_unprojected');
+  const en = displayMetricEN(pt);
 
   let previewHtml = '';
   if (state.drawMode) {
@@ -1322,8 +1476,8 @@ function showHoverCard(pt, distPx, mousePt) {
       <span class="hud-snap-tag">${t('hud_snapped', { px: distPx.toFixed(0) })}</span>
     </div>
     <div class="hud-grid">
-      <span class="hud-k">${t('th_e')}</span><span class="hud-v">${pt.rawE.toFixed(3)}</span>
-      <span class="hud-k">${t('th_n')}</span><span class="hud-v">${pt.rawN.toFixed(3)}</span>
+      <span class="hud-k">${t('th_e')}</span><span class="hud-v">${en.e.toFixed(3)}</span>
+      <span class="hud-k">${t('th_n')}</span><span class="hud-v">${en.n.toFixed(3)}</span>
       <span class="hud-k">${t('hud_z')}</span><span class="hud-v">${pt.z.toFixed(3)} m</span>
       <span class="hud-k">WGS84</span><span class="hud-v">${coordGeo}</span>
     </div>
@@ -1362,8 +1516,12 @@ function handleMapClick(e) {
     const target = { lat: e.latlng.lat, lon: e.latlng.lng };
     if (state.pickTarget === 'A') {
       state.calibTargetA = target;
+      clearCalibOffsetInputs('A');
+      state.calibPreview.A = null;
     } else {
       state.calibTargetB = target;
+      clearCalibOffsetInputs('B');
+      state.calibPreview.B = null;
     }
     updateCalibUI();
     cancelPickCalib();
@@ -1645,13 +1803,33 @@ function detectRawFormat(lines) {
   return 'south_dat';
 }
 
+// 点的 UTM 分带：优先用 UTM_Zone 列（如 "50N"），否则取界面 utm-zone / utm-hemi 下拉
+function resolvePointUtmZone(pt) {
+  if (pt && pt.utmZone) {
+    const z = parseInt(pt.utmZone, 10);
+    if (z >= 1 && z <= 60) return { zone: z, isSouth: /S$/i.test(pt.utmZone) };
+  }
+  return {
+    zone: parseInt(document.getElementById('utm-zone').value, 10) || 50,
+    isSouth: document.getElementById('utm-hemi').value === 'S'
+  };
+}
+
+// sourceIsLatLon 点的权威 WGS84 基准：raw 为度（lon/lat）时直接用；写回后 raw 为 UTM 米值，反算回经纬度
+function geoAnchorFromRaw(pt) {
+  if (Math.abs(pt.rawE) <= 180 && Math.abs(pt.rawN) <= 90) {
+    return { lat: pt.rawN, lon: pt.rawE };
+  }
+  const { zone, isSouth } = resolvePointUtmZone(pt);
+  return utmToLatLon(pt.rawE, pt.rawN, zone, isSouth);
+}
+
 function computePointCoords(pt) {
   const swapEN = document.getElementById('swap-en').checked;
   const unitFactor = unitToMeterFactor(document.getElementById('unit-select').value);
   const offE = parseFloat(document.getElementById('offset-e').value) || 0;
   const offN = parseFloat(document.getElementById('offset-n').value) || 0;
-  const zone = parseInt(document.getElementById('utm-zone').value, 10) || 50;
-  const isSouth = document.getElementById('utm-hemi').value === 'S';
+  const { zone, isSouth } = resolvePointUtmZone(pt);
 
   const e0 = swapEN ? pt.rawN : pt.rawE;
   const n0 = swapEN ? pt.rawE : pt.rawN;
@@ -1660,8 +1838,19 @@ function computePointCoords(pt) {
   pt.metricE = pt.baseE * unitFactor;
   pt.metricN = pt.baseN * unitFactor;
 
+  const h = state.helmert;
   if (pt.sourceIsLatLon) {
-    const utm = latLonToUtm(pt.lat, pt.lon, zone);
+    // 权威经纬度由 raw 还原，保证可重复计算；写回后再次校准（basisGeo）时在此基础上微调显示位置
+    let cur = geoAnchorFromRaw(pt);
+    if (h && h.basisGeo && !h.applied) {
+      const m0 = latLonToMercator(cur.lat, cur.lon);
+      const mx = h.a * m0.x - h.b * m0.y + h.tx;
+      const my = h.b * m0.x + h.a * m0.y + h.ty;
+      cur = mercatorToLatLon(mx, my);
+    }
+    pt.lat = cur.lat;
+    pt.lon = cur.lon;
+    const utm = latLonToUtm(pt.lat, pt.lon);
     pt.metricE = utm.easting;
     pt.metricN = utm.northing;
     pt.hasGeo = true;
@@ -1669,8 +1858,7 @@ function computePointCoords(pt) {
   }
 
   // 如果已激活两点 Helmert 校准，直接用四参数映射到 Web Mercator -> WGS84
-  if (state.helmert) {
-    const h = state.helmert;
+  if (h && !h.basisGeo) {
     const mx = h.a * pt.baseE - h.b * pt.baseN + h.tx;
     const my = h.b * pt.baseE + h.a * pt.baseN + h.ty;
     const ll = mercatorToLatLon(mx, my);
@@ -1719,18 +1907,28 @@ function cancelPickCalib() {
 }
 
 function solveAndApplyHelmert() {
-  const idA = document.getElementById('calib-pt-a').value;
-  const idB = document.getElementById('calib-pt-b').value;
-  const ptA = state.pointMap.get(idA);
-  const ptB = state.pointMap.get(idB);
-  if (!ptA || !ptB || idA === idB) { alert(t('alert_pick_two_controls')); return; }
+  const ptA = resolveCalibPointInput(document.getElementById('calib-pt-a'));
+  const ptB = resolveCalibPointInput(document.getElementById('calib-pt-b'));
+  if (!ptA || !ptB || ptA.id === ptB.id) { alert(t('alert_pick_two_controls')); return; }
   if (!state.calibTargetA || !state.calibTargetB) { alert(t('alert_pick_targets')); return; }
 
   const mA = latLonToMercator(state.calibTargetA.lat, state.calibTargetA.lon);
   const mB = latLonToMercator(state.calibTargetB.lat, state.calibTargetB.lon);
 
-  const de = ptB.baseE - ptA.baseE;
-  const dn = ptB.baseN - ptA.baseN;
+  // 已写回 WGS84 的点（sourceIsLatLon）以当前 WGS84 的 Web Mercator 坐标为基准重新拟合，
+  // 这样重复解算是在现有位置上再做一次微调，而不是被 sourceIsLatLon 分支跳过
+  const basisGeo = !!(ptA.sourceIsLatLon && ptB.sourceIsLatLon);
+  let eA, nA, eB, nB;
+  if (basisGeo) {
+    const gA = geoAnchorFromRaw(ptA), gB = geoAnchorFromRaw(ptB);
+    const mA0 = latLonToMercator(gA.lat, gA.lon), mB0 = latLonToMercator(gB.lat, gB.lon);
+    eA = mA0.x; nA = mA0.y; eB = mB0.x; nB = mB0.y;
+  } else {
+    eA = ptA.baseE; nA = ptA.baseN; eB = ptB.baseE; nB = ptB.baseN;
+  }
+
+  const de = eB - eA;
+  const dn = nB - nA;
   const d2 = de * de + dn * dn;
   if (d2 < 1e-6) { alert(t('alert_coincident')); return; }
 
@@ -1738,35 +1936,204 @@ function solveAndApplyHelmert() {
   const dY = mB.y - mA.y;
   const a = (de * dX + dn * dY) / d2;
   const b = (de * dY - dn * dX) / d2;
-  const tx = mA.x - (a * ptA.baseE - b * ptA.baseN);
-  const ty = mA.y - (b * ptA.baseE + a * ptA.baseN);
+  const tx = mA.x - (a * eA - b * nA);
+  const ty = mA.y - (b * eA + a * nA);
   const scale = Math.hypot(a, b);
   const rotDeg = Math.atan2(b, a) * 180 / Math.PI;
 
-  state.helmert = { a, b, tx, ty, scale, rotDeg };
+  state.helmert = { a, b, tx, ty, scale, rotDeg, basisGeo, applied: false };
   updateCalibUI();
 
   for (const pt of state.points) computePointCoords(pt);
   initMap(false, state.baseMapType === 'local' ? 'esri' : state.baseMapType);
   renderPointsTable();
+
+  // 先让地图与卫星瓦片正常渲染，再用页面内非阻塞确认条询问是否写回（可先平移缩放检查贴合效果）
+  showWritebackBanner();
+}
+
+function showWritebackBanner() {
+  hideHoverCard();
+  document.getElementById('writeback-banner').style.display = 'flex';
+}
+
+function hideWritebackBanner() {
+  const el = document.getElementById('writeback-banner');
+  if (el) el.style.display = 'none';
+}
+
+function confirmWriteBack(writeBack) {
+  hideWritebackBanner();
+  if (writeBack) writeBackWgs84Coords();
+}
+
+// 将四参数映射得到的 WGS84 经纬度写回：E/N 填 UTM 米制投影，Lat/Lon 保留 WGS84 经纬度
+function writeBackWgs84Coords() {
+  // 标记四参数已固化进坐标，后续重算不再叠加同一套参数
+  if (state.helmert) state.helmert.applied = true;
+  for (const pt of state.points) {
+    if (!pt.hasGeo) continue;
+    const utm = latLonToUtm(pt.lat, pt.lon);
+    pt.rawE = Number(utm.easting.toFixed(3));
+    pt.rawN = Number(utm.northing.toFixed(3));
+    pt.utmZone = `${utm.zone}${utm.isSouth ? 'S' : 'N'}`;
+    pt.sourceIsLatLon = true;
+    computePointCoords(pt);
+  }
+  refreshCalibDropdowns();
+  renderPointsTable();
+  if (state.overlayLayer) state.overlayLayer.redraw();
 }
 
 function resetHelmert() {
   state.helmert = null;
   state.calibTargetA = null;
   state.calibTargetB = null;
+  state.calibPreview.A = null;
+  state.calibPreview.B = null;
+  clearCalibOffsetInputs('A');
+  clearCalibOffsetInputs('B');
+  hideWritebackBanner();
   updateCalibUI();
   reprojectAllPoints();
+}
+
+function getCalibTarget(which) { return which === 'A' ? state.calibTargetA : state.calibTargetB; }
+
+function setCalibTarget(which, lat, lon) {
+  const tgt = { lat, lon };
+  if (which === 'A') state.calibTargetA = tgt; else state.calibTargetB = tgt;
+}
+
+// 将经纬度输入框同步为当前 A / B 目标位置（未设置则清空）
+function syncCalibInputs() {
+  for (const which of ['A', 'B']) {
+    const w = which.toLowerCase();
+    const latEl = document.getElementById(`calib-${w}-lat`);
+    const lonEl = document.getElementById(`calib-${w}-lon`);
+    if (!latEl || !lonEl) continue;
+    const tgt = getCalibTarget(which);
+    latEl.value = tgt ? tgt.lat.toFixed(8) : '';
+    lonEl.value = tgt ? tgt.lon.toFixed(8) : '';
+  }
+}
+
+function clearCalibOffsetInputs(which) {
+  const w = which.toLowerCase();
+  const de = document.getElementById(`calib-${w}-de`);
+  const dn = document.getElementById(`calib-${w}-dn`);
+  if (de) de.value = '';
+  if (dn) dn.value = '';
+}
+
+// 录入 / 粘贴经纬度直接设定 A/B 目标位置（支持在纬度框粘贴 "纬度, 经度"）
+function applyCalibLatLon(which) {
+  const w = which.toLowerCase();
+  const latRaw = document.getElementById(`calib-${w}-lat`).value.trim();
+  const lonRaw = document.getElementById(`calib-${w}-lon`).value.trim();
+  let latStr = latRaw, lonStr = lonRaw;
+  if (!lonStr && /[\s,;，]/.test(latRaw)) {
+    const parts = latRaw.split(/[\s,;，]+/).filter(Boolean);
+    if (parts.length >= 2) { latStr = parts[0]; lonStr = parts[1]; }
+  }
+  const lat = Number(latStr), lon = Number(lonStr);
+  if (!latStr || !lonStr || !Number.isFinite(lat) || !Number.isFinite(lon) ||
+      Math.abs(lat) > 90 || Math.abs(lon) > 180) {
+    alert(t('alert_calib_latlon_invalid'));
+    return;
+  }
+  setCalibTarget(which, lat, lon);
+  clearCalibOffsetInputs(which);
+  updateCalibUI();
+  previewCalibTarget(which);
+  if (state.overlayLayer) state.overlayLayer.redraw();
+}
+
+// 在 WGS84 局部切平面上把 (lat, lon) 按正东 dE / 正北 dN（米）平移
+function shiftLatLonByEN(lat, lon, dE, dN) {
+  const latRad = lat * Math.PI / 180;
+  const sinF = Math.sin(latRad), cosF = Math.cos(latRad);
+  const wDen = 1 - E2 * sinF * sinF;
+  const N = WGS84_A / Math.sqrt(wDen);                       // 卯酉圈曲率半径
+  const M = WGS84_A * (1 - E2) / Math.pow(wDen, 1.5);        // 子午圈曲率半径
+  return {
+    lat: lat + (dN / M) * 180 / Math.PI,
+    lon: lon + (dE / (N * cosF)) * 180 / Math.PI
+  };
+}
+
+// 由微调输入框（经纬度 + ΔE/ΔN）推算尚未应用的候选目标位置；与已应用目标重合则返回 null
+function computeCalibPreview(which) {
+  const w = which.toLowerCase();
+  const latStr = document.getElementById(`calib-${w}-lat`).value.trim();
+  const lonStr = document.getElementById(`calib-${w}-lon`).value.trim();
+  const de = parseFloat(document.getElementById(`calib-${w}-de`).value);
+  const dn = parseFloat(document.getElementById(`calib-${w}-dn`).value);
+  const dE = Number.isFinite(de) ? de : 0;
+  const dN = Number.isFinite(dn) ? dn : 0;
+
+  let base = null;
+  if (latStr !== '' && lonStr !== '') {
+    // 经纬度框有完整输入时以它为准，非法则不显示虚影
+    const lat = Number(latStr), lon = Number(lonStr);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon) ||
+        Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
+    base = { lat, lon };
+  }
+  if (!base) base = getCalibTarget(which);
+  if (!base) return null;
+
+  let cand = base;
+  if (dE !== 0 || dN !== 0) {
+    const moved = shiftLatLonByEN(base.lat, base.lon, dE, dN);
+    if (Number.isFinite(moved.lat) && Number.isFinite(moved.lon) &&
+        Math.abs(moved.lat) <= 90 && Math.abs(moved.lon) <= 180) cand = moved;
+  }
+  const tgt = getCalibTarget(which);
+  // 输入框按 8 位小数回填（约 1 mm），与已应用目标的差小于 1 cm 时不画虚影
+  if (tgt && Math.abs(cand.lat - tgt.lat) < 1e-7 && Math.abs(cand.lon - tgt.lon) < 1e-7) return null;
+  return cand;
+}
+
+// 输入框变动时刷新虚影参考点
+function previewCalibTarget(which) {
+  state.calibPreview[which] = computeCalibPreview(which);
+  if (state.overlayLayer) state.overlayLayer.redraw();
+}
+
+// 按 ΔE / ΔN（米）在 WGS84 局部切平面上平移 A/B 目标位置
+function nudgeCalibTarget(which) {
+  const tgt = getCalibTarget(which);
+  if (!tgt) { alert(t('alert_calib_offset_need_target')); return; }
+  const w = which.toLowerCase();
+  const de = parseFloat(document.getElementById(`calib-${w}-de`).value);
+  const dn = parseFloat(document.getElementById(`calib-${w}-dn`).value);
+  const dE = Number.isFinite(de) ? de : 0;
+  const dN = Number.isFinite(dn) ? dn : 0;
+  if (dE === 0 && dN === 0) return;
+
+  const moved = shiftLatLonByEN(tgt.lat, tgt.lon, dE, dN);
+  if (!Number.isFinite(moved.lat) || !Number.isFinite(moved.lon) ||
+      Math.abs(moved.lat) > 90 || Math.abs(moved.lon) > 180) {
+    alert(t('alert_calib_latlon_invalid'));
+    return;
+  }
+  setCalibTarget(which, moved.lat, moved.lon);
+  clearCalibOffsetInputs(which);
+  updateCalibUI();
+  previewCalibTarget(which);
+  if (state.overlayLayer) state.overlayLayer.redraw();
 }
 
 function updateCalibUI() {
   const a = state.calibTargetA, b = state.calibTargetB;
   document.getElementById('calib-a-info').textContent = a
-    ? t('calib_info_a', { lat: a.lat.toFixed(6), lon: a.lon.toFixed(6) })
+    ? t('calib_info_a', { lat: a.lat.toFixed(8), lon: a.lon.toFixed(8) })
     : t('calib_a_none');
   document.getElementById('calib-b-info').textContent = b
-    ? t('calib_info_b', { lat: b.lat.toFixed(6), lon: b.lon.toFixed(6) })
+    ? t('calib_info_b', { lat: b.lat.toFixed(8), lon: b.lon.toFixed(8) })
     : t('calib_b_none');
+  syncCalibInputs();
   document.getElementById('helmert-status').textContent = state.helmert
     ? t('helmert_solved', { rot: state.helmert.rotDeg.toFixed(2), scale: state.helmert.scale.toFixed(4) })
     : t('helmert_none');
@@ -1783,6 +2150,9 @@ function clearProject() {
   state.selectedPointId = null;
   state.snappedPoint = null;
   state.helmert = null;
+  state.calibPreview.A = null;
+  state.calibPreview.B = null;
+  hideWritebackBanner();
   clearSelectedPoint();
   renderAllPointsAndLines();
   renderPointsTable();
@@ -1908,14 +2278,14 @@ function importGeoJSONObject(obj, append) {
     const p = f.properties || {};
     if (f.geometry.type === 'Point') {
       const [lon, lat, z0] = f.geometry.coordinates;
+      // GeoJSON 几何坐标即 WGS84，作为经纬度点导入（避免 rawE/rawN 被当作局部/UTM 重算而丢失位置）
       const pt = {
         id: nextUid('P'),
         name: p.name || `P${state.points.length + newPts.length + 1}`,
         desc: p.desc || '',
-        rawE: p.rawE !== undefined ? Number(p.rawE) : lon,
-        rawN: p.rawN !== undefined ? Number(p.rawN) : lat,
+        rawE: lon, rawN: lat,
         z: p.z !== undefined ? Number(p.z) : (z0 || 0),
-        lat, lon, sourceIsLatLon: p.rawE === undefined, hasGeo: true
+        lat, lon, sourceIsLatLon: true, hasGeo: true
       };
       computePointCoords(pt);
       newPts.push(pt);
@@ -1950,15 +2320,32 @@ function importExcelWorkbook(wb, append) {
     for (const r of rows) {
       const name = String(r.Name ?? r.点名 ?? '');
       if (!name) continue;
+      // Lat/Lon 列是 WGS84 权威值；若缺失，但 E_Local/N_Local 本身落在经纬度范围（写回后的度值），也按 WGS84 导入
+      const latNum = r.Lat != null && r.Lat !== '' ? Number(r.Lat) : NaN;
+      const lonNum = r.Lon != null && r.Lon !== '' ? Number(r.Lon) : NaN;
+      let rawE = Number(r.E_Local ?? r.E ?? 0);
+      let rawN = Number(r.N_Local ?? r.N ?? 0);
+      if (!Number.isFinite(rawE)) rawE = 0;
+      if (!Number.isFinite(rawN)) rawN = 0;
+      const hasLatLon = Number.isFinite(latNum) && Number.isFinite(lonNum) &&
+        Math.abs(latNum) <= 90 && Math.abs(lonNum) <= 180;
+      const eDeg = Math.abs(rawE) <= 180 && Math.abs(rawN) <= 90 &&
+        (Math.abs(rawE % 1) > 1e-9 || Math.abs(rawN % 1) > 1e-9);
+      let useLatLon = false, finalLat = null, finalLon = null;
+      if (hasLatLon) {
+        useLatLon = true; finalLat = latNum; finalLon = lonNum; rawE = lonNum; rawN = latNum;
+      } else if (eDeg) {
+        useLatLon = true; finalLat = rawN; finalLon = rawE;
+      }
       const pt = {
         id: nextUid('P'), name, desc: String(r.Desc ?? r.编码 ?? ''),
-        rawE: Number(r.E_Local ?? r.E ?? 0), rawN: Number(r.N_Local ?? r.N ?? 0), z: Number(r.Z_m ?? r.Z ?? 0),
-        lat: r.Lat != null && r.Lat !== '' ? Number(r.Lat) : null,
-        lon: r.Lon != null && r.Lon !== '' ? Number(r.Lon) : null,
-        sourceIsLatLon: false, hasGeo: false
+        rawE, rawN, z: Number(r.Z_m ?? r.Z ?? 0) || 0,
+        lat: finalLat,
+        lon: finalLon,
+        utmZone: r.UTM_Zone != null ? String(r.UTM_Zone).trim() : '',
+        sourceIsLatLon: useLatLon, hasGeo: false
       };
       computePointCoords(pt);
-      if (pt.lat != null && pt.lon != null && !isNaN(pt.lat)) pt.hasGeo = true;
       state.points.push(pt); state.pointMap.set(pt.id, pt);
       nameToId.set(pt.name, pt.id);
     }
@@ -2056,16 +2443,19 @@ function renderPointsTable() {
   const slice = filtered.slice(start, start + state.pageSize);
   document.getElementById('pt-page-info').textContent = t('page_info', { n: filtered.length, page: state.page, pages: totalPages });
 
-  tbody.innerHTML = slice.map(pt => `
+  tbody.innerHTML = slice.map(pt => {
+    const en = displayMetricEN(pt);
+    return `
     <tr class="pt-row ${state.selectedPointId === pt.id ? 'selected' : ''}" onclick="focusPointOnMap('${pt.id}')">
       <td><input class="inline-input" value="${escapeAttr(pt.name)}" onchange="updatePointField('${pt.id}', 'name', this.value)" onclick="event.stopPropagation()" /></td>
       <td><input class="inline-input" value="${escapeAttr(pt.desc)}" onchange="updatePointField('${pt.id}', 'desc', this.value)" onclick="event.stopPropagation()" /></td>
-      <td>${pt.rawE.toFixed(2)}</td>
-      <td>${pt.rawN.toFixed(2)}</td>
+      <td>${en.e.toFixed(2)}</td>
+      <td>${en.n.toFixed(2)}</td>
       <td>${pt.z.toFixed(2)}</td>
       <td><button class="sm danger" onclick="event.stopPropagation(); deletePointById('${pt.id}')">${t('btn_delete_short')}</button></td>
     </tr>
-  `).join('');
+  `;
+  }).join('');
 }
 
 function focusPointOnMap(ptId) {
@@ -2130,16 +2520,147 @@ function renameLine(lineId, val) {
   if (l && val.trim()) l.name = val.trim();
 }
 
+function calibCoordText(p) {
+  const fmt = v => (Math.abs(v) < 1000 ? Number(v).toFixed(6) : Number(v).toFixed(2));
+  return `${fmt(p.rawE)}, ${fmt(p.rawN)}`;
+}
+
+// 解析校准点输入框：支持完整点名、点名大小写不敏感、点 id；空或无效返回 null
+function resolveCalibPointInput(input) {
+  if (!input) return null;
+  const raw = input.value.trim();
+  if (!raw) return null;
+  const selected = state.pointMap.get(input.dataset.ptId);
+  if (selected && (selected.name || selected.id) === raw) return selected;
+  const byName = state.points.find(p => (p.name || '') === raw);
+  if (byName) return byName;
+  const byId = state.pointMap.get(raw);
+  if (byId) return byId;
+  const low = raw.toLowerCase();
+  return state.points.find(p => (p.name || '').toLowerCase() === low) || null;
+}
+
+function onCalibPointInput(which) {
+  const { input } = calibComboEls(which);
+  const pt = resolveCalibPointInput(input);
+  input.dataset.ptId = pt ? pt.id : '';
+  renderCalibCombo(which, input.value);
+}
+
+function setCalibInput(input, pt) {
+  if (!pt) { input.value = ''; input.dataset.ptId = ''; return; }
+  input.value = pt.name || pt.id;
+  input.dataset.ptId = pt.id;
+}
+
+/* ---- 校准选点自动补全（自定义下拉，避免原生 datalist 上千 option 卡顿） ---- */
+const CALIB_COMBO_MAX = 40;
+const calibCombo = { items: { A: [], B: [] }, active: { A: -1, B: -1 } };
+
+function calibComboEls(which) {
+  const key = which === 'A' ? 'a' : 'b';
+  return {
+    input: document.getElementById('calib-pt-' + key),
+    list: document.getElementById('calib-pt-' + key + '-list')
+  };
+}
+
+function currentCalibPoint(input) {
+  return state.pointMap.get(input.dataset.ptId) || resolveCalibPointInput(input);
+}
+
+// 按点名子串过滤（忽略大小写），前缀匹配优先；最多返回 CALIB_COMBO_MAX 条
+function filterCalibPoints(query) {
+  const q = query.trim().toLowerCase();
+  if (!q) {
+    return { items: state.points.slice(0, CALIB_COMBO_MAX), total: state.points.length };
+  }
+  const prefix = [], rest = [];
+  for (const p of state.points) {
+    const idx = (p.name || '').toLowerCase().indexOf(q);
+    if (idx === 0) prefix.push(p);
+    else if (idx > 0) rest.push(p);
+  }
+  const all = prefix.concat(rest);
+  return { items: all.slice(0, CALIB_COMBO_MAX), total: all.length };
+}
+
+function renderCalibCombo(which, query) {
+  const { input, list } = calibComboEls(which);
+  const { items, total } = filterCalibPoints(query);
+  calibCombo.items[which] = items;
+  calibCombo.active[which] = -1;
+  let html = items.map((p, i) =>
+    `<div class="combo-item" onmousedown="pickCalibCombo('${which}', ${i}, event)">` +
+      `<span class="combo-name">${escapeHtml(p.name || p.id)}</span>` +
+      `<span class="combo-coord">${escapeHtml(calibCoordText(p))}</span>` +
+    `</div>`
+  ).join('');
+  if (!items.length) html = `<div class="combo-empty">${escapeHtml(t('calib_no_match'))}</div>`;
+  else if (total > items.length) html += `<div class="combo-more">${escapeHtml(t('calib_more_matches', { n: total - items.length }))}</div>`;
+  list.innerHTML = html;
+  list.style.display = 'block';
+  if (input) list.scrollTop = 0;
+}
+
+function openCalibCombo(which) {
+  const { input } = calibComboEls(which);
+  const pt = state.pointMap.get(input.dataset.ptId);
+  const raw = input.value.trim();
+  input.select();
+  renderCalibCombo(which, (pt && raw === (pt.name || pt.id)) || raw === '' ? '' : raw);
+}
+
+function closeCalibCombo(which) {
+  const { list } = calibComboEls(which);
+  if (!list) return;
+  list.style.display = 'none';
+  calibCombo.active[which] = -1;
+}
+
+function pickCalibCombo(which, idx, e) {
+  if (e) e.preventDefault();
+  const pt = calibCombo.items[which][idx];
+  if (!pt) return;
+  setCalibInput(calibComboEls(which).input, pt);
+  closeCalibCombo(which);
+}
+
+function onCalibKeyDown(e, which) {
+  const { input, list } = calibComboEls(which);
+  const open = list.style.display === 'block';
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (!open) { renderCalibCombo(which, input.value); return; }
+    const els = Array.from(list.querySelectorAll('.combo-item'));
+    if (!els.length) return;
+    let idx = calibCombo.active[which];
+    if (e.key === 'ArrowDown') idx = (idx + 1) % els.length;
+    else idx = idx <= 0 ? els.length - 1 : idx - 1;
+    calibCombo.active[which] = idx;
+    els.forEach((el, i) => el.classList.toggle('active', i === idx));
+    els[idx].scrollIntoView({ block: 'nearest' });
+  } else if (e.key === 'Enter') {
+    const idx = calibCombo.active[which];
+    if (open && idx >= 0) { e.preventDefault(); pickCalibCombo(which, idx); }
+    else { closeCalibCombo(which); input.blur(); }
+  } else if (e.key === 'Escape') {
+    if (open) { e.preventDefault(); closeCalibCombo(which); }
+  }
+}
+
 function refreshCalibDropdowns() {
-  const selA = document.getElementById('calib-pt-a');
-  const selB = document.getElementById('calib-pt-b');
-  const prevA = selA.value, prevB = selB.value;
-  const opts = state.points.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.rawE.toFixed(1)}, ${p.rawN.toFixed(1)})</option>`).join('');
-  selA.innerHTML = opts;
-  selB.innerHTML = opts;
-  if (prevA && state.pointMap.has(prevA)) selA.value = prevA;
-  if (prevB && state.pointMap.has(prevB)) selB.value = prevB;
-  else if (state.points.length >= 2) selB.selectedIndex = Math.min(state.points.length - 1, 7);
+  const inpA = calibComboEls('A').input;
+  const inpB = calibComboEls('B').input;
+  const prevA = currentCalibPoint(inpA);
+  const prevB = currentCalibPoint(inpB);
+  closeCalibCombo('A');
+  closeCalibCombo('B');
+
+  const pickA = prevA || state.points[0] || null;
+  const pickB = prevB || (state.points.length >= 2 ? state.points[Math.min(state.points.length - 1, 7)] : null);
+  setCalibInput(inpA, pickA);
+  setCalibInput(inpB, pickB);
 }
 
 function updateStatsUI() {
@@ -2184,16 +2705,34 @@ function buildFromToRows() {
   return rows;
 }
 
+// 点的 WGS84 经纬度 → UTM 米制投影（按经度自动选带、按纬度定南北半球，不依赖界面 utm-zone 下拉）
+function pointMetricUtm(p) {
+  if (!p.hasGeo || p.lat == null || p.lon == null) return null;
+  if (!Number.isFinite(p.lat) || !Number.isFinite(p.lon)) return null;
+  return latLonToUtm(p.lat, p.lon);
+}
+
 function buildPointExportRows() {
   const keepRaw = document.getElementById('keep-raw-export').checked;
-  return state.points.map(p => ({
-    Name: p.name, Desc: p.desc,
-    E_Local: Number((keepRaw ? p.rawE : p.metricE).toFixed(3)),
-    N_Local: Number((keepRaw ? p.rawN : p.metricN).toFixed(3)),
-    Z_m: Number(p.z.toFixed(3)),
-    Lat: p.hasGeo ? Number(p.lat.toFixed(7)) : '',
-    Lon: p.hasGeo ? Number(p.lon.toFixed(7)) : ''
-  }));
+  return state.points.map(p => {
+    // E_Local/N_Local 固定为米制投影：有 WGS84 的点输出 UTM 东/北坐标，纯局部点退回本地米值
+    const utm = pointMetricUtm(p);
+    const rawDec = p.sourceIsLatLon ? 7 : 3;
+    const row = {
+      Name: p.name, Desc: p.desc,
+      E_Local: Number((utm ? utm.easting : p.metricE).toFixed(3)),
+      N_Local: Number((utm ? utm.northing : p.metricN).toFixed(3)),
+      Z_m: Number(p.z.toFixed(3)),
+      Lat: p.hasGeo ? Number(p.lat.toFixed(7)) : '',
+      Lon: p.hasGeo ? Number(p.lon.toFixed(7)) : '',
+      UTM_Zone: utm ? `${utm.zone}${utm.isSouth ? 'S' : 'N'}` : ''
+    };
+    if (keepRaw) {
+      row.Raw_E = Number(p.rawE.toFixed(rawDec));
+      row.Raw_N = Number(p.rawN.toFixed(rawDec));
+    }
+    return row;
+  });
 }
 
 function exportExcelWorkbook() {

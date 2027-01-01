@@ -79,6 +79,28 @@
 
     .row { display: flex; gap: 6px; align-items: center; }
     .row > * { flex: 1; }
+
+    /* 校准目标精调行：输入框平分，按钮不压缩 */
+    .calib-tune input { flex: 1 1 0; min-width: 0; }
+    .calib-tune button { flex: 0 0 auto; white-space: nowrap; }
+
+    /* 校准选点自动补全 */
+    .combo-wrap { position: relative; }
+    .combo-list {
+      position: absolute; left: 0; right: 0; top: 100%; margin-top: 2px; z-index: 1000;
+      max-height: 220px; overflow-y: auto; background: #0f172a;
+      border: 1px solid var(--border); border-radius: 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+    .combo-item {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+      padding: 5px 8px; font-size: 12px; cursor: pointer; white-space: nowrap;
+    }
+    .combo-item:hover, .combo-item.active { background: rgba(56, 189, 248, 0.18); }
+    .combo-item .combo-name { overflow: hidden; text-overflow: ellipsis; }
+    .combo-item .combo-coord { color: var(--muted); font-size: 11px; flex-shrink: 0; }
+    .combo-empty, .combo-more { padding: 5px 8px; font-size: 11px; color: var(--muted); }
+    .combo-more { border-top: 1px solid var(--border); }
     .mt-6 { margin-top: 6px; }
     .mt-8 { margin-top: 8px; }
 
@@ -186,7 +208,27 @@
       box-shadow: 0 6px 20px rgba(0,0,0,0.45);
     }
 
+    /* 校准写回确认条（非阻塞） */
+    #writeback-banner {
+      position: absolute; top: 54px; left: 50%; transform: translateX(-50%); z-index: 950;
+      display: none; align-items: center; gap: 10px; max-width: 92%;
+      background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(8px);
+      border: 1px solid var(--accent); border-radius: 8px; padding: 8px 12px;
+      color: var(--text); font-size: 12px; line-height: 1.45;
+      box-shadow: 0 6px 22px rgba(0,0,0,0.5);
+    }
+    #writeback-banner .writeback-btns { display: flex; gap: 6px; flex-shrink: 0; }
+
     .muted-note { font-size: 11px; color: var(--muted); line-height: 1.45; }
+
+    /* 侧栏底部版权与定制服务 */
+    .app-credit {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
+      padding: 8px 12px; border-top: 1px solid var(--border); background: var(--panel-2);
+      font-size: 10px; line-height: 1.5; color: var(--muted); flex-shrink: 0;
+    }
+    .app-credit a { color: var(--accent); text-decoration: none; }
+    .app-credit a:hover { text-decoration: underline; text-underline-offset: 2px; }
     .dropzone {
       border: 1.5px dashed #475569; border-radius: 8px; padding: 10px; text-align: center;
       color: var(--muted); cursor: pointer; margin-bottom: 8px; transition: 0.15s;
